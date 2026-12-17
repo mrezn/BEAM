@@ -1,0 +1,13 @@
+Condition,ep 19,ep 39,ep 48
+Thompson bandit,0.26,0.203,0.216
+EGT + classifier belief,0.108,0.098,0.115
+EGT + keyword belief,0.101,0.102,0.109
+LLM-MTD (EGT + LLM belief),0.11,0.12,0.123
+LLM-MTD + pool mgmt,0.184,0.169,0.158
+EGT (game only),0.233,0.172,0.197
+Oracle belief (diagnostic),0.086,0.091,0.102
+EGT + placebo belief,0.214,0.185,0.186
+EGT + LLM selector,0.13,0.115,0.127
+LLM only,0.13,0.131,0.144
+No defense,0.56,0.422,0.412
+Rule,0.195,0.177,0.175

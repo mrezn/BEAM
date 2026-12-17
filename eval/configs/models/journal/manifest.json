@@ -1,0 +1,57 @@
+{
+  "no_defense": {
+    "path": "eval/configs/models/journal/no_defense.yaml",
+    "mode": "rule",
+    "llm": "not-used"
+  },
+  "contextual_rule": {
+    "path": "eval/configs/models/journal/contextual_rule.yaml",
+    "mode": "rule",
+    "llm": "not-used"
+  },
+  "game_only": {
+    "path": "eval/configs/models/journal/game_only.yaml",
+    "mode": "egt",
+    "llm": "not-used"
+  },
+  "game_keyword_belief": {
+    "path": "eval/configs/models/journal/game_keyword_belief.yaml",
+    "mode": "game_keyword_belief",
+    "llm": "not-used"
+  },
+  "game_oracle_belief": {
+    "path": "eval/configs/models/journal/game_oracle_belief.yaml",
+    "mode": "game_oracle_belief",
+    "llm": "not-used"
+  },
+  "llm_no_game": {
+    "path": "eval/configs/models/journal/llm_no_game.yaml",
+    "mode": "llm_only",
+    "llm": "sonnet"
+  },
+  "game_plus_llm": {
+    "path": "eval/configs/models/journal/game_plus_llm.yaml",
+    "mode": "egt_llm",
+    "llm": "sonnet"
+  },
+  "game_llm_belief": {
+    "path": "eval/configs/models/journal/game_llm_belief.yaml",
+    "mode": "game_llm_belief",
+    "llm": "sonnet"
+  },
+  "game_llm_belief_haiku": {
+    "path": "eval/configs/models/journal/game_llm_belief_haiku.yaml",
+    "mode": "game_llm_belief",
+    "llm": "haiku"
+  },
+  "game_llm_belief_opus": {
+    "path": "eval/configs/models/journal/game_llm_belief_opus.yaml",
+    "mode": "game_llm_belief",
+    "llm": "opus"
+  },
+  "game_llm_belief_local": {
+    "path": "eval/configs/models/journal/game_llm_belief_local.yaml",
+    "mode": "game_llm_belief",
+    "llm": "qwen3-coder:30b"
+  }
+}

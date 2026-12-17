@@ -1,0 +1,118 @@
+{
+  "schema_version": "llm-mtd-attack-paths-v2",
+  "topology_version": "legacy-topology-v1",
+  "paths": [
+    {
+      "path_id": "P_main",
+      "nodes": ["sen4", "edge2_gw", "edge2_vm_s4", "host1", "host2", "host3"],
+      "edges": [["sen4", "edge2_gw"], ["edge2_gw", "edge2_vm_s4"], ["edge2_vm_s4", "host1"], ["host1", "host2"], ["host2", "host3"]],
+      "entry_node": "sen4",
+      "target_node": "host3",
+      "hop_count": 5,
+      "source": "user_defined",
+      "enabled": false,
+      "topology_validation": {
+        "status": "pending_topology_migration",
+        "validated_topology_version": "legacy-topology-v1",
+        "missing_nodes": ["host1", "host2", "host3"],
+        "missing_edges": [["edge2_vm_s4", "host1"], ["host1", "host2"], ["host2", "host3"]]
+      }
+    },
+    {
+      "path_id": "P_ctrl",
+      "nodes": ["sen4", "edge2_gw", "ryu_ctrl", "edge2_vm_s4", "host1", "host3"],
+      "edges": [["sen4", "edge2_gw"], ["edge2_gw", "ryu_ctrl"], ["ryu_ctrl", "edge2_vm_s4"], ["edge2_vm_s4", "host1"], ["host1", "host3"]],
+      "entry_node": "sen4",
+      "target_node": "host3",
+      "hop_count": 5,
+      "source": "user_defined",
+      "enabled": false,
+      "topology_validation": {
+        "status": "pending_topology_migration",
+        "validated_topology_version": "legacy-topology-v1",
+        "missing_nodes": ["host1", "host3", "ryu_ctrl"],
+        "missing_edges": [["edge2_gw", "ryu_ctrl"], ["ryu_ctrl", "edge2_vm_s4"], ["edge2_vm_s4", "host1"], ["host1", "host3"]]
+      }
+    },
+    {
+      "path_id": "P_shortcut",
+      "nodes": ["sen4", "edge2_gw", "edge2_vm_s4", "host1", "host3"],
+      "edges": [["sen4", "edge2_gw"], ["edge2_gw", "edge2_vm_s4"], ["edge2_vm_s4", "host1"], ["host1", "host3"]],
+      "entry_node": "sen4",
+      "target_node": "host3",
+      "hop_count": 4,
+      "source": "user_defined",
+      "enabled": false,
+      "topology_validation": {
+        "status": "pending_topology_migration",
+        "validated_topology_version": "legacy-topology-v1",
+        "missing_nodes": ["host1", "host3"],
+        "missing_edges": [["edge2_vm_s4", "host1"], ["host1", "host3"]]
+      }
+    },
+    {
+      "path_id": "P_edge1",
+      "nodes": ["sen1", "edge1_gw", "edge1_vm_s1", "host1", "host2", "host3"],
+      "edges": [["sen1", "edge1_gw"], ["edge1_gw", "edge1_vm_s1"], ["edge1_vm_s1", "host1"], ["host1", "host2"], ["host2", "host3"]],
+      "entry_node": "sen1",
+      "target_node": "host3",
+      "hop_count": 5,
+      "source": "user_defined",
+      "enabled": false,
+      "topology_validation": {
+        "status": "pending_topology_migration",
+        "validated_topology_version": "legacy-topology-v1",
+        "missing_nodes": ["host1", "host2", "host3"],
+        "missing_edges": [["edge1_vm_s1", "host1"], ["host1", "host2"], ["host2", "host3"]]
+      }
+    },
+    {
+      "path_id": "P_lat_edge",
+      "nodes": ["sen4", "edge2_gw", "edge2_vm_s3", "edge2_vm_s4", "host1", "host2", "host3"],
+      "edges": [["sen4", "edge2_gw"], ["edge2_gw", "edge2_vm_s3"], ["edge2_vm_s3", "edge2_vm_s4"], ["edge2_vm_s4", "host1"], ["host1", "host2"], ["host2", "host3"]],
+      "entry_node": "sen4",
+      "target_node": "host3",
+      "hop_count": 6,
+      "source": "user_defined",
+      "enabled": false,
+      "topology_validation": {
+        "status": "pending_topology_migration",
+        "validated_topology_version": "legacy-topology-v1",
+        "missing_nodes": ["edge2_vm_s3", "host1", "host2", "host3"],
+        "missing_edges": [["edge2_gw", "edge2_vm_s3"], ["edge2_vm_s3", "edge2_vm_s4"], ["edge2_vm_s4", "host1"], ["host1", "host2"], ["host2", "host3"]]
+      }
+    },
+    {
+      "path_id": "P_ctrl_direct",
+      "nodes": ["sen4", "edge2_gw", "ryu_ctrl", "host1", "host2", "host3"],
+      "edges": [["sen4", "edge2_gw"], ["edge2_gw", "ryu_ctrl"], ["ryu_ctrl", "host1"], ["host1", "host2"], ["host2", "host3"]],
+      "entry_node": "sen4",
+      "target_node": "host3",
+      "hop_count": 5,
+      "source": "user_defined",
+      "enabled": false,
+      "topology_validation": {
+        "status": "pending_topology_migration",
+        "validated_topology_version": "legacy-topology-v1",
+        "missing_nodes": ["host1", "host2", "host3", "ryu_ctrl"],
+        "missing_edges": [["edge2_gw", "ryu_ctrl"], ["ryu_ctrl", "host1"], ["host1", "host2"], ["host2", "host3"]]
+      }
+    },
+    {
+      "path_id": "P_edge3",
+      "nodes": ["sen4", "edge3_gw", "edge3_vm_s5", "host1", "host2", "host3"],
+      "edges": [["sen4", "edge3_gw"], ["edge3_gw", "edge3_vm_s5"], ["edge3_vm_s5", "host1"], ["host1", "host2"], ["host2", "host3"]],
+      "entry_node": "sen4",
+      "target_node": "host3",
+      "hop_count": 5,
+      "source": "user_defined",
+      "enabled": false,
+      "topology_validation": {
+        "status": "pending_topology_migration",
+        "validated_topology_version": "legacy-topology-v1",
+        "missing_nodes": ["edge3_vm_s5", "host1", "host2", "host3"],
+        "missing_edges": [["sen4", "edge3_gw"], ["edge3_gw", "edge3_vm_s5"], ["edge3_vm_s5", "host1"], ["host1", "host2"], ["host2", "host3"]]
+      }
+    }
+  ]
+}

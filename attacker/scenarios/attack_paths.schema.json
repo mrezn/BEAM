@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llm-mtd.local/schemas/attack-paths-v2.json",
+  "title": "LLM-MTD named attack path registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "topology_version", "paths"],
+  "properties": {
+    "schema_version": {"const": "llm-mtd-attack-paths-v2"},
+    "topology_version": {"type": "string", "minLength": 1},
+    "paths": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {"$ref": "#/$defs/path"}
+    }
+  },
+  "$defs": {
+    "edge": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "string", "minLength": 1},
+        {"type": "string", "minLength": 1}
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "validated_topology_version", "missing_nodes", "missing_edges"],
+      "properties": {
+        "status": {"enum": ["valid", "invalid", "pending_topology_migration"]},
+        "validated_topology_version": {"type": "string"},
+        "missing_nodes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "missing_edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}}
+      }
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path_id", "nodes", "edges", "entry_node", "target_node", "hop_count",
+        "source", "enabled", "topology_validation"
+      ],
+      "properties": {
+        "path_id": {"type": "string", "pattern": "^P_[a-z0-9_]+$"},
+        "nodes": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+        "edges": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/edge"}},
+        "entry_node": {"type": "string", "minLength": 1},
+        "target_node": {"type": "string", "minLength": 1},
+        "hop_count": {"type": "integer", "minimum": 1},
+        "source": {"enum": ["user_defined", "mulval"]},
+        "enabled": {"type": "boolean"},
+        "topology_validation": {"$ref": "#/$defs/validation"}
+      }
+    }
+  }
+}

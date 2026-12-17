@@ -1,0 +1,477 @@
+{
+  "schema_version": "llm-mtd-node-vulnerabilities-v2",
+  "registry_version": "3.0.0",
+  "notes": "Populated for the live emulated node ids plus the planned named-path nodes. attack_cost is on a 0-10 scale (MAX_ATTACK_COST), risk_reward on a 0-25 scale (MAX_RISK_REWARD); return_on_attack = risk_reward / attack_cost.",
+  "normalisation": {
+    "max_attack_cost": 10.0,
+    "max_risk_reward": 25.0
+  },
+  "nodes": [
+    {
+      "node_id": "sen1",
+      "layer": "sensor",
+      "role_software": "authorized sensor emulator",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "present",
+      "not_exploitable_reason": "Initial compromise is a scenario fact.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.6,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "sen2",
+      "layer": "sensor",
+      "role_software": "authorized sensor emulator",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "present",
+      "not_exploitable_reason": "Initial compromise is a scenario fact.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.6,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "sen3",
+      "layer": "sensor",
+      "role_software": "authorized sensor emulator",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "present",
+      "not_exploitable_reason": "Initial compromise is a scenario fact.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.6,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "sen4",
+      "layer": "sensor",
+      "role_software": "authorized sensor emulator",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "present",
+      "not_exploitable_reason": "Initial compromise is a scenario fact; the attacker's seeded foothold.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.6,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "sen6",
+      "layer": "sensor",
+      "role_software": "authorized dual-homed sensor emulator",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "present",
+      "not_exploitable_reason": "Initial compromise is a scenario fact; dual-homing gives two gateway paths, not an exploit.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.6,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "edge1_gw",
+      "layer": "edge_gateway",
+      "role_software": "edge gateway telemetry service",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "LLMMTD-GW-AUTHZ-2026",
+          "service": "edge_gateway_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 14.0,
+          "attack_cost": 3.5,
+          "return_on_attack": 4.0,
+          "exploit_class": "misconfiguration",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "lab_estimate_requires_reference_validation",
+          "rationale": "Unauthenticated telemetry ingress reachable from a compromised sensor."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 0.6,
+        "integrity": 0.8,
+        "availability": 0.9
+      }
+    },
+    {
+      "node_id": "edge2_gw",
+      "layer": "edge_gateway",
+      "role_software": "edge gateway telemetry service",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "LLMMTD-GW-AUTHZ-2026",
+          "service": "edge_gateway_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 16.0,
+          "attack_cost": 3.2,
+          "return_on_attack": 5.0,
+          "exploit_class": "misconfiguration",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "lab_estimate_requires_reference_validation",
+          "rationale": "Primary attack-path gateway (sen4 -> edge2_gw); on the canonical path to cloud_db."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 0.6,
+        "integrity": 0.8,
+        "availability": 0.9
+      }
+    },
+    {
+      "node_id": "edge3_gw",
+      "layer": "edge_gateway",
+      "role_software": "edge gateway telemetry service",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "LLMMTD-GW-AUTHZ-2026",
+          "service": "edge_gateway_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 13.5,
+          "attack_cost": 3.6,
+          "return_on_attack": 3.75,
+          "exploit_class": "misconfiguration",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "lab_estimate_requires_reference_validation",
+          "rationale": "Alternate-path gateway reachable from the dual-homed sensor."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 0.6,
+        "integrity": 0.8,
+        "availability": 0.9
+      }
+    },
+    {
+      "node_id": "edge1_vm_s1",
+      "layer": "edge_vm",
+      "role_software": "edge worker API (Tomcat + Spring)",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "CVE-2022-22965",
+          "service": "edge_worker_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 19.0,
+          "attack_cost": 3.8,
+          "return_on_attack": 5.0,
+          "exploit_class": "remote_exploit_emulation",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "requires_reference_validation",
+          "rationale": "Spring4Shell-class RCE reachable through edge1_gw."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 0.7,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "edge2_vm_s4",
+      "layer": "edge_vm",
+      "role_software": "Tomcat+Spring4Shell+Log4j",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "CVE-2021-44228",
+          "service": "edge_worker_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 23.4,
+          "attack_cost": 2.0,
+          "return_on_attack": 11.7,
+          "exploit_class": "remote_exploit_emulation",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "requires_reference_validation",
+          "rationale": "Canonical Log4Shell worker on the primary path; softest, highest-return target and the reference anchor for the hardening sweep (2.0 -> 6.0)."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 0.7,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "edge2_vm_s5",
+      "layer": "edge_vm",
+      "role_software": "edge worker API",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "CVE-2022-22965",
+          "service": "edge_worker_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 17.5,
+          "attack_cost": 3.5,
+          "return_on_attack": 5.0,
+          "exploit_class": "remote_exploit_emulation",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "requires_reference_validation",
+          "rationale": "Secondary edge2 worker off the seeded path."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 0.7,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "edge2_vm_s6",
+      "layer": "edge_vm",
+      "role_software": "edge worker API",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "CVE-2022-22965",
+          "service": "edge_worker_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 17.0,
+          "attack_cost": 3.4,
+          "return_on_attack": 5.0,
+          "exploit_class": "remote_exploit_emulation",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "requires_reference_validation",
+          "rationale": "Dual-homed worker reachable from sen6 via edge2 or edge3."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 0.7,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "edge3_vm_s6",
+      "layer": "edge_vm",
+      "role_software": "edge worker API",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "CVE-2022-22965",
+          "service": "edge_worker_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 16.5,
+          "attack_cost": 3.3,
+          "return_on_attack": 5.0,
+          "exploit_class": "remote_exploit_emulation",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "requires_reference_validation",
+          "rationale": "Edge3 worker on the alternate dual-homed path."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 0.7,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "cloud_db",
+      "layer": "cloud",
+      "role_software": "cloud telemetry database (objective asset)",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "LLMMTD-DB-EXFIL-2026",
+          "service": "cloud_db_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 24.0,
+          "attack_cost": 5.0,
+          "return_on_attack": 4.8,
+          "exploit_class": "remote_exploit_emulation",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "lab_estimate_requires_reference_validation",
+          "rationale": "The mission objective; highest reward, higher cost as the deepest hop."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 1.0,
+        "integrity": 1.0,
+        "availability": 1.0
+      }
+    },
+    {
+      "node_id": "cloud_object",
+      "layer": "cloud",
+      "role_software": "cloud object store",
+      "profile_status": "vulnerable",
+      "topology_status": "present",
+      "vulnerabilities": [
+        {
+          "vulnerability_id": "LLMMTD-OBJ-AUTHZ-2026",
+          "service": "cloud_object_api",
+          "protocol": "tcp",
+          "port": 8000,
+          "risk_reward": 18.0,
+          "attack_cost": 4.5,
+          "return_on_attack": 4.0,
+          "exploit_class": "misconfiguration",
+          "required_privilege": "foothold_on_predecessor",
+          "source_status": "lab_estimate_requires_reference_validation",
+          "rationale": "Secondary cloud asset; valuable but not the objective."
+        }
+      ],
+      "mission_value": {
+        "confidentiality": 0.9,
+        "integrity": 0.8,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "cloud_metrics",
+      "layer": "cloud",
+      "role_software": "cloud metrics aggregator (experiment observation plane)",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "present",
+      "not_exploitable_reason": "Part of the experiment's own observation plane; excluded from exploit targeting and rotation.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.7,
+        "integrity": 0.9,
+        "availability": 0.9
+      }
+    },
+    {
+      "node_id": "cloud_policy",
+      "layer": "cloud",
+      "role_software": "cloud policy / decision service",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "present",
+      "not_exploitable_reason": "Decision-plane service; excluded from exploit targeting and rotation.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.8,
+        "integrity": 0.9,
+        "availability": 0.9
+      }
+    },
+    {
+      "node_id": "cloud_logger",
+      "layer": "cloud",
+      "role_software": "cloud experiment logger (attack-evidence channel)",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "present",
+      "not_exploitable_reason": "Attack-evidence channel; excluded from exploit targeting and rotation.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.7,
+        "integrity": 0.9,
+        "availability": 0.9
+      }
+    },
+    {
+      "node_id": "edge2_vm_s3",
+      "layer": "edge_vm",
+      "role_software": "planned lateral edge worker",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "planned_phase_1",
+      "not_exploitable_reason": "Pending the Phase 1 topology migration.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.7,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "edge3_vm_s5",
+      "layer": "edge_vm",
+      "role_software": "planned Edge 3 worker",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "planned_phase_1",
+      "not_exploitable_reason": "Pending the Phase 1 topology migration.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.7,
+        "integrity": 0.7,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "ryu_ctrl",
+      "layer": "control_plane_decoy",
+      "role_software": "emulated management-plane decoy",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "planned_phase_1",
+      "not_exploitable_reason": "Safe management-plane transition until validated emulation semantics exist.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.8,
+        "integrity": 0.9,
+        "availability": 0.9
+      }
+    },
+    {
+      "node_id": "host1",
+      "layer": "cloud",
+      "role_software": "planned cloud ingress/application service",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "planned_phase_1",
+      "not_exploitable_reason": "Only benign transition emulation is permitted.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.8,
+        "integrity": 0.8,
+        "availability": 0.9
+      }
+    },
+    {
+      "node_id": "host2",
+      "layer": "cloud",
+      "role_software": "planned internal analytics/intermediate service",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "planned_phase_1",
+      "not_exploitable_reason": "Only benign transition emulation is permitted.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 0.8,
+        "integrity": 0.9,
+        "availability": 0.8
+      }
+    },
+    {
+      "node_id": "host3",
+      "layer": "cloud",
+      "role_software": "planned target database service (canonical cloud_db successor)",
+      "profile_status": "not_exploitable_transit",
+      "topology_status": "planned_phase_1",
+      "not_exploitable_reason": "Target confirmation uses benign evidence events; no exploit payload permitted.",
+      "vulnerabilities": [],
+      "mission_value": {
+        "confidentiality": 1.0,
+        "integrity": 1.0,
+        "availability": 1.0
+      }
+    }
+  ]
+}

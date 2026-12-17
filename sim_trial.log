@@ -1,0 +1,41 @@
+nohup: ignoring input
+Claude preflight: ok
+
+=== main --out sim_trial --episodes 60 --seeds 2 --workers 4 --llm-provider claude_cli --model sonnet ===
+[main] 96 runs (32 with LLM), 60 episodes each
+  [main] LLM run 1/32 done; calls=0 cache_hits=129 failures=0
+  [main] LLM run 2/32 done; calls=0 cache_hits=129 failures=0
+  [main] LLM run 3/32 done; calls=6 cache_hits=269 failures=0
+  [main] LLM run 4/32 done; calls=7 cache_hits=324 failures=0
+  [main] LLM run 5/32 done; calls=11 cache_hits=398 failures=0
+  [main] LLM run 6/32 done; calls=15 cache_hits=449 failures=1
+  [main] LLM run 7/32 done; calls=17 cache_hits=450 failures=1
+  [main] LLM run 8/32 done; calls=62 cache_hits=459 failures=2
+  [main] LLM run 9/32 done; calls=214 cache_hits=477 failures=2
+  [main] LLM run 10/32 done; calls=223 cache_hits=477 failures=2
+  [main] LLM run 11/32 done; calls=266 cache_hits=480 failures=2
+  [main] LLM run 12/32 done; calls=279 cache_hits=484 failures=2
+  [main] LLM run 13/32 done; calls=414 cache_hits=528 failures=2
+  [main] LLM run 14/32 done; calls=416 cache_hits=528 failures=2
+  [main] LLM run 15/32 done; calls=429 cache_hits=529 failures=2
+  [main] LLM run 16/32 done; calls=500 cache_hits=549 failures=5
+  [main] LLM run 17/32 done; calls=591 cache_hits=582 failures=11
+  [main] LLM run 18/32 done; calls=600 cache_hits=584 failures=11
+  [main] LLM run 19/32 done; calls=630 cache_hits=622 failures=15
+  [main] LLM run 20/32 done; calls=647 cache_hits=647 failures=15
+  [main] LLM run 21/32 done; calls=700 cache_hits=711 failures=21
+  [main] LLM run 22/32 done; calls=707 cache_hits=734 failures=22
+  [main] LLM run 23/32 done; calls=733 cache_hits=812 failures=34
+  [main] LLM run 24/32 done; calls=740 cache_hits=843 failures=41
+  [main] LLM run 25/32 done; calls=746 cache_hits=858 failures=47
+  [main] LLM run 26/32 done; calls=751 cache_hits=883 failures=52
+  [main] LLM run 27/32 done; calls=801 cache_hits=1018 failures=102
+  [main] LLM run 28/32 done; calls=819 cache_hits=1061 failures=120
+  [main] LLM run 29/32 done; calls=826 cache_hits=1077 failures=127
+  [main] LLM run 30/32 done; calls=830 cache_hits=1084 failures=132
+  [main] LLM run 31/32 done; calls=854 cache_hits=1137 failures=157
+  [main] LLM run 32/32 done; calls=858 cache_hits=1142 failures=162
+[main] wrote 5760 rows to sim_trial/main
+done: /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP/sim_trial
+report written to sim_trial/report
+Report: sim_trial/report (SUMMARY.md, tables/, figures/, pgf/)

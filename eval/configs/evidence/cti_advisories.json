@@ -1,0 +1,24 @@
+{
+  "schema_version": "llm-mtd-cti-v1",
+  "note": "Emulated threat-intelligence advisories for the testbed services. Text only; no strategy identifiers.",
+  "advisories": [
+    {
+      "id": "ADV-2026-0412",
+      "published": "2026-10-01",
+      "affects": "edge2_vm_s4",
+      "text": "Ingest worker image edge-worker:1.4 bundles a Java logging library vulnerable to JNDI lookup injection (CVE-2021-44228). Exploitation observed in the wild against IoT ingest services. Recommended: patch or harden the service; isolate the worker if exploitation is in progress."
+    },
+    {
+      "id": "ADV-2026-0388",
+      "published": "2026-09-12",
+      "affects": "edge2_gw",
+      "text": "Campaigns against edge gateways start with subnet discovery from a compromised sensor, then reuse learned gateway addresses for follow-up access. Address rotation of exposed gateway services invalidates learned addresses."
+    },
+    {
+      "id": "ADV-2026-0350",
+      "published": "2026-08-30",
+      "affects": "sen6",
+      "text": "Dual-homed sensors have been abused to flood a secondary edge path while the primary path stays quiet; steering the sensor to its primary path or metering it limits impact without losing telemetry."
+    }
+  ]
+}

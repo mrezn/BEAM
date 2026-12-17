@@ -1,0 +1,16 @@
+{
+  "BENIGN": "benign",
+  "DDoS": "traffic_pressure",
+  "DoS GoldenEye": "traffic_pressure",
+  "DoS Hulk": "traffic_pressure",
+  "DoS Slowhttptest": "traffic_pressure",
+  "DoS slowloris": "traffic_pressure",
+  "FTP-Patator": "exploit",
+  "Heartbleed": "exploit",
+  "Infiltration": "pivot",
+  "PortScan": "recon",
+  "SSH-Patator": "exploit",
+  "Web Attack Brute Force": "exploit",
+  "Web Attack Sql Injection": "exploit",
+  "Web Attack XSS": "exploit"
+}

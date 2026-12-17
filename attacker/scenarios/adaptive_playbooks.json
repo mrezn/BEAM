@@ -1,0 +1,51 @@
+{
+  "schema_version": "llm-mtd-attacker-playbook-v1",
+  "description": "Adaptive attacker policies for the journal campaign. The attacker is independent of the defender's game: it opens with a seeded choice, switches technique when the previous attempt was blocked, and otherwise persists or escalates. Strategy IDs refer to game/strategy_space*.json.",
+  "persist_probability": 0.35,
+  "playbooks": {
+    "sen4_edge2_clouddb": {
+      "opening": {"A10_subnet_rescan_edge2": 0.5, "A2_sensor_http_abuse_sen4": 0.5},
+      "on_blocked": {
+        "A10_subnet_rescan_edge2": "A2_sensor_http_abuse_sen4",
+        "A2_sensor_http_abuse_sen4": "A10_subnet_rescan_edge2",
+        "A6_sen4_edge_to_cloud_probe": "A10_subnet_rescan_edge2",
+        "A1_sensor_probe_sen4": "A2_sensor_http_abuse_sen4"
+      },
+      "on_success": {
+        "A10_subnet_rescan_edge2": "A6_sen4_edge_to_cloud_probe",
+        "A2_sensor_http_abuse_sen4": "A6_sen4_edge_to_cloud_probe",
+        "A6_sen4_edge_to_cloud_probe": "A6_sen4_edge_to_cloud_probe",
+        "A1_sensor_probe_sen4": "A10_subnet_rescan_edge2"
+      },
+      "fallback_order": ["A10_subnet_rescan_edge2", "A2_sensor_http_abuse_sen4", "A6_sen4_edge_to_cloud_probe", "A1_sensor_probe_sen4"]
+    },
+    "sen6_edge3_clouddb": {
+      "opening": {"A3_dual_homed_http_abuse_sen6": 0.6, "A8_sen6_alternate_edge2_probe": 0.4},
+      "on_blocked": {
+        "A3_dual_homed_http_abuse_sen6": "A8_sen6_alternate_edge2_probe",
+        "A8_sen6_alternate_edge2_probe": "A7_edge3_path_pressure_sen6",
+        "A7_edge3_path_pressure_sen6": "A8_sen6_alternate_edge2_probe"
+      },
+      "on_success": {
+        "A3_dual_homed_http_abuse_sen6": "A7_edge3_path_pressure_sen6",
+        "A8_sen6_alternate_edge2_probe": "A3_dual_homed_http_abuse_sen6",
+        "A7_edge3_path_pressure_sen6": "A7_edge3_path_pressure_sen6"
+      },
+      "fallback_order": ["A3_dual_homed_http_abuse_sen6", "A8_sen6_alternate_edge2_probe", "A7_edge3_path_pressure_sen6"]
+    },
+    "edge2_gateway_clouddb": {
+      "opening": {"A5_edge2_gateway_service_abuse": 0.6, "A9_edge2_worker_request_pressure": 0.4},
+      "on_blocked": {
+        "A5_edge2_gateway_service_abuse": "A9_edge2_worker_request_pressure",
+        "A9_edge2_worker_request_pressure": "A4_edge2_gateway_cloud_probe",
+        "A4_edge2_gateway_cloud_probe": "A5_edge2_gateway_service_abuse"
+      },
+      "on_success": {
+        "A5_edge2_gateway_service_abuse": "A5_edge2_gateway_service_abuse",
+        "A9_edge2_worker_request_pressure": "A5_edge2_gateway_service_abuse",
+        "A4_edge2_gateway_cloud_probe": "A5_edge2_gateway_service_abuse"
+      },
+      "fallback_order": ["A5_edge2_gateway_service_abuse", "A9_edge2_worker_request_pressure", "A4_edge2_gateway_cloud_probe"]
+    }
+  }
+}

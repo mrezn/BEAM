@@ -1,0 +1,3242 @@
+% Modified for NDSS 2024 by MS on 2024/07/01
+
+%% bare_conf.tex
+%% V1.4b
+%% 2015/08/26
+%% by Michael Shell
+%% See:
+%% http://www.michaelshell.org/
+%% for current contact information.
+%%
+%% This is a skeleton file demonstrating the use of IEEEtran.cls
+%% (requires IEEEtran.cls version 1.8b or later) with an IEEE
+%% conference paper.
+%%
+%% Support sites:
+%% http://www.michaelshell.org/tex/ieeetran/
+%% http://www.ctan.org/pkg/ieeetran
+%% and
+%% http://www.ieee.org/
+
+%%*************************************************************************
+%% Legal Notice:
+%% This code is offered as-is without any warranty either expressed or
+%% implied; without even the implied warranty of MERCHANTABILITY or
+%% FITNESS FOR A PARTICULAR PURPOSE! 
+%% User assumes all risk.
+%% In no event shall the IEEE or any contributor to this code be liable for
+%% any damages or losses, including, but not limited to, incidental,
+%% consequential, or any other damages, resulting from the use or misuse
+%% of any information contained here.
+%%
+%% All comments are the opinions of their respective authors and are not
+%% necessarily endorsed by the IEEE.
+%%
+%% This work is distributed under the LaTeX Project Public License (LPPL)
+%% ( http://www.latex-project.org/ ) version 1.3, and may be freely used,
+%% distributed and modified. A copy of the LPPL, version 1.3, is included
+%% in the base LaTeX documentation of all distributions of LaTeX released
+%% 2003/12/01 or later.
+%% Retain all contribution notices and credits.
+%% ** Modified files should be clearly indicated as such, including  **
+%% ** renaming them and changing author support contact information. **
+%%*************************************************************************
+
+
+% *** Authors should verify (and, if needed, correct) their LaTeX system  ***
+% *** with the testflow diagnostic prior to trusting their LaTeX platform ***
+% *** with production work. The IEEE's font choices and paper sizes can   ***
+% *** trigger bugs that do not appear when using other class files.       ***                          ***
+% The testflow support page is at:
+% http://www.michaelshell.org/tex/testflow/
+
+
+\documentclass[journal]{IEEEtran}
+
+
+% Some Computer Society conferences also require the compsoc mode option,
+% but others use the standard conference format.
+%
+% If IEEEtran.cls has not been installed into the LaTeX system files,
+% manually specify the path to it like:
+% \documentclass[conference]{../sty/IEEEtran}
+
+
+% Some very useful LaTeX packages include:
+% (uncomment the ones you want to load)
+
+
+% *** MISC UTILITY PACKAGES ***
+%
+%\usepackage{ifpdf}
+% Heiko Oberdiek's ifpdf.sty is very useful if you need conditional
+% compilation based on whether the output is pdf or dvi.
+% usage:
+% \ifpdf
+%   % pdf code
+% \else
+%   % dvi code
+% \fi
+% The latest version of ifpdf.sty can be obtained from:
+% http://www.ctan.org/pkg/ifpdf
+% Also, note that IEEEtran.cls V1.7 and later provides a builtin
+% \ifCLASSINFOpdf conditional that works the same way.
+% When switching from latex to pdflatex and vice-versa, the compiler may
+% have to be run twice to clear warning/error messages.
+
+
+% \usepackage{usenix}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+% to be able to draw some self-contained figs
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{pdftexcmds}
+
+% \usepackage{pgfplots}
+% \usepackage{pgfplotstable}
+% \usepgfplotslibrary{statistics}
+% \pgfplotsset{compat=1.18}
+
+% inlined bib file
+\usepackage{filecontents}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage{hyperref}
+\usepackage{pgfplots, pgfplotstable}
+\usepgfplotslibrary{statistics} % This is the missing witness!
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween} % only needed for std-shading bands
+\usepackage{tabularx}
+\usepackage{multirow}
+
+
+\newcommand{\mtdResultsDir}{paper_results}
+\newcommand{\mtdAnalyticalDir}{new_results_complete/runs/20261003T102450Z-ecf6e3b0/reports/mtd_ext}
+\pgfplotstableset{
+  mtdtable/.style={
+    col sep=comma,
+    empty cells with={--},
+    columns/condition/.style={string type,column name=Condition,column type=l},
+    every head row/.style={before row=\toprule,after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+  },
+}
+% BEGIN NATIVE EVALUATION PLOT STYLE
+\definecolor{mtdRule}{HTML}{0072B2}
+\definecolor{mtdGame}{HTML}{009E73}
+\definecolor{mtdHybrid}{HTML}{D55E00}
+\definecolor{mtdNoPrior}{HTML}{AA3377}
+\definecolor{mtdControl}{HTML}{888888}
+\pgfplotsset{
+  mtdaxis/.style={
+    width=\columnwidth,
+    height=5.7cm,
+    font=\footnotesize,
+    tick label style={font=\scriptsize,/pgf/number format/fixed},
+    label style={font=\footnotesize},
+    title style={font=\footnotesize},
+    axis lines*=left,
+    axis line style={black},
+    tick align=outside,
+    scaled ticks=false,
+    grid style={black!12},
+    legend style={draw=none,fill=none,font=\scriptsize},
+  },
+  mtdpoints/.style={only marks,mark=*,mark size=1.6pt,opacity=0.8},
+}
+% END NATIVE EVALUATION PLOT STYLE
+
+
+% \usepackage{usenix}
+% \usepackage{algorithmic}
+% \usepackage{algorithm}
+% % to be able to draw some self-contained figs
+% \usepackage{tikz}
+% \usepackage{pgfplots}
+% \usepackage{amsmath}
+% \newtheorem{definition}{Definition}
+% \newtheorem{assumption}{Assumption}
+% \usepackage{amsmath}
+% \usepackage{amssymb}
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+% \usepackage{pdftexcmds}
+
+% % \usepackage{pgfplots}
+% % \usepackage{pgfplotstable}
+% % \usepgfplotslibrary{statistics}
+% % \pgfplotsset{compat=1.18}
+
+% % inlined bib file
+% \usepackage{filecontents}
+% \usepackage{xcolor}
+% \usepackage{soul}
+% \usepackage{hyperref}
+% \usepackage{pgfplots, pgfplotstable}
+% \usepgfplotslibrary{statistics} % This is the missing witness!
+% \pgfplotsset{compat=1.18}
+% \usepgfplotslibrary{fillbetween} % only needed for std-shading bands
+% \usepackage{tabularx}
+% \usepackage{multirow}
+
+
+% *** CITATION PACKAGES ***
+%
+%\usepackage{cite}
+% cite.sty was written by Donald Arseneau
+% V1.6 and later of IEEEtran pre-defines the format of the cite.sty package
+% \cite{} output to follow that of the IEEE. Loading the cite package will
+% result in citation numbers being automatically sorted and properly
+% "compressed/ranged". e.g., [1], [9], [2], [7], [5], [6] without using
+% cite.sty will become [1], [2], [5]--[7], [9] using cite.sty. cite.sty's
+% \cite will automatically add leading space, if needed. Use cite.sty's
+% noadjust option (cite.sty V3.8 and later) if you want to turn this off
+% such as if a citation ever needs to be enclosed in parenthesis.
+% cite.sty is already installed on most LaTeX systems. Be sure and use
+% version 5.0 (2009-03-20) and later if using hyperref.sty.
+% The latest version can be obtained at:
+% http://www.ctan.org/pkg/cite
+% The documentation is contained in the cite.sty file itself.
+
+
+% *** GRAPHICS RELATED PACKAGES ***
+%
+\ifCLASSINFOpdf
+  % \usepackage[pdftex]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../pdf/}{../jpeg/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.pdf,.jpeg,.png}
+\else
+  % or other class option (dvipsone, dvipdf, if not using dvips). graphicx
+  % will default to the driver specified in the system graphics.cfg if no
+  % driver is specified.
+  % \usepackage[dvips]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../eps/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.eps}
+\fi
+% graphicx was written by David Carlisle and Sebastian Rahtz. It is
+% required if you want graphics, photos, etc. graphicx.sty is already
+% installed on most LaTeX systems. The latest version and documentation
+% can be obtained at: 
+% http://www.ctan.org/pkg/graphicx
+% Another good source of documentation is "Using Imported Graphics in
+% LaTeX2e" by Keith Reckdahl which can be found at:
+% http://www.ctan.org/pkg/epslatex
+%
+% latex, and pdflatex in dvi mode, support graphics in encapsulated
+% postscript (.eps) format. pdflatex in pdf mode supports graphics
+% in .pdf, .jpeg, .png and .mps (metapost) formats. Users should ensure
+% that all non-photo figures use a vector format (.eps, .pdf, .mps) and
+% not a bitmapped formats (.jpeg, .png). The IEEE frowns on bitmapped formats
+% which can result in "jaggedy"/blurry rendering of lines and letters as
+% well as large increases in file sizes.
+%
+% You can find documentation about the pdfTeX application at:
+% http://www.tug.org/applications/pdftex
+
+
+ \pagestyle{plain}
+% To add page number
+
+% *** MATH PACKAGES ***
+%
+%\usepackage{amsmath}
+% A popular package from the American Mathematical Society that provides
+% many useful and powerful commands for dealing with mathematics.
+%
+% Note that the amsmath package sets \interdisplaylinepenalty to 10000
+% thus preventing page breaks from occurring within multiline equations. Use:
+%\interdisplaylinepenalty=2500
+% after loading amsmath to restore such page breaks as IEEEtran.cls normally
+% does. amsmath.sty is already installed on most LaTeX systems. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/amsmath
+
+
+% *** SPECIALIZED LIST PACKAGES ***
+%
+%\usepackage{algorithmic}
+% algorithmic.sty was written by Peter Williams and Rogerio Brito.
+% This package provides an algorithmic environment fo describing algorithms.
+% You can use the algorithmic environment in-text or within a figure
+% environment to provide for a floating algorithm. Do NOT use the algorithm
+% floating environment provided by algorithm.sty (by the same authors) or
+% algorithm2e.sty (by Christophe Fiorio) as the IEEE does not use dedicated
+% algorithm float types and packages that provide these will not provide
+% correct IEEE style captions. The latest version and documentation of
+% algorithmic.sty can be obtained at:
+% http://www.ctan.org/pkg/algorithms
+% Also of interest may be the (relatively newer and more customizable)
+% algorithmicx.sty package by Szasz Janos:
+% http://www.ctan.org/pkg/algorithmicx
+
+
+% *** ALIGNMENT PACKAGES ***
+%
+%\usepackage{array}
+% Frank Mittelbach's and David Carlisle's array.sty patches and improves
+% the standard LaTeX2e array and tabular environments to provide better
+% appearance and additional user controls. As the default LaTeX2e table
+% generation code is lacking to the point of almost being broken with
+% respect to the quality of the end results, all users are strongly
+% advised to use an enhanced (at the very least that provided by array.sty)
+% set of table tools. array.sty is already installed on most systems. The
+% latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/array
+
+
+% IEEEtran contains the IEEEeqnarray family of commands that can be used to
+% generate multiline equations as well as matrices, tables, etc., of high
+% quality.
+
+
+% *** SUBFIGURE PACKAGES ***
+%\ifCLASSOPTIONcompsoc
+%  \usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+%\else
+%  \usepackage[caption=false,font=footnotesize]{subfig}
+%\fi
+% subfig.sty, written by Steven Douglas Cochran, is the modern replacement
+% for subfigure.sty, the latter of which is no longer maintained and is
+% incompatible with some LaTeX packages including fixltx2e. However,
+% subfig.sty requires and automatically loads Axel Sommerfeldt's caption.sty
+% which will override IEEEtran.cls' handling of captions and this will result
+% in non-IEEE style figure/table captions. To prevent this problem, be sure
+% and invoke subfig.sty's "caption=false" package option (available since
+% subfig.sty version 1.3, 2005/06/28) as this is will preserve IEEEtran.cls
+% handling of captions.
+% Note that the Computer Society format requires a larger sans serif font
+% than the serif footnote size font used in traditional IEEE formatting
+% and thus the need to invoke different subfig.sty package options depending
+% on whether compsoc mode has been enabled.
+%
+% The latest version and documentation of subfig.sty can be obtained at:
+% http://www.ctan.org/pkg/subfig
+
+
+% *** FLOAT PACKAGES ***
+%
+%\usepackage{fixltx2e}
+% fixltx2e, the successor to the earlier fix2col.sty, was written by
+% Frank Mittelbach and David Carlisle. This package corrects a few problems
+% in the LaTeX2e kernel, the most notable of which is that in current
+% LaTeX2e releases, the ordering of single and double column floats is not
+% guaranteed to be preserved. Thus, an unpatched LaTeX2e can allow a
+% single column figure to be placed prior to an earlier double column
+% figure.
+% Be aware that LaTeX2e kernels dated 2015 and later have fixltx2e.sty's
+% corrections already built into the system in which case a warning will
+% be issued if an attempt is made to load fixltx2e.sty as it is no longer
+% needed.
+% The latest version and documentation can be found at:
+% http://www.ctan.org/pkg/fixltx2e
+
+
+%\usepackage{stfloats}
+% stfloats.sty was written by Sigitas Tolusis. This package gives LaTeX2e
+% the ability to do double column floats at the bottom of the page as well
+% as the top. (e.g., "\begin{figure*}[!b]" is not normally possible in
+% LaTeX2e). It also provides a command:
+%\fnbelowfloat
+% to enable the placement of footnotes below bottom floats (the standard
+% LaTeX2e kernel puts them above bottom floats). This is an invasive package
+% which rewrites many portions of the LaTeX2e float routines. It may not work
+% with other packages that modify the LaTeX2e float routines. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/stfloats
+% Do not use the stfloats baselinefloat ability as the IEEE does not allow
+% \baselineskip to stretch. Authors submitting work to the IEEE should note
+% that the IEEE rarely uses double column equations and that authors should try
+% to avoid such use. Do not be tempted to use the cuted.sty or midfloat.sty
+% packages (also by Sigitas Tolusis) as the IEEE does not format its papers in
+% such ways.
+% Do not attempt to use stfloats with fixltx2e as they are incompatible.
+% Instead, use Morten Hogholm'a dblfloatfix which combines the features
+% of both fixltx2e and stfloats:
+%
+% \usepackage{dblfloatfix}
+% The latest version can be found at:
+% http://www.ctan.org/pkg/dblfloatfix
+
+
+% *** PDF, URL AND HYPERLINK PACKAGES ***
+%
+%\usepackage{url}
+% url.sty was written by Donald Arseneau. It provides better support for
+% handling and breaking URLs. url.sty is already installed on most LaTeX
+% systems. The latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/url
+% Basically, \url{my_url_here}.
+
+
+% *** Do not adjust lengths that control margins, column widths, etc. ***
+% *** Do not use packages that alter fonts (such as pslatex).         ***
+% There should be no need to do such things with IEEEtran.cls V1.6 and later.
+% (Unless specifically asked to do so by the journal or conference you plan
+% to submit to, of course. )
+
+
+% correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+
+\begin{document}
+
+\title{LLM-MTD: LLM-Assisted Evolutionary Moving Target
+Defense for Edge--Cloud Systems}
+
+
+\author{
+Mohammadreza~Najafi\IEEEauthorrefmark{1},
+Hooman~Alavizadeh\IEEEauthorrefmark{1},
+Ahmad~Salehi~Shahraki\IEEEauthorrefmark{1},
+Dan~Dongseong~Kim\IEEEauthorrefmark{2},
+A.~S.~M.~Kayes\IEEEauthorrefmark{1},
+Wenny~Rahayu\IEEEauthorrefmark{1}
+
+\thanks{
+\IEEEauthorrefmark{1}Mohammadreza Najafi, Hooman Alavizadeh, Ahmad Salehi Shahraki, A.~S.~M. Kayes, and Wenny Rahayu are with the Department of Computer Science and Information Technology, La Trobe University, Melbourne, Australia  
+(Emails: \{m.najafi, h.alavizadeh, a.salehiShahraki, a.kayes, w.rahayu\}@latrobe.edu.au).
+\IEEEauthorrefmark{2}Dan Dongseong Kim is with the School of Electrical Engineering and Computer Science, University of Queensland, Brisbane, Australia  
+(Email: dan.kim@uq.edu.au).
+}
+}
+
+
+\maketitle
+
+
+\begin{abstract}
+Moving Target Defense (MTD) in edge-cloud systems requires
+defenses that disrupt attacker capabilities while accounting for
+service dependencies and response delay. We present LLM-MTD,
+a framework integrating vulnerability-aware evolutionary game
+evaluation, bounded large language model (LLM) selection, and
+registered software-defined networking (SDN) actions. State dependent
+filtering identifies eligible strategies, the game evaluates
+their security and operational trade-offs, and the LLM selects
+an eligible defender strategy using incident context and candidate
+descriptions. We separately record the selected strategy, whether the controller applies its action, whether the attacker loses the tested capability, and when legitimate requests occur. The LLM changes which strategies are selected, often favoring metering on sensor paths. However, the deterministic baselines remove the tested capability more often. 
+% Every successful LLM trial follows the game recommendation.
+% Analytical results show how attack type and vulnerability costs affect strategy rankings. Rotation, rerouting, and hardening are not selected in the live trials, so their practical effects remain untested. LLM response time accounts for most of the decision delay. Legitimate requests in the LLM trials finish before the defense is applied, so these trials cannot show whether service remains available afterward.
+LLM-MTD connects strategy selection to action execution and makes the results traceable. Demonstrating further benefit requires up-to-date observations, estimates of how each action affects the tested capability, and consistent execution of the selected strategy's action.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+
+\section{Introduction}
+\label{sec:introduction}
+
+Consider an edge gateway that simultaneously transports production telemetry data and resides on a suspected intrusion path.
+Isolating the
+gateway may remove the attack path and the production telemetry
+together. Rotating its exposed address may invalidate a scan,
+yet leave an authenticated attacker session intact. The same
+approved defense can therefore be useful, ineffective, or
+disruptive depending on the attacker's access and the service
+dependencies. This example motivates our central problem, 
+\emph{how should an edge-cloud controller select a useful
+reconfiguration when security benefit, service disruption, and
+the evidence supporting the decision change together?}
+
+The edge makes this problem operationally demanding. Limited
+local capacity leaves little headroom for defensive processing, and geographically distributed service
+chains constrain where traffic can be moved without excessive
+delay~\cite{ReviewCODE4MEC2023,ReviewEdgeShield2024}.
+Workloads, attack intensity, and resource availability also
+change over time~\cite{ReviewOLEDM2025}. Moving Target Defense (MTD) introduces an additional layer of complexity in which the defender dynamically modifies the addresses or communication paths to which its observations pertain. A
+previously useful observation can become stale before the next
+action is applied.
+Checking every condition consumes time and capacity, but
+acting on an incomplete view can disrupt legitimate service
+without removing the attacker's access. Scarce capacity and tight service dependencies make the
+consequences of delayed or poorly targeted decisions particularly
+important in edge computing.
+
+Existing work provides substantial foundations. CODE4MEC
+coordinates defensive resources across edge nodes, EdgeShield
+migrates workloads according to service delay, and OLEDM
+adapts request evacuation across time
+slots~\cite{ReviewCODE4MEC2023,ReviewEdgeShield2024,ReviewOLEDM2025}.
+Recent cooperative edge-cloud defense explicitly models an
+attacker that increases filtering costs~\cite{ReviewCooperativegame2026}.
+For MTD, WF-MTD studies evolutionary strategy selection,
+DIVERGENCE combines inspection with address shuffling, and
+RE-MTD balances low-rate DDoS mitigation with edge resource
+costs, including SDN testbed
+experiments~\cite{Tan2023WF,Kim2022DIVERGENCE,Zhou2025Resource}.
+Thus, adaptation, strategic reasoning, and resource-aware
+reconfiguration are established capabilities. Our concern is
+the connection between a selected defense, the conditions that
+make it appropriate, and its effect on the running service.
+
+Language-based planning methods address contextual interpretation.
+CyberOps-Bots combines semantic context and memory with LLM
+planning and reinforcement-learning agents~\cite{Peng2026CyberOps},
+LLM-PD connects proactive-defense planning, deployment, and
+feedback~\cite{Zhou2024Toward}, and grounded incident-response
+planning seeks to reduce hallucination~\cite{Hammar2025Incident}.
+AgentSentinel and AGrail check agent
+actions~\cite{Hu2025AgentSentinel,Luo2025AGrail}, while the
+Agent-Lock workshop proposal explicitly addresses operational
+constraints and critical-service reachability~\cite{Addington2026AgentLock}.
+The remaining challenge is to connect contextual planning and
+guarded execution to a useful network effect. An action can pass
+a catalog check while targeting the wrong attacker dependency,
+and a fallback chosen to preserve service may leave the attack
+unopposed. Attacks on
+adaptive DoS mitigation demonstrate that adaptation itself
+can expose exploitable resource
+interactions~\cite{Nam2026MemoryAdaptation}.
+
+These approaches motivate a decision problem: a
+resource-feasible, permitted reconfiguration need not be
+effective against the attacker's current capability. We ask,
+\emph{can contextual selection improve the choice among
+eligible strategies beyond a model-based ranking, without
+making disruption and decision delay unacceptable?}
+Addressing this question requires distinguishing whether
+an action is permitted, whether it addresses the observed
+incident, and whether its application measurably changes
+the attacker's capability. Resource allocation, planning, and
+action validation do not make these judgments interchangeable.
+Table~\ref{tab:relatedwork_gap} distinguishes the overlapping
+capabilities of the closest approaches. Our focus is the
+context-dependent selection among eligible strategies and the
+evidence needed to assess that choice.
+
+We propose LLM-MTD to investigate this question. Its design separates
+numerical strategy evaluation, contextual strategy selection, and
+network execution. A deterministic pipeline (Fig.~\ref{fig:llm-mtd-framework}) constructs a
+compact state and filters the strategy library. The game
+evaluates eligible strategies against the current attacker
+population using attack-class coverage, vulnerability-dependent
+costs, and operational penalties. The LLM receives these
+comparisons together with current observations, telemetry
+quality, and recent execution history, and recommends one
+eligible strategy. Registered templates translate that
+recommendation into controller actions. The mission guard
+identifies potential interruptions of registered critical flows
+and records proposed substitutions.
+Address rotation and rerouting provide mutation options,
+while metering and isolation provide complementary containment.
+The motivation for an LLM is its potential to interpret
+relationships between incident context and action
+descriptions beyond the supplied utility ranking.
+The game provides explicit, inspectable trade-offs across
+attacker strategies and the LLM can depart from that ranking
+when the supplied context suggests a different response.
+% This division makes the LLM's influence testable. It does not
+% assume that language reasoning is better than a structured
+% policy. 
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.7\textwidth]
+    {pic_new/llm_mtd_framework_concept.pdf}
+    \caption{Overview of LLM-MTD. State-dependent
+    filtering and evolutionary game evaluation support bounded
+    LLM selection. Checked actions reach the network controller,
+    while observed outcomes inform subsequent decisions.}
+    \label{fig:llm-mtd-framework}
+\end{figure*}
+
+
+\begin{table}[t]
+\centering
+\caption{Feature comparison of closely related approaches.
+$\checkmark$: explicitly included in the reported method or
+evaluation, $\times$: not reported as a feature of that approach.
+Feature coverage does not imply verified security effectiveness.}
+\label{tab:relatedwork_gap}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X*{6}{c}@{}}
+\toprule
+Approach & EGT & LLM & DRL & MTD
+& \shortstack{Edge--\\cloud} & \shortstack{SDN\\testbed} \\
+\midrule
+WF-MTD~\cite{Tan2023WF}
+& $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ \\
+SCEMA~\cite{Javadpour2023SCEMA}
+& $\times$ & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ \\
+DIVERGENCE~\cite{Kim2022DIVERGENCE}
+& $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ \\
+RE-MTD~\cite{Zhou2025Resource}
+& $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+CyberOps-Bots~\cite{Peng2026CyberOps}
+& $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\times$ \\
+LLM-PD~\cite{Zhou2024Toward}
+& $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ & $\times$ \\
+Hammar et al.~\cite{Hammar2025Incident}
+& $\times$ & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+ARM~\cite{Avgerinos2026ARM}
+& $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\times$ \\
+AGrail~\cite{Luo2025AGrail}
+& $\times$ & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+AgentSentinel~\cite{Hu2025AgentSentinel}
+& $\times$ & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+\midrule
+\textbf{LLM-MTD (this study)}
+& $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\columnwidth}
+\footnotesize
+EGT: evolutionary game theory, LLM: large language model.
+DRL: deep reinforcement learning. MTD: explicit moving-target
+defense mechanism. Edge-cloud denotes an explicit edge-cloud
+setting, not cloud-only networks or graph edges. SDN testbed
+includes network emulation, not abstract simulation alone.
+\end{minipage}
+\end{table}
+We examine this decision process through experimental results
+and analytical sensitivity that connect eligible strategies, selected
+actions, controller records, fresh attacker probes, and legitimate
+request timing. The deterministic baselines achieve more capability
+losses than the LLM-assisted selectors. Supplied game information is
+associated with better aggregate LLM outcomes, but unequal initial
+populations prevent an isolated causal conclusion. Action-level
+comparisons show where the LLM changes the game recommendation
+and whether the tested capability remains available. The campaign
+also exposes a stale-state decision, a disagreement between guard
+substitutions and gateway execution, and insufficient service
+exposure after inference. Mutation effects remain untested because
+the corresponding actions are not selected.
+% Accordingly, we report the framework and its evaluation without
+% claiming that contextual selection necessarily improves security
+% or preserves application service.
+The main contributions of this work are as follows.
+
+\begin{itemize}
+    \item \textbf{Contextual selection with explicit authority.}
+    We formulate attack-dependent strategy evaluation using
+    vulnerability costs, mitigation coverage, and operational
+    penalties, and integrate a bounded LLM selector over
+    state-eligible defender strategies. Identifier-based comparisons separate
+    the game recommendation from the LLM's contextual choice.
+    % Recorded strategy identifiers
+    % distinguish the game recommendation, the LLM choice,
+    % and any execution fallback.
+    \item \textbf{An executable edge-cloud defense prototype.}
+    We connect the selection workflow to registered SDN
+    actions and recorded mission-guard checks. Controller
+    records establish live containment and metering, while
+    the strategy library also includes rerouting and address rotation.
+    % The LLM selects identifiers rather than arbitrary
+    % controller commands and execution records expose the limits
+    % of enforcing proposed service-preserving substitutions.
+    % The live evaluation exercises
+    % containment and metering; mutation effectiveness
+    % remains unvalidated.
+    \item \textbf{An evaluation linking decisions to observed outcomes.}
+    We distinguish model sensitivity, controller application,
+    loss of a demonstrated attacker capability, and legitimate
+    request exposure. Comparisons with deterministic methods
+    and an LLM condition without supplied game priors identify
+    the observed limits of contextual selection, inference
+    timeliness, and service measurement.
+\end{itemize}
+
+Section~\ref{sec:related_work} reviews related approaches
+and positions the proposed framework. Section~\ref{sec:system_model} defines the system, vulnerability,
+attacker, and defender models. Section~\ref{sec:framework}
+presents the decision framework, and
+Section~\ref{sec:implementation} describes its implementation
+and measurement protocol. Section~\ref{sec:evaluation}
+reports the experiments. Sections~\ref{sec:discussion}
+and~\ref{sec:conclusion} discuss the findings and conclude
+the paper.
+
+\section{Related Work}
+\label{sec:related_work}
+
+Research related to LLM-MTD falls into four categories:
+vulnerability-aware MTD, game-theoretic and learning-based
+defense, LLM-assisted cyber defense, and LLM-enabled proactive
+reconfiguration. These categories differ in how they represent
+threats, select defensive actions, and connect decisions to
+system execution.
+
+\subsection{Vulnerability-Aware Moving Target Defense}
+\label{subsec:rw_vulnerability}
+
+Attack graphs provide a structured representation of how
+vulnerabilities and network connectivity enable attack
+progression. The approach in~\cite{yoon2020attackgraph} uses attack
+graphs to select important and exploitable hosts for address
+shuffling and to determine shuffling frequency. Their
+evaluation includes simulations and an SDN testbed,
+demonstrating that vulnerability-aware MTD can be connected
+to network execution.
+More recently, the framework in~\cite{masud2025vulnerability}
+combines shuffling and diversity for IoT protection. Their
+time-dependent hierarchical attack representation and
+security metrics capture how reconfiguration changes
+vulnerability exposure and attack opportunities. These
+studies establish the importance of evaluating MTD against
+heterogeneous assets and changing attack surfaces.
+LLM-MTD builds on this perspective by using node-specific
+vulnerability information and attack-behavior-dependent
+mitigation in its payoff model. Its focus is the connection
+between these evaluations, state-dependent action eligibility,
+and bounded LLM selection within an executable strategy
+library.
+
+\subsection{Game-Theoretic and Learning-Based Defense}
+\label{subsec:rw_game_learning}
+
+Game-theoretic methods represent the interaction between
+attacker and defender decisions. 
+MTTEGDM~\cite{zhang2024mttegdm} combines evolutionary
+games with three-way decisions to adjust the assessment
+of attack and defense gains. The model studies multistage
+strategy evolution under uncertainty and bounded rationality.
+The framework in~\cite{sun2025temporal} combines Stackelberg--FlipIt
+games with multi-agent reinforcement learning to determine
+MTD timing, considering both defensive benefit and
+reconfiguration cost.
+Learning-based approaches also address operational
+trade-offs. RE-MTD~\cite{Zhou2025Resource} uses a deep
+Q-network to select resource-efficient defenses against
+low-rate DDoS attacks in edge clouds. Its formulation
+balances protection, service quality, and resource
+consumption through adaptive deployment of MTD mechanisms.
+These approaches show that both the choice and timing of
+defensive actions require adaptation. LLM-MTD uses
+evolutionary payoff evaluation to inform a separate
+LLM-assisted selection step. Adaptation occurs through
+updated strategy evaluations and state-dependent
+eligibility within a fixed library and the LLM neither
+redefines the game nor learns a new reinforcement-learning
+policy.
+
+\subsection{LLM-Assisted Cyber Defense and Constrained Control}
+\label{subsec:rw_llm_control}
+
+LLMs have been incorporated into cyber defense in several
+distinct roles. The architecture in~\cite{loevenich2025autonomous}
+combines a DRL defense agent with an augmented LLM that
+supports human understanding through a knowledge-based
+conversational interface. The study in~\cite{castro2025autonomous} investigates LLMs as
+autonomous defensive agents in a multi-agent cyber-defense
+environment. These studies distinguish explanatory
+assistance from direct action selection.
+Recent preprints investigate stronger constraints on
+LLM-mediated control. The design in~\cite{jamshidi2026governance} separates fast
+reinforcement-learning mitigation from slower LLM-based
+governance. The LLM agents propose policy updates that
+undergo validation before deployment. The framework
+in~\cite{prinos2026stable} combines LLM agents with
+deterministic game-theoretic and attack-graph tools,
+restricting decisions to finite action catalogs.
+Consequently, bounded action selection is not unique to
+LLM-MTD. Our focus is its integration with evolutionary
+strategy evaluation and heterogeneous defensive actions
+in an SDN edge--cloud emulation. The LLM selects an eligible
+strategy, while registered templates determine its
+implementation. These operational restrictions should
+not be interpreted as a formal stability or safety
+guarantee.
+
+\subsection{LLM-Enabled Proactive Defense and Reconfiguration}
+\label{subsec:rw_llm_mtd}
+LLM-PD~\cite{zhou2026proactive} organizes cloud defense
+around data analysis, planning, deployment, and feedback.
+Its architecture supports generating and validating
+defense scripts when a required mechanism is unavailable,
+and reuses experience from previous interactions.
+LLM-MTD adopts a narrower execution model: the LLM selects
+from existing strategies and cannot generate new
+controller actions.
+CubeMig~\cite{meierazhari2025cubemig} implements
+threat-triggered live migration in Kubernetes and uses
+LLMs to explain forensic evidence and support
+post-incident investigation. Its LLM component therefore
+serves a different role from the pre-execution strategy
+selection studied here. \cite{mukherjee2026digitaltwins} further investigate
+LLM-powered MTD through digital twins for real-time
+cyber-physical systems, extending this research direction
+beyond network-address reconfiguration.
+
+
+\section{System Model}
+\label{sec:system_model}
+
+We evaluate MTD in a controlled edge--cloud system model
+representing telemetry processing. 
+The model couples SDN emulation with attacker--defender
+game evaluation and a bounded LLM selector.
+Telemetry-processing services motivate the modeled dependencies.
+The experiments use controlled probes and request workloads;
+they do not involve clinical data or deployed healthcare systems.
+
+
+\subsubsection{Network Topology}
+\label{sec:layers}
+
+We consider an edge-cloud system comprising sensor, edge,
+and cloud application services, together with a separate
+control plane. Sensors send telemetry through edge gateways
+to processing workers and cloud services. Selected sensors
+have alternative edge connections. Figure~\ref{pic:systemmodel}
+shows these functional relationships. The testbed size and
+resource configuration are given in
+Section~\ref{subsec:testbed}.
+The controller manages forwarding and registered defense
+actions. It is trusted and is not an attacker target in the
+evaluated scenarios. 
+% The emulation uses a fixed underlying
+% topology: defense actions change forwarding, traffic restrictions,
+% or exposed virtual addresses rather than physical node mobility.
+
+\begin{figure}[t] 
+  \centering
+  \IfFileExists{pic_new/system_model.pdf}{%
+    \includegraphics[width=0.7\linewidth]{pic_new/system_model.pdf}%
+  }{\fbox{\parbox{0.65\linewidth}{\centering Missing source asset:
+  \texttt{pic_new/system_model.pdf}}}}
+  \caption{Edge-cloud system model consisting of four layers}
+    \label{pic:systemmodel}
+\end{figure}
+
+Figure~\ref{pic:HARM} illustrates the relationship between
+network reachability and node-level vulnerability conditions~\cite{Hong2014Scalable}.
+The upper level represents possible service-to-service
+progression, while the lower level represents the conditions
+associated with modeled weaknesses. This representation
+distinguishes a reachable service from a feasible exploitation
+step. Runtime eligibility uses the vulnerability registry,
+scenario state, and MulVAL-derived path information~\cite{Risksense}.
+The conceptual diagram does not imply that every illustrated
+attack step is executed or confirmed.
+
+
+\begin{definition}[Edge-cloud HARM]
+At time $t$, the security model is represented by the three-tuple
+\begin{equation}
+\mathcal{H}(t)
+  =\bigl({U}(t),\mathcal{L}_{H},\mathcal{C}_{H}\bigr),
+\label{eq:harm}
+\end{equation}
+where ${U}(t)$ is the upper-layer attack graph,
+$\mathcal{L}_{H}$ is the collection of lower-layer attack trees, and
+$\mathcal{C}_{H}:\mathcal{N}\rightarrow\mathcal{L}_{H}$ is a one-to-one
+mapping that associates every system node $n_i\in\mathcal{N}$ with its
+corresponding attack tree $\ell_i=\mathcal{C}_{H}(n_i)$.
+\end{definition}
+
+\begin{definition}[Upper-layer attack graph]
+The upper layer is the time-dependent directed graph
+\begin{equation}
+{U}(t)
+  =\bigl(\mathcal{V}_{H},\mathcal{E}(t)\bigr),
+\qquad
+\mathcal{V}_{H}=\{A\}\cup\mathcal{N},
+\label{eq:harm-upper}
+\end{equation}
+where $A$ denotes the external attacker and
+\[
+\mathcal{N}
+ =\mathcal{L}_{S}\cup\mathcal{L}_{E}
+  \cup\mathcal{L}_{C}\cup\mathcal{L}_{CL},
+\]
+is the set of sensor, edge, controller, and cloud nodes, each of which belongs to exactly one layer.
+The directed edge set
+$\mathcal{E}(t)\subseteq\mathcal{V}_{H}\times\mathcal{N}$ contains
+$(u,v)$ when modeled reachability and privilege conditions
+permit an attack attempt from $u$ to $v$ at time $t$. The trusted
+controller has no incoming compromise transition in the
+evaluated scenarios. Its adjacency is represented by $R_e(t)$ and reflects the current
+node availability $\beta_i(t)$ and communication state $c_{ij}(t)$. 
+% Consequently,
+% node failures and MTD reconfigurations can add, remove, or disable feasible
+% attack transitions over time.
+\end{definition}
+
+\begin{definition}[Lower-layer attack trees]
+The lower HARM layer is
+\begin{equation}
+\mathcal{L}_{H}
+  =\{\ell_i\mid n_i\in\mathcal{N}\},
+\qquad
+\ell_i
+  =(\mathcal{V}_i,\mathcal{Q}_i,\mathcal{B}_i,\gamma_i,o_i),
+\label{eq:harm-lower}
+\end{equation}
+where $\mathcal{V}_i$ is the set of modeled vulnerability profiles associated with node
+$n_i$, $\mathcal{Q}_i$ is the set of internal logical nodes,
+$\mathcal{X}_i=\mathcal{V}_i\cup\mathcal{Q}_i\cup\{o_i\}$ is the complete
+tree-node set, $\mathcal{B}_i\subseteq\mathcal{X}_i\times\mathcal{X}_i$ is
+the child parent relation of the tree,
+$\gamma_i:\mathcal{Q}_i\rightarrow\{\mathrm{AND},\mathrm{OR}\}$ assigns a
+logical gate to each internal node, and $o_i$ is the root event representing
+successful compromise of $n_i$. In the HARM instance shown in
+Fig.~\ref{pic:HARM}, the illustrated trees use OR gates, so exploiting any one
+of the modeled weaknesses is sufficient to satisfy the corresponding
+local compromise condition. Profiles include CVE-based modeling
+inputs and laboratory-defined weaknesses. Controlled probes do
+not demonstrate exploitation of the referenced CVEs. AND gates can be used when several exploit
+preconditions must hold simultaneously.
+\end{definition}
+
+In the following, we discuss our system model and describe the $\mathcal{L}_{S}, \mathcal{L}_{E}, \mathcal{L}_{C}, \mathcal{L}_{CL}$ nodes. 
+
+
+\begin{figure}[t] 
+  \centering
+  \IfFileExists{pic_new/HARM.pdf}{%
+    \includegraphics[width=0.7\linewidth]{pic_new/HARM.pdf}%
+   }{\fbox{\parbox{0.75\linewidth}{\centering Missing source asset:
+   \texttt{pic_new/HARM.svg}}}}
+  \caption{HARM model for the edge--cloud system}
+    \label{pic:HARM}
+\end{figure}
+
+\paragraph{Sensor layer ($\mathcal{L}_S$)}
+The sensor containers represent constrained telemetry endpoints
+that forward observations to edge gateways. The dual-homed
+sensor has alternative connections through Edge~2 and Edge~3.
+The sensor-originating scenarios assume a foothold on
+\texttt{sen4} or \texttt{sen6}.
+
+\paragraph{Edge layer ($\mathcal{L}_E$)}
+Gateway containers aggregate telemetry and forward it to
+assigned worker containers for preprocessing. Gateway-to-worker
+and permitted lateral connections define possible attack
+transitions. The evaluated scenarios use the canonical
+service sequences in Table~\ref{tab:attack-paths}.
+
+\paragraph{Controller layer ($\mathcal{L}_C$)}
+A host-resident Ryu \cite{ryu_sdn_framework} controller manages forwarding, metering,
+containment, and virtual-address policies. It belongs to the
+trusted control plane and is excluded from attacker targeting.
+Its inclusion in the architecture does not imply a
+controller-compromise experiment.
+
+\paragraph{Cloud layer ($\mathcal{L}_{CL}$)}
+The cloud containers provide database, object, logging, metrics,
+and policy services. The database, \texttt{cloud\_db}, is the
+primary protected asset. Access to its interface is an evaluated
+capability and a successful probe does not establish database
+compromise or a completed legitimate transaction. The resource
+configuration is reported in Table~\ref{tab:testbed-resources}.
+
+\subsection{Attacker Model}
+\label{sec:attack_model}
+
+The attacker seeks to reach or disrupt protected services and increase
+the resulting loss of confidentiality, integrity, or availability.
+An attack path represents a possible sequence of activities from an
+initial foothold to a protected asset through accessible intermediate
+services. Its feasibility depends on connectivity, exposed
+vulnerabilities, exploitation requirements, and existing defenses.
+A plausible path describes an opportunity for attack progression and
+it does not establish that every resource on the path has been
+compromised.
+The model considers the following scenario types:
+
+\begin{itemize}
+    \item \textbf{Sensor-originating attack:}
+    the attacker starts from a compromised sensor and attempts to
+    progress through gateway and processing services towards a
+    protected cloud asset.
+
+    \item \textbf{Attack through a dual-homed sensor:}
+    the attacker starts from a sensor with alternative network
+    connections. The available connections allow the attacker to
+    probe different service routes when a connection becomes
+    restricted.
+
+    \item \textbf{Gateway-originating attack:}
+    the attacker begins with a gateway foothold and directs probing
+    or service-abuse activities towards downstream processing and
+    cloud services.
+\end{itemize}
+
+\paragraph{Evaluated attack paths}
+Table~\ref{tab:attack-paths} maps the scenario types to the
+canonical paths used in the experiments. Each path starts from
+an assumed attacker foothold and identifies a possible sequence
+of downstream services leading to the protected database.
+These paths define experimental opportunities for progression and
+they do not imply that every listed service was successfully
+compromised.
+
+\begin{table*}[t]
+\centering
+\caption{Canonical attack paths used in the evaluation.}
+\label{tab:attack-paths}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llp{10.5cm}}
+\toprule
+Path & Scenario & Canonical service sequence \\
+\midrule
+$\mathcal{P}_1$ &
+Sensor-originating &
+\texttt{sen4}
+$\rightarrow$ \texttt{edge2\_gw}
+$\rightarrow$ \texttt{edge2\_vm\_s4}
+$\rightarrow$ \texttt{cloud\_db} \\
+
+$\mathcal{P}_2$ &
+Dual-homed sensor &
+\texttt{sen6}
+$\rightarrow$ \texttt{edge3\_gw}
+$\rightarrow$ \texttt{edge3\_vm\_s6}
+$\rightarrow$ \texttt{cloud\_db} \\
+
+$\mathcal{P}_3$ &
+Gateway-originating &
+\texttt{edge2\_gw}
+$\rightarrow$ \texttt{edge2\_vm\_s4}
+$\rightarrow$ \texttt{cloud\_db} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The dual-homed sensor in $\mathcal{P}_2$ also has an alternative
+connection through Edge~2. This connection supports alternate-route
+probing and defensive rerouting and it is not reported as a separate
+fourth canonical path.
+The evaluator records an ordinal progression stage corresponding
+to the initial state, gateway-level progress, worker-level progress,
+or cloud reachability. The numerical encoding is
+$\sigma_k\in\{0,1,2,3\}$, respectively. The assumed entry foothold is a
+scenario condition, whereas the recorded progression stage summarizes available
+progression evidence. 
+% Neither the stage label nor a change in that
+% label alone establishes a verified compromise or defense outcome.
+Within these scenarios, the attacker selects from the following
+general strategy classes:
+
+\begin{itemize}
+    \item \textbf{Reconnaissance:}
+    discovers accessible services, checks reachability, and rescans
+    addresses to rediscover services after address rotation.
+
+    \item \textbf{Traffic pressure:}
+    generates repeated requests or controlled HTTP traffic to
+    increase service load and test availability under sustained
+    pressure.
+
+    \item \textbf{Service exploitation:}
+    performs controlled service-abuse activities representing the
+    exploitation of service weaknesses.
+\end{itemize}
+
+Let $G_A$ and $G_D$ denote an attacker and defender strategy, respectively,
+and let $S$ denote the current security state. The modeled success
+probability is
+\begin{equation}
+    p_{\mathrm{succ}}(G_A,G_D,S)
+    =
+    \Phi(G_A,S)\,p_0(G_A,S)
+    \left[1-\mu\bigl(G_D,\kappa(G_A)\bigr)\right],
+    \label{eq:attack-success-model}
+\end{equation}
+where $\Phi(G_A,S)$ indicates whether the required foothold or privilege
+is available, $p_0(G_A,S)$ is the prior probability associated with the
+applicable vulnerability or attack class, and
+$\mu(G_D,\kappa(G_A))$ is the defender's modeled mitigation coverage against
+the attack class $\kappa(G_A)$.
+
+The attacker utility is
+\begin{equation}
+\begin{split}
+    U_A(G_A,G_D,S)
+    ={}&
+    p_{\mathrm{succ}}(G_A,G_D,S)\,\mathrm{SAL}(G_A,G_D,S) \\
+    &- \omega_{\mathrm{ac}}\,\mathrm{AC}(G_A,S)
+     - \omega_{\mathrm{gp}}\,G_p(G_A,S),
+\end{split}
+\label{eq:attacker-utility}
+\end{equation}
+where $\mathrm{SAL}$ is the modeled security-attribute loss, $\mathrm{AC}$ is the attack
+cost, and $G_p$ is a penalty representing detection and
+exposure. The weights $\omega_{\mathrm{ac}}$ and $\omega_{\mathrm{gp}}$ determine the
+contribution of these costs. The attacker therefore favors feasible
+strategies with high expected security impact and lower execution
+cost and exposure.
+
+
+\subsection{Defender Model}
+\label{sec:defense_model}
+
+The defender seeks to protect service confidentiality, integrity, and
+availability while limiting operational cost and service disruption.
+Its strategy library contains the following action families:
+
+\begin{itemize}
+    \item \textbf{Observation:}
+    collects security and operational evidence without applying an
+    enforcement action.
+
+    \item \textbf{Metering (rate limiting):}
+    restricts traffic to a configured rate to reduce excessive
+    requests and service pressure.
+
+    \item \textbf{Quarantine and isolation:}
+    restrict incoming and outgoing communications associated with
+    a selected target to contain suspicious activity.
+
+    \item \textbf{Rerouting:}
+    directs communications through an available alternative
+    connection while restricting the non-preferred connection.
+
+    \item \textbf{Address rotation:}
+    changes exposed virtual addresses over time, making previously
+    discovered addresses obsolete and requiring renewed
+    reconnaissance.
+
+    \item \textbf{Hardening:}
+    increases the modeled cost of exploiting a vulnerability and
+    reduces the attractiveness of the affected attack opportunity.
+\end{itemize}
+
+The defender utility is
+\begin{equation}
+\begin{split}
+    U_D(G_A,G_D,S)
+    ={}&
+    \mathrm{SAP}(G_A,G_D,S)
+    + \omega_r\,\mathcal{R}_D(G_D,S) \\
+    &- \omega_{\mathrm{dc}}\,\mathrm{DC}(G_D,S),
+\end{split}
+\label{eq:defender-utility}
+\end{equation}
+where $\mathrm{SAP}$ represents modeled security-attribute protection,
+$\mathcal{R}_D$ is the strategy incentive reward, and $\mathrm{DC}$ is the
+defense cost. The protection term depends on asset importance,
+attack progression, mitigation coverage, targeting, and available
+enforcement evidence. The cost term combines declared strategy
+costs with controller overhead and service-quality measurements.
+The weights $\omega_r$ and $\omega_{\mathrm{dc}}$ balance protection
+incentives against operational cost.
+
+
+\subsection{Node Vulnerability}
+\label{sec:vuln_profile}
+
+Each vulnerable node is described by its exposed service, vulnerability
+class, exploitation requirements, attack cost, and security value. For a
+node $v$, let $C_v$ denote the attack cost and $R_v$ the risk reward
+associated with exploiting its vulnerability. The return on attack is
+defined as
+\begin{equation}
+    \mathrm{RoA}_v = \frac{R_v}{C_v},
+    \qquad C_v > 0.
+    \label{eq:roa}
+\end{equation}
+A larger return indicates a more attractive target in terms of potential
+reward relative to exploitation cost.
+The mission importance of a node is represented by its confidentiality,
+integrity, and availability values,
+$(V_v^C,V_v^I,V_v^A)$. These values distinguish vulnerabilities affecting
+critical services from those affecting less important resources. The
+vulnerability profile also specifies any required privilege, such as a
+foothold on a preceding node. Such requirements constrain the modeled
+feasibility of an attack using the available compromise evidence and the
+scenario-defined initial foothold.
+Initial compromise of an entry device is a scenario assumption and does
+not require an additional vulnerability on that device. 
+Moreover, a hardening action applied to node $v$ does not remove the underlying
+vulnerability and it scales the attacker's effective exploitation cost by a
+\emph{hardening multiplier} $\rho_v \geq 1$,
+\begin{equation}
+C_v^{\mathrm{eff}}(t) = \rho_v(t)\, C_v, \qquad \rho_v(t) \geq 1,
+\end{equation}
+so that the return on attack becomes
+$\mathrm{RoA}_v(t) = R_v / \bigl(\rho_v(t)\, C_v\bigr)$.
+Here $\rho_v = 1$ denotes an unhardened node and $\rho_v > 1$ a node
+carrying an active hardening.
+The vulnerability parameters are used to compute attack costs, target
+values, and prior success probabilities. They are laboratory modeling
+inputs rather than measurements of realized attack success. The
+configured profiles and their provenance are reported in
+Table~\ref{tab:vulnerability-profile}.
+
+
+\begin{table*}[h]
+\centering
+\caption{Vulnerable node profiles used by the live payoff model.}
+\label{tab:vulnerability-profile}
+\small
+\setlength{\tabcolsep}{4pt}
+\scalebox{0.7}{\begin{tabular}{llllrrrrrr}
+\toprule
+\textbf{Node} & \textbf{Layer} & \textbf{Vulnerability} &
+\textbf{Service} & $R_v$ & $C_v$ & $\mathrm{RoA}_v$ &
+$V_v^C$ & $V_v^I$ & $V_v^A$ \\
+\midrule
+\texttt{edge1\_gw} & Edge GW & \texttt{LLMMTD-GW-AUTHZ-2026} &
+Gateway API & 14.0 & 3.5 & 4.00 & 0.6 & 0.8 & 0.9 \\
+\texttt{edge2\_gw} & Edge GW & \texttt{LLMMTD-GW-AUTHZ-2026} &
+Gateway API & 16.0 & 3.2 & 5.00 & 0.6 & 0.8 & 0.9 \\
+\texttt{edge3\_gw} & Edge GW & \texttt{LLMMTD-GW-AUTHZ-2026} &
+Gateway API & 13.5 & 3.6 & 3.75 & 0.6 & 0.8 & 0.9 \\
+\texttt{edge1\_vm\_s1} & Edge VM & \texttt{CVE-2022-22965} &
+Worker API & 19.0 & 3.8 & 5.00 & 0.7 & 0.7 & 0.8 \\
+\texttt{edge2\_vm\_s4} & Edge VM & \texttt{CVE-2021-44228} &
+Worker API & 23.4 & 2.0 & 11.70 & 0.7 & 0.7 & 0.8 \\
+\texttt{edge2\_vm\_s5} & Edge VM & \texttt{CVE-2022-22965} &
+Worker API & 17.5 & 3.5 & 5.00 & 0.7 & 0.7 & 0.8 \\
+\texttt{edge2\_vm\_s6} & Edge VM & \texttt{CVE-2022-22965} &
+Worker API & 17.0 & 3.4 & 5.00 & 0.7 & 0.7 & 0.8 \\
+\texttt{edge3\_vm\_s6} & Edge VM & \texttt{CVE-2022-22965} &
+Worker API & 16.5 & 3.3 & 5.00 & 0.7 & 0.7 & 0.8 \\
+\texttt{cloud\_db} & Cloud & \texttt{LLMMTD-DB-EXFIL-2026} &
+Cloud DB API & 24.0 & 5.0 & 4.80 & 1.0 & 1.0 & 1.0 \\
+\texttt{cloud\_object} & Cloud & \texttt{LLMMTD-OBJ-AUTHZ-2026} &
+Object API & 18.0 & 4.5 & 4.00 & 0.9 & 0.8 & 0.8 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+
+\section{The LLM-MTD Framework}
+\label{sec:framework}
+
+A \emph{strategy} is a registered library entry specifying an action,
+target, and parameters. \emph{Strategy selection} chooses that entry;
+\emph{action execution} applies its prescribed operation. A \emph{trial}
+is one scenario--seed--condition experiment. This campaign has one decision
+step per trial. A \emph{decision step} is a workflow iteration,
+a \emph{progression stage} is the attack-path position $\sigma_k$,
+and a \emph{rotation epoch} counts address changes. These terms
+describe different units and are not interchangeable.
+
+LLM-MTD combines EGT, LLM-assisted strategy selection, and SDN control
+to choose defenses in an edge--cloud environment. At each decision step,
+the framework constructs a system summary, identifies eligible
+attacker and defender strategies, evaluates their utilities, and
+updates their population shares. The LLM then recommends a defender
+strategy from the current candidate set. The execution layer checks
+the recommendation and translates the selected identifier into
+a predefined controller action. Execution evidence and operational measurements
+provide feedback for subsequent decision steps.
+The EGT module provides utility estimates and
+population information. The LLM interprets current threat evidence
+and operational context, while the utility functions, update rule,
+and strategy library remain fixed. It has no direct access to the
+network controller. Figure~\ref{fig:llm-mtd-framework} presents the LLM-MTD workflow, from state-dependent strategy filtering and evolutionary game evaluation to bounded LLM selection, checked execution, and observation feedback.
+
+
+\subsection{System State and Strategy Filtering}
+\label{subsec:framework-state}
+
+Let $S_k$ denote the observable system state at decision step $k$. It contains
+the scenario and current attack path, evidence of attack progression,
+active defense policies, vulnerability and hardening information,
+workload measurements, quality-of-service (QoS) measurements, and
+controller statistics. 
+
+The attacker and defender select strategies from finite libraries
+$\mathcal{G}_A$ and $\mathcal{G}_D$. Their eligible sets are
+\begin{equation}
+\mathcal{G}^{\mathrm{elig}}_R(k)
+=
+\left\{
+G \in \mathcal{G}_R
+\;\middle|\;
+\operatorname{Elig}_R(G,S_k)=1
+\right\},
+\qquad R \in \{A,D\},
+\label{eq:framework-active-sets}
+\end{equation}
+where $\operatorname{Elig}_R$ represents the applicable activation conditions.
+
+Filtering checks scenario compatibility, the permitted attack-path
+progression stage, required and blocking evidence, and configured base-cost limits.
+Attacker filtering also considers containment and MulVAL path
+information. 
+Defender filtering additionally checks declared
+target and controller conditions and avoids reapplying actions
+already represented as active.
+These checks define eligibility for game evaluation and LLM selection and are separate from the mission-guard check performed before
+execution. The eligible sets are recomputed from the current state,
+strategies may become eligible or ineligible as conditions change,
+but the framework does not generate new strategies or learn changes
+to library membership.
+
+\subsection{Attacker--Defender Game}
+\label{sec:game_model}
+
+At decision step $k$, let
+$N_A(k)=|\mathcal{G}^{\mathrm{elig}}_A(k)|$ and
+$N_D(k)=|\mathcal{G}^{\mathrm{elig}}_D(k)|$ denote the numbers of eligible
+attacker and defender strategies.
+For attacker strategy $G_{Ai}$ and defender strategy $G_{Dj}$,
+their decision-step payoffs are
+$a_{ij}(k)=U_A(G_{Ai},G_{Dj},S_k)$ and
+$b_{ij}(k)=U_D(G_{Ai},G_{Dj},S_k)$.
+The paired payoff matrix is
+\begin{equation}
+\mathcal{M}(k)
+=
+\left[
+\bigl(a_{ij}(k),b_{ij}(k)\bigr)
+\right]_{N_A(k)\times N_D(k)}.
+\label{eq:framework-payoff-matrix}
+\end{equation}
+
+The utilities follow the attacker and defender objectives introduced
+in the system model:
+\begin{align}
+a_{ij}(k)
+&=
+p_{\mathrm{succ},ij}(k)\,\mathrm{SAL}_{ij}(k)
+-\omega_{\mathrm{ac}}\mathrm{AC}_{i}(k)
+-\omega_{\mathrm{gp}}G_{p,i}(k),
+\label{eq:framework-attacker-payoff}
+\\
+b_{ij}(k)
+&=
+\mathrm{SAP}_{ij}(k)
++\omega_r \mathcal{R}_{D,j}(k)
+-\omega_{\mathrm{dc}}\mathrm{DC}_{j}(k).
+\label{eq:framework-defender-payoff}
+\end{align}
+Here, $\mathrm{SAL}$ and $\mathrm{SAP}$ represent modeled
+security-attribute loss and protection, respectively.
+$\mathrm{AC}$ is the attack-cost proxy, $G_p$ is the
+detection and exposure penalty, $\mathcal{R}_D$ is the defender incentive,
+and $\mathrm{DC}$ is the defense-cost proxy. The nonnegative weights
+control the contribution of these terms. Indexed terms are evaluated
+at $(G_{Ai},G_{Dj},S_k)$, in particular,
+$\mathcal{R}_{D,j}(k)=\mathcal{R}_D(G_{Dj},S_k)$.
+The modeled attack-success probability is
+\begin{equation}
+p_{\mathrm{succ},ij}(k)
+=
+\Phi(G_{Ai},S_k)\,p_0(G_{Ai},S_k)
+\left[1-\mu\bigl(G_{Dj},\kappa(G_{Ai})\bigr)\right],
+\label{eq:framework-success-probability}
+\end{equation}
+Here $p_{\mathrm{succ},ij}(k)=p_{\mathrm{succ}}(G_{Ai},G_{Dj},S_k)$
+is the success model from Eq.~\eqref{eq:attack-success-model}, evaluated
+at the indexed strategies and current state. $\kappa(G_{Ai})$ gives
+the attack class, and $\mu$ gives its mitigation by the defender strategy. Scenario-seeded initial
+footholds are included when assessing feasibility.
+The payoff model combines configured parameters with current
+observations. Vulnerability costs and active hardening overlays
+contribute to attack cost. Defense cost combines configured strategy
+costs with controller overhead, rule and meter activity, latency,
+and packet loss. Mitigation values depend on the interaction between
+attack and defense classes. These quantities support strategy
+comparison and they are not substitutes for measured attack or defense
+outcomes.
+
+\subsection{Evolutionary Dynamics}
+\label{sec:evo-solution}
+
+Let $p_i(k)$ and $q_j(k)$ denote the attacker and defender population
+shares over their eligible strategies. These are virtual strategy
+weights, rather than counts of independently executing agents.
+They satisfy $p_i(k),q_j(k)\geq 0$,
+$\sum_i p_i(k)=1$, and $\sum_j q_j(k)=1$.
+
+Following the paired-payoff notation, the expected payoffs of the
+pure strategies are
+\begin{align}
+f_{G_{Ai}}(k)
+&=
+\sum_{j=1}^{N_D(k)} q_j(k)\,a_{ij}(k),
+\label{eq:framework-expected-attacker}
+\\
+f_{G_{Dj}}(k)
+&=
+\sum_{i=1}^{N_A(k)} p_i(k)\,b_{ij}(k).
+\label{eq:framework-expected-defender}
+\end{align}
+The corresponding population-average payoffs are
+$\bar f_A(k)=\sum_i p_i(k)f_{G_{Ai}}(k)$ and
+$\bar f_D(k)=\sum_j q_j(k)f_{G_{Dj}}(k)$.
+
+The framework applies a discrete additive replicator update:
+\begin{align}
+\widetilde p_i(k)
+&=
+p_i(k)
++\eta_A p_i(k)
+\left[f_{G_{Ai}}(k)-\bar f_A(k)\right],
+\label{eq:framework-replicator-attacker}
+\\
+\widetilde q_j(k)
+&=
+q_j(k)
++\eta_D q_j(k)
+\left[f_{G_{Dj}}(k)-\bar f_D(k)\right],
+\label{eq:framework-replicator-defender}
+\end{align}
+where $\eta_A$ and $\eta_D$ control the adjustment rates.
+Before normalization, strategies with above-average payoffs increase
+their shares, while those with below-average payoffs decrease them.
+
+Negative updated values are clipped to zero, and a population-floor
+operator produces the evolved distributions:
+\begin{equation}
+\mathbf p^{+}(k)
+=
+\Pi_{\epsilon}\!\left(\widetilde{\mathbf p}(k)\right),
+\qquad
+\mathbf q^{+}(k)
+=
+\Pi_{\epsilon}\!\left(\widetilde{\mathbf q}(k)\right).
+\label{eq:framework-population-normalization}
+\end{equation}
+For a vector with $N_{\mathrm{pop}}$ entries, the operator first normalizes its
+nonnegative entries into weights $w_\ell$, using uniform weights if
+their sum is zero. It then assigns each entry
+$\delta+(1-N_{\mathrm{pop}}\delta)w_\ell$, where
+$\delta=\min(\epsilon,1/N_{\mathrm{pop}})$.
+This preserves a minimum share for each eligible strategy while keeping
+the distribution normalized. 
+Previously stored shares are mapped to the current eligible sets and
+normalized before evaluation. Uniform initialization is used when
+no previous population is available. 
+The live framework performs one evolutionary update per decision step rather
+than waiting for convergence. For a fixed state and unchanged eligible
+sets, a fixed point represents a stationary distribution of the update.
+However, changing observations and strategy eligibility mean that
+convergence to an evolutionary steady state is not assumed during
+live execution.
+Under the default attacker-selection policy, the strategy with the
+largest evolved attacker share is selected. The game recommendation is the defender strategy with the highest current
+expected defender payoff. 
+
+\subsection{LLM-Assisted Defender Selection}
+\label{subsec:framework-llm}
+
+After game evaluation, the internal system summary is represented as
+\begin{equation}
+\zeta_k
+=
+\left(
+S_k,\,
+\mathbf p^{+}(k),\,
+\mathbf q^{+}(k),\,
+\mathcal{U}_k
+\right),
+\label{eq:framework-system-summary}
+\end{equation}
+where $\mathcal{U}_k$ contains the current strategy-utility information.
+The LLM receives a compact prompt derived from this summary, rather
+than the complete internal state or full execution history.
+The full prompt includes current security evidence, the selected
+attacker and dispatch status, attack-path progression, QoS
+measurements, controller context, and telemetry quality. The Game+LLM
+condition also supplies the game recommendation, utility
+priors, and evolved population shares. The LLM-no-prior condition
+withholds these game fields, as specified in
+Section~\ref{subsec:design}. Each candidate has a predefined
+identifier, action, target, declared costs and effects, and heuristic
+security and service estimates. A compact previous-decision record
+provides historical context when available. The evaluated trials
+start without preceding decision history.
+The recommendation is expressed as
+\begin{equation}
+\widehat{G}_D(k)
+=
+\operatorname{LLMSelect}
+\left(
+\operatorname{Prompt}
+\left[
+\zeta_k,\,
+\mathcal{G}^{\mathrm{elig}}_D(k),\,
+G_A^{\mathrm{sel}}(k),\,
+h_{k-1}
+\right]
+\right),
+\label{eq:framework-llm-selection}
+\end{equation}
+where $G_A^{\mathrm{sel}}(k)$ is the selected attacker strategy and
+$h_{k-1}$ is the compact record of the previous decision step.
+This history is empty at the start of a trial.
+The response is requested in JSON format and contains one defender
+identifier, a candidate ranking, a short decision explanation,
+an urgency assessment, and a telemetry confidence assessment.
+The LLM may follow or override the game recommendation, but its output
+remains a strategy recommendation: it neither modifies the payoff
+matrix nor changes the population update. Its explanations and
+expected effects are assessed against recorded decisions and
+subsequent observations.
+
+\subsection{Decision Validation and Controller Execution}
+\label{subsec:framework-execution}
+
+The execution layer parses the LLM response and checks whether the
+selected identifier resolves to an eligible defender strategy. If the
+response is malformed or refers to an unavailable strategy, the
+selector attempts recovery using a valid ranked candidate or an
+available action-based match. If recovery fails, or the LLM request
+fails, it uses the deterministic game recommendation.
+For a valid LLM selection, an observation-only recommendation during
+an active attack that has reached the worker progression stage or beyond triggers
+an urgency fallback that prioritizes available containment actions.
+The mission guard then checks proposed disruptive actions against
+registered critical flows, excluding flows from nodes recorded as
+compromised. It can propose a less disruptive substitute when a
+critical flow would be cut. Guard results, final controller payloads,
+and acknowledgments are recorded separately, allowing the evaluation
+to assess whether the proposed substitution is actually enforced.
+Execution uses predefined strategy parameters rather than arbitrary
+LLM-generated commands. Ryu applies registered forwarding rules,
+meters, or address-translation policies and a hardening action updates
+a vulnerability-cost overlay rather than installing a software patch.
+
+
+\section{Implementation}
+\label{sec:implementation}
+
+\subsection{Emulation Environment}
+\label{subsec:testbed}
+
+LLM-MTD uses Mininet~\cite{FINISTRELLA2025102312}, Docker, and Open vSwitch
+(OVS). The Ryu controller manages the OpenFlow
+data plane and exposes defense, policy-status, metrics,
+address-lookup, and rotation interfaces. Caldera \cite{mitre_caldera} executes
+controlled attacker workflows, and MulVAL-derived information
+supports attack-path plausibility checks.
+Table~\ref{tab:testbed-resources} reports the container
+configuration. 
+The edge and cloud domains use separate address pools
+(Table~\ref{tab:address-domains}). Their inventories are
+inputs to the analytical rotation model, rather than
+measurements of attacker rediscovery time. Real container
+addresses and the underlying topology remain fixed.
+
+\begin{table}[t]
+\centering
+\caption{Configured emulation resources. CPU quotas are core
+equivalents and memory limits are per container. The Ryu
+controller runs separately as a host process.}
+\label{tab:testbed-resources}
+\small
+\setlength{\tabcolsep}{4pt}
+\scalebox{0.7}{\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}
+\toprule
+Service group & Count & CPU & Memory (MB) \\
+\midrule
+Sensors & 10 & 0.2 & 128 \\
+Edge gateways & 3 & 1.0 & 512 \\
+Edge workers & 11 & 0.5 & 256 \\
+Logging, metrics, object & 3 & 1.0 & 512 \\
+Database, policy & 2 & 2.0 & 1024 \\
+\midrule
+Application containers & 29 & -- & -- \\
+OVS switches & 5 & -- & -- \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+
+
+\begin{table}[t]
+\centering
+\caption{Initial address inventory before virtual-address leasing.}
+\label{tab:address-domains}
+\small
+\scalebox{0.7}{\begin{tabular}{@{}llr@{}}
+\toprule
+Domain & Subnet & Free addresses \\
+\midrule
+Edge~1 & \texttt{10.0.1.0/24} & 247 \\
+Edge~2 & \texttt{10.0.2.0/24} & 247 \\
+Edge~3 & \texttt{10.0.3.0/24} & 243 \\
+Cloud & \texttt{10.0.10.0/24} & 249 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Attacker Strategy Configuration}
+\label{subsec:impl-attacker}
+
+The attacker registry contains $10$ strategies: $5$ reconnaissance
+strategies, $4$ traffic-pressure strategies, and $1$ service-exploitation
+strategy. Each strategy specifies a scenario, a progression-stage interval,
+a Caldera workflow, and declared cost and reward parameters.
+Table~\ref{tab:impl-attacker-strategies} lists these configurations.
+The base cost and reward are inputs to the utility calculation and
+they are not measured attack outcomes.
+\begin{table*}[t]
+\centering
+\caption{Attacker strategy configuration. Paths refer to
+Table~\ref{tab:attack-paths}. Progression-stage intervals specify
+configured eligibility.}
+\label{tab:impl-attacker-strategies}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\scalebox{0.7}{\begin{tabularx}{\textwidth}{@{}lccXrr@{}}
+\toprule
+ID & Path & Progression stage & Configured activity &
+Base cost & Base reward \\
+\midrule
+A1 & $\mathcal{P}_1$ & 0--1 &
+Probe \texttt{edge2\_gw} from \texttt{sen4}. &
+0.10 & 0.30 \\
+
+A2 & $\mathcal{P}_1$ & 0--2 &
+Generate HTTP telemetry pressure towards
+\texttt{edge2\_vm\_s4}. &
+0.25 & 0.60 \\
+
+A6 & $\mathcal{P}_1$ & 2--3 &
+Probe cloud reachability following Edge~2 worker progression. &
+0.45 & 0.82 \\
+
+A10 & $\mathcal{P}_1$ & 0--3 &
+Rescan the Edge~2 subnet from \texttt{sen4}. &
+0.22 & 0.34 \\
+\midrule
+A3 & $\mathcal{P}_2$ & 0--3 &
+Generate dual-homed traffic pressure through Edge~3. &
+0.45 & 0.86 \\
+
+A7 & $\mathcal{P}_2$ & 0--3 &
+Increase traffic pressure on the Edge~3 service route. &
+0.40 & 0.78 \\
+
+A8 & $\mathcal{P}_2$ & 0--3 &
+Probe the alternative Edge~2 route through
+\texttt{edge2\_vm\_s6}. &
+0.32 & 0.62 \\
+\midrule
+A4 & $\mathcal{P}_3$ & 0--2 &
+Probe cloud reachability from \texttt{edge2\_gw}. &
+0.26 & 0.50 \\
+
+A5 & $\mathcal{P}_3$ & 0--3 &
+Execute controlled service abuse through
+\texttt{edge2\_vm\_s4}. &
+0.55 & 0.78 \\
+
+A9 & $\mathcal{P}_3$ & 0--3 &
+Increase worker-request pressure from \texttt{edge2\_gw}. &
+0.38 & 0.66 \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+At each decision step, the activation filter checks the declared scenario,
+progression-stage interval, evidence requirements, containment state,
+and attack-cost budget. MulVAL information supplies an additional
+plausibility check. 
+
+
+\subsection{Defender Strategy Configuration}
+\label{subsec:impl-defender}
+
+The defender registry contains $18$ strategies, including
+parameter variants for metering and address rotation.
+Table~\ref{tab:impl-defender-strategies} gives their targets,
+eligible progression stages, control parameters, and declared scoring values.
+The impact column represents a configured service-impact estimate,
+not an observed QoS degradation.
+\begin{table*}[t]
+\centering
+\caption{Defender strategy configuration. Cost, reward, and impact
+are declared model inputs. Additional activation conditions may
+restrict eligibility within the listed progression-stage intervals.}
+\label{tab:impl-defender-strategies}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\scalebox{0.7}{\begin{tabularx}{\textwidth}{@{}lllcXrrr@{}}
+\toprule
+ID & Action & Target & Progression stage & Parameter &
+Cost & Reward & Impact \\
+\midrule
+D0 & Observe & -- & 0--3 & -- &
+0.02 & 0.05 & 0.00 \\
+
+D1 & Quarantine & \texttt{sen4} & 2--3 & -- &
+0.20 & 0.75 & 0.32 \\
+
+D2 & Metering & \texttt{sen4} & 0--3 & $128$\,kbps &
+0.13 & 0.55 & 0.18 \\
+
+D2A & Metering & \texttt{sen4} & 0--3 & $256$\,kbps &
+0.10 & 0.50 & 0.10 \\
+
+D2B & Metering & \texttt{sen4} & 0--3 & $64$\,kbps &
+0.15 & 0.58 & 0.24 \\
+
+D2C & Metering & \texttt{sen4} & 1--3 & $16$\,kbps &
+0.20 & 0.62 & 0.40 \\
+
+D3 & Isolate & \texttt{edge2\_gw} & 2--3 &
+Sensor-originating scenario &
+0.42 & 0.82 & 0.64 \\
+
+D4 & Isolate & \texttt{edge2\_vm\_s4} & 2--3 & -- &
+0.32 & 0.74 & 0.42 \\
+
+D5 & Quarantine & \texttt{sen6} & 2--3 & -- &
+0.28 & 0.78 & 0.46 \\
+
+D6 & Reroute & \texttt{sen6} & 0--3 &
+Prefer \texttt{s\_edge2} &
+0.24 & 0.70 & 0.22 \\
+
+D7 & Metering & \texttt{sen6} & 0--3 & $128$\,kbps &
+0.15 & 0.56 & 0.20 \\
+
+D8 & Metering & \texttt{edge2\_gw} & 0--3 & $256$\,kbps &
+0.25 & 0.58 & 0.34 \\
+
+D9 & Isolate & \texttt{edge2\_gw} & 2--3 &
+Gateway-originating scenario &
+0.45 & 0.80 & 0.66 \\
+
+D10 & Rotate address & \texttt{edge2\_gw} & 0--3 &
+$T=30$\,s &
+0.18 & 0.74 & 0.08 \\
+
+D11 & Rotate address & \texttt{edge2\_vm\_s4} & 1--3 &
+$T=30$\,s &
+0.18 & 0.72 & 0.10 \\
+
+D12 & Rotate address & \texttt{edge2\_gw} & 0--3 &
+$T=10$\,s &
+0.24 & 0.74 & 0.12 \\
+
+D13 & Rotate address & \texttt{edge2\_gw} & 0--3 &
+$T=120$\,s &
+0.14 & 0.68 & 0.06 \\
+
+D14 & Harden & \texttt{edge2\_vm\_s4} & 0--3 &
+Attack-cost multiplier $\times 3$ &
+0.16 & 0.66 & 0.05 \\
+\bottomrule
+\end{tabularx}}
+\end{table*}
+Strategies \texttt{D1}--\texttt{D4} are registered for the
+sensor-originating scenario, \texttt{D5}--\texttt{D7} for the
+dual-homed scenario, and \texttt{D8}--\texttt{D9} for the
+gateway-originating scenario. D0 is scenario-independent. The
+additional metering variants and strategies D10--D14 have wildcard
+registry identifiers but activation conditions restrict them to the
+sensor-originating scenario, with the fixed targets shown in the
+table. In particular, \texttt{D2C} becomes eligible
+at progression stage $1$, whereas \texttt{D2}, \texttt{D2A}, and
+\texttt{D2B} allow progression stage $0$.
+Quarantine and isolation install high-priority IPv4 and ARP
+drop rules. Metering installs OpenFlow meters and records
+their traffic and drop counters. Rerouting restricts the
+non-preferred connection of the dual-homed sensor while
+retaining its preferred connection.
+Address rotation allocates virtual addresses from the target
+subnet using the controller's deterministic allocation
+procedure. The controller installs address-translation rules
+at the target switch and provides proxy ARP. The default grace
+interval before hiding the real address is $5$\,s, and the
+default decoy window retains up to $4$ expired virtual
+addresses. 
+Hardening records a vulnerability overlay with an attack-cost
+multiplier of $3$, which affects the payoff calculation without
+patching the service software. 
+
+
+\subsection{Game and LLM Configuration}
+\label{subsec:impl-control}
+
+The game uses Eqs.~\eqref{eq:attacker-utility}
+and~\eqref{eq:defender-utility}, with the configuration in
+Table~\ref{tab:control-settings}. Mitigation coefficients
+represent attack-class-dependent assumptions and are distinct
+from observed capability outcomes. Evolution performs a
+decision-step update with a population floor rather than waiting
+for convergence.
+\begin{table}[t]
+\centering
+\caption{Game and model settings. Mitigation coverage is
+a configured input, not an observed success rate.}
+\label{tab:control-settings}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\scalebox{0.7}{\begin{tabularx}{\columnwidth}{@{}Xl@{}}
+\toprule
+Setting & Value \\
+\midrule
+Utility weights $(\omega_{\mathrm{ac}},\omega_{\mathrm{gp}},\omega_{\mathrm{dc}},\omega_r)$
+& $(0.65,0.25,0.40,0.25)$ \\
+Attacker / defender update rates & $0.18$ / $0.22$ \\
+Population floor & $0.01$ \\
+Detection-penalty coefficient & $0.18$ \\
+Metering coverage: pressure / reconnaissance & $0.85$ / $0.05$ \\
+Rotation coverage: reconnaissance & $0.82$ \\
+Rotation coverage: pressure / exploitation & $0.72$ / $0.72$ \\
+Local model / interface & \texttt{gemma4:e4b} / Ollama \\
+Generation temperature & $0$ \\
+Configured request timeout (s) & $120$ \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+The framework supports a compact previous-decision context,
+but the evaluated trials begin with an unknown previous
+outcome and no preceding decision history. Thus the campaign
+does not test a benefit from accumulated LLM memory. The
+LLM changes the selected strategy independently of the
+population update and cannot generate actions or modify
+the payoff matrix. 
+
+
+\subsection{Measurement Protocol}
+\label{subsec:measurement}
+
+Each trial records scenario and condition identifiers,
+state, selected strategies, the defender response, controller
+application, and attacker observations. Non-control trials
+include a successful capability pre-check, a fresh
+post-decision probe, and a further confirmation when that
+probe fails. Evidence is associated with its trial,
+capability, phase, and dispatch through operation mappings
+or correlation identifiers. 
+
+We distinguish the following observations:
+\begin{itemize}
+  \item \textbf{Selection validity:} the recommended identifier
+  belongs to the eligible set and its retained or substituted
+  execution choice is recorded.
+  \item \textbf{Controller application:} a registered action
+  receives an application record and associated policy
+  counters. 
+  \item \textbf{Action effects:} observed policy, meter, or
+  address-state changes are assessed separately from acceptance.
+  \item \textbf{Confirmed capability loss:} a previously
+  successful controlled probe fails after the decision and
+  fails again in a fresh confirmation. 
+  \item \textbf{Legitimate service evidence:} distinct
+  requests, retries, outcome labels, and timing are related
+  to decision and controller-application phases. Gateway queue
+  acceptance is distinguished from cloud-side completion.
+\end{itemize}
+In the evaluated sequence, state construction precedes the
+successful capability pre-check. This ordering is examined
+in Section~\ref{subsec:res_llm}. 
+
+
+
+
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+We assess LLM-MTD through experimental results that connect
+state-dependent strategy evaluation, LLM selection, controller
+application, and observed attacker capability. The evaluation
+examines whether contextual strategy selection changes the selected strategy
+and whether that change produces a useful security outcome.
+Analytical sensitivity explains the configured payoff model and
+emulation trials assess the actions prescribed by the selected strategies and their operational
+effects. 
+
+\subsection{Experimental Design and Comparison Scope}
+\label{subsec:design}
+
+The experiments use the canonical paths in
+Table~\ref{tab:attack-paths} and 
+% the balanced design in
+% Table~\ref{tab:experiment-design}. E
+each trial contains one defense
+decision. Controller policies are cleared between trials, and the
+LLM starts with an unknown previous outcome and no preceding
+decision history. Condition order is shuffled within each
+scenario-seed block.
+% Repeated probes and legitimate requests
+% within a trial are supporting measurements rather than additional
+% independent defense trials.
+
+% \begin{table}[t]
+% \centering
+% \caption{Experimental design and measurement settings.}
+% \label{tab:experiment-design}
+% \small
+% \setlength{\tabcolsep}{4pt}
+% \begin{tabularx}{\columnwidth}{@{}Xr@{}}
+% \toprule
+% Setting & Value \\
+% \midrule
+% Canonical paths & 3 \\
+% Seeds & 42--46 \\
+% Defense conditions & 5 \\
+% Total decision trials & 75 \\
+% Trials per condition / path--condition cell & 15 / 5 \\
+% Decisions per trial & 1 \\
+% Legitimate requests per trial & 60 \\
+% Configured workload window (s) & 30 \\
+% Request deadline (s) & 1 \\
+% Evidence clock tolerance (s) & 2 \\
+% \bottomrule
+% \end{tabularx}
+% \end{table}
+
+\textbf{Rule} applies a contextual deterministic policy.
+\textbf{Game} selects the eligible strategy with the highest
+expected defender utility. \textbf{Game+LLM} supplies the bounded
+selector with utility priors, evolved population shares, and the
+game recommendation. \textbf{LLM-no-prior} withholds these fields,
+while retaining incident context, candidate descriptions, targets,
+declared costs and effects, and heuristic security and service
+estimates. \textbf{No defense} selects observation without a network
+action. The LLM comparison therefore concerns the information
+supplied to the selector and game computation remains in the
+experimental runner.
+The primary endpoint is loss of a previously demonstrated
+attacker capability. On $\mathcal{P}_1$, the attacker tests subnet
+discovery through A10, on $\mathcal{P}_2$, it tests controlled HTTP
+abuse through A3, and on $\mathcal{P}_3$, it tests downstream
+service access through A5. No defense omits the successful
+pre-check used by the other conditions and selects the alternative
+route probe A8 in one dual-homed trial. It provides an unopposed
+reference subject to these protocol differences.
+
+% Initial population vectors differ within the scenario--seed
+% blocks, and the initial-state hashes do not certify matched
+% snapshots. Policy resets therefore control residual enforcement
+% without establishing identical game states. We report descriptive
+% comparisons and small-sample uncertainty; differences between the
+% LLM conditions cannot be attributed solely to the supplied game
+% information.
+
+\subsection{Attack-Class and Vulnerability Sensitivity}
+\label{subsec:res_analytical}
+\label{subsec:res_hardening_sensitivity}
+
+Figure~\ref{fig:res_model_sensitivity}(a) shows that the payoff model
+distinguishes defenses according to attack class. Address rotation
+has the highest utility among the displayed candidates against
+reconnaissance, whereas metering is preferred against traffic
+pressure. This ordering follows the mitigation terms in
+Eq.~\eqref{eq:attack-success-model} that a defense is valued according
+to the dependency it addresses, rather than assigned a common
+protection score. These analytical utilities describe the
+configured model and are distinct from measured containment.
+Figure~\ref{fig:res_model_sensitivity}(b) isolates the effect of
+vulnerability-dependent attack cost which with the scenario state and
+observation strategy fixed, increasing the hardening multiplier of
+\texttt{edge2\_vm\_s4} reduces the utility of A2 while leaving the
+comparison strategy A6 unchanged. 
+% Their ordering reverses within
+% the sampled range. The result explains how a vulnerability-cost
+% overlay can change modeled attacker preferences; it does not
+% represent a deployed patch or an observed change of attack route.
+
+\begin{figure}[t]
+\centering
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.47\textwidth,height=5.6cm,
+  ybar,bar width=10pt,
+  xmin=-0.5,xmax=3.5,xtick={0,1,2,3},
+  xticklabels={{D2\\Meter},{D3\\Gateway},{D4\\Worker},{D10\\Rotation}},
+  xticklabel style={align=center},
+  ymin=0,ymax=0.56,ytick={0,0.1,0.2,0.3,0.4,0.5},
+  ymajorgrids=true,ylabel={Modeled defender utility},
+  title={(a) Attack-class sensitivity},
+  legend columns=2,legend style={at={(0.5,0.99)},anchor=north,
+    draw=none,fill=none,font=\scriptsize,column sep=2pt},
+]
+\addplot[draw=none,fill=mtdRule] table[col sep=comma,x expr=\coordindex,
+  y=utility_vs_recon_A6]{\mtdAnalyticalDir/f_gm2_defender_ranking_shift.csv};
+\addplot[draw=none,fill=mtdGame] table[col sep=comma,x expr=\coordindex,
+  y=utility_vs_pressure_A2]{\mtdAnalyticalDir/f_gm2_defender_ranking_shift.csv};
+\legend{Reconnaissance,Traffic pressure}
+\end{axis}
+\end{tikzpicture}}
+\hfill
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.47\textwidth,height=5.6cm,
+  xmin=0.8,xmax=5.2,xtick={1,2,3,4,5},
+  ymin=-0.23,ymax=0.16,ytick={-0.2,-0.1,0,0.1},
+  ymajorgrids=true,xlabel={Hardening multiplier $\rho_v$},
+  ylabel={Modeled attacker utility},
+  title={(b) Vulnerability-cost sensitivity},
+  legend style={at={(0.02,0.02)},anchor=south west,
+    draw=none,fill=none,font=\scriptsize,cells={anchor=west}},
+]
+\addplot[gray,no marks,forget plot,domain=0.8:5.2,samples=2]{0};
+\addplot[color=mtdHybrid,mark=*,mark size=1.5pt,semithick]
+  table[col sep=comma,x=multiplier,y=u_attacker_A2_soft_node]
+  {\mtdAnalyticalDir/f_vu1_hardening_sweep.csv};
+\addplot[color=mtdRule,mark=square*,mark size=1.5pt,dashed,semithick]
+  table[col sep=comma,x=multiplier,y=u_attacker_A6_alternate]
+  {\mtdAnalyticalDir/f_vu1_hardening_sweep.csv};
+\legend{A2: affected attack,A6: comparison attack}
+\end{axis}
+\end{tikzpicture}}
+\caption{Analytical sensitivity of the configured payoff model.
+(a) Defense utilities change with the attack class. (b) A
+vulnerability-cost multiplier changes relative attacker utility.
+Both panels describe analytical model outputs rather than
+observed defense outcomes.}
+\label{fig:res_model_sensitivity}
+\end{figure}
+
+\subsection{State-Dependent Eligibility and Evolutionary Response}
+\label{subsec:res_dynamics}
+
+Figure~\ref{fig:res_expansion} shows the defender strategies
+available in each observed path state. The sensor-originating path
+admits containment, graded metering, address rotation, and
+hardening. Although the additional variants have wildcard registry
+identifiers, their activation conditions restrict them to this
+scenario. 
+% The dual-homed path additionally permits rerouting,
+% while the gateway path permits observation and metering at the
+% initial stage and isolation at the cloud stage. 
+This behavior
+connects the fixed strategy library to incident-specific execution
+conditions. It reflects filtering across observed states rather
+than the generation or learned promotion of new strategies.
+% The corresponding defender population-average utilities in
+% Fig.~\ref{fig:res_expansion}(b) differ across the observed states.
+% This variation shows why eligible-set size alone is insufficient
+% to describe a decision: the current attacker distribution and
+% payoff matrix also determine the numerical context supplied to
+% the selector. The rows summarize independent trials, so their
+% ordering is not a temporal trajectory.
+
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\textwidth]{paper_figures/res_expansion.pdf}
+% \caption{State-dependent defender eligibility and utility.
+% (a) Active entries in the fixed strategy library, grouped by path
+% and recorded progression stage; $N_D$ denotes eligible-set size.
+% (b) Defender population-average utility $\bar f_D$ at decision
+% time, with a point per trial and a black diamond for the group
+% mean. Rows summarize separate trials rather than successive
+% stages of one episode.}
+% \label{fig:res_expansion}
+% \end{figure*}
+
+\begin{figure}[t]
+\centering
+\pgfplotstableread[col sep=comma]
+  {\mtdResultsDir/native_eligibility_groups.csv}\mtdEligibilityGroups
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.69\textwidth,height=5.9cm,
+  xmin=-0.5,xmax=18.8,ymin=-0.5,ymax=4.5,y dir=reverse,
+  xtick={0,...,17},
+  xticklabels={D0,D1,D3,D4,D5,D9,D2,D2A,D2B,D2C,D7,D8,D6,D10,D11,D12,D13,D14},
+  xticklabel style={rotate=90,anchor=east},ytick={0,...,4},
+  yticklabels from table={\mtdEligibilityGroups}{group_label},
+  tick style={draw=none},axis on top,
+  point meta min=0,point meta max=1,
+  colormap={mtdeligibility}{color(0cm)=(gray!12); color(1cm)=(mtdRule)},
+  title={(a) Eligible defender strategies},
+]
+\addplot[matrix plot*,mesh/cols=18,point meta=explicit,
+  draw=white,line width=0.25pt]
+  table[col sep=comma,x=strategy_index,y=group_index,meta=active]
+  {\mtdResultsDir/native_eligibility_grid.csv};
+\addplot[only marks,mark=none,point meta=explicit,
+  nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+  every node near coord/.append style={anchor=center,font=\scriptsize,black}]
+  table[col sep=comma,x expr=18.25,y=group_index,meta=defenders]
+  {\mtdResultsDir/native_eligibility_groups.csv};
+\node[font=\scriptsize] at (axis cs:18.25,-0.8) {$N_D(k)$};
+\end{axis}
+\end{tikzpicture}}
+\hfill
+% \scalebox{0.7}{\begin{tikzpicture}
+% \begin{axis}[
+%   mtdaxis,width=0.5\textwidth,height=5.9cm,
+%   xmin=0,xmax=0.63,xtick={0,0.2,0.4,0.6},
+%   ymin=-0.5,ymax=4.5,y dir=reverse,ytick=\empty,
+%   xmajorgrids=true,title={(b) Decision-state utility},
+%   xlabel={Mean defender payoff $\bar f_D$},
+% ]
+% \addplot[mtdpoints,color=mtdRule]
+%   table[col sep=comma,x=utility,y=y]
+%   {\mtdResultsDir/native_defender_utility_points.csv};
+% \addplot[only marks,mark=diamond*,color=black,mark size=2pt]
+%   table[col sep=comma,x=mean_utility,y=group_index]
+%   {\mtdResultsDir/native_eligibility_groups.csv};
+% \end{axis}
+% \end{tikzpicture}}
+\par\smallskip
+{\scriptsize
+\tikz[baseline=-0.5ex]{\fill[mtdRule] (0,0) rectangle (0.28,0.12);}
+Eligible\qquad
+\tikz[baseline=-0.5ex]{\filldraw[fill=gray!12,draw=gray!50] (0,0) rectangle (0.28,0.12);}
+Ineligible}
+\caption{
+% State-dependent defender eligibility and utility.
+% (a) 
+Eligible entries in the fixed strategy library, grouped by path
+and recorded progression stage, $N_D(k)$ is the number of eligible defender strategies.
+% (b) Defender population-average utility $\bar f_D$ at decision
+% time, with a point per trial and a black diamond for the group
+% mean. Rows summarize separate trials rather than successive
+% stages of one episode.
+}
+\label{fig:res_expansion}
+\end{figure}
+
+Figure~\ref{fig:res_attacker} examines the single evolutionary
+update within each trial. The normalized weights shift towards
+A10 on the sensor-originating path, A3 on the dual-homed path,
+and A5 on the gateway path. 
+% These strategies also dominate the
+% live attacker selections. The alternative-route choice in the
+% unopposed dual-homed trial reflects its starting distribution,
+% illustrating that selection depends on initial weights as well
+% as the current update. 
+A4 is eligible only in the initial gateway
+state and its absence from candidate sets at the cloud progression stage is a filtering
+condition, not demonstrated evolutionary extinction.
+The population changes verify the operation of the game update and
+they precede LLM selection and should therefore be distinguished
+from the LLM's influence on the defender action. 
+% Because the
+% experiments contain one decision per trial, they do not establish
+% long-term adaptation or convergence to an evolutionary steady
+% state.
+
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\textwidth]{paper_figures/res_attacker.pdf}
+% \caption{Attacker population-share changes within a single
+% evolutionary update. Points denote mean changes and whiskers
+% denote the full observed range, in percentage points (pp), across
+% trials in which the strategy is eligible. These are virtual
+% strategy weights. A4 has one eligible observation; the panels
+% do not depict longitudinal attacker adaptation.}
+% \label{fig:res_attacker}
+% \end{figure*}
+
+\begin{figure}[t]
+\centering
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.31\textwidth,height=5.1cm,
+  xmin=-1.75,xmax=1.75,xtick={-1.5,0,1.5},
+  ymin=-0.5,ymax=2.5,y dir=reverse,
+  ytick={0,1,2},yticklabels={A2,A6,A10},
+  xmajorgrids=true,title={$\mathcal{P}_{1}$},
+  xlabel={One-step share change (pp)},
+]
+\addplot[gray,semithick,no marks,domain=-0.5:2.5,samples=2] ({0},{x});
+\addplot[only marks,mark=*,color=mtdRule,mark size=2pt,
+  error bars/.cd,x dir=both,x explicit]
+  table[col sep=comma,x=mean_change,y=strategy_index,
+    x error minus=error_low,x error plus=error_high]
+  {\mtdResultsDir/native_attacker_update_p1.csv};
+\addplot[only marks,mark=none,point meta=explicit,
+  nodes near coords={$N_{\mathrm{tr}}=$\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+  every node near coord/.append style={anchor=east,font=\scriptsize,black}]
+  table[col sep=comma,x expr=1.68,y=strategy_index,meta=n]
+  {\mtdResultsDir/native_attacker_update_p1.csv};
+\end{axis}
+\end{tikzpicture}}
+\hfill
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.31\textwidth,height=5.1cm,
+  xmin=-1.75,xmax=1.75,xtick={-1.5,0,1.5},
+  ymin=-0.5,ymax=2.5,y dir=reverse,
+  ytick={0,1,2},yticklabels={A3,A7,A8},
+  xmajorgrids=true,title={$\mathcal{P}_{2}$},
+  xlabel={One-step share change (pp)},
+]
+\addplot[gray,semithick,no marks,domain=-0.5:2.5,samples=2] ({0},{x});
+\addplot[only marks,mark=*,color=mtdGame,mark size=2pt,
+  error bars/.cd,x dir=both,x explicit]
+  table[col sep=comma,x=mean_change,y=strategy_index,
+    x error minus=error_low,x error plus=error_high]
+  {\mtdResultsDir/native_attacker_update_p2.csv};
+\addplot[only marks,mark=none,point meta=explicit,
+  nodes near coords={$N_{\mathrm{tr}}=$\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+  every node near coord/.append style={anchor=east,font=\scriptsize,black}]
+  table[col sep=comma,x expr=1.68,y=strategy_index,meta=n]
+  {\mtdResultsDir/native_attacker_update_p2.csv};
+\end{axis}
+\end{tikzpicture}}
+\hfill
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.31\textwidth,height=5.1cm,
+  xmin=-1.75,xmax=1.75,xtick={-1.5,0,1.5},
+  ymin=-0.5,ymax=2.5,y dir=reverse,
+  ytick={0,1,2},yticklabels={A4,A5,A9},
+  xmajorgrids=true,title={$\mathcal{P}_{3}$},
+  xlabel={One-step share change (pp)},
+]
+\addplot[gray,semithick,no marks,domain=-0.5:2.5,samples=2] ({0},{x});
+\addplot[only marks,mark=*,color=mtdHybrid,mark size=2pt,
+  error bars/.cd,x dir=both,x explicit]
+  table[col sep=comma,x=mean_change,y=strategy_index,
+    x error minus=error_low,x error plus=error_high]
+  {\mtdResultsDir/native_attacker_update_p3.csv};
+\addplot[only marks,mark=none,point meta=explicit,
+  nodes near coords={$N_{\mathrm{tr}}=$\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+  every node near coord/.append style={anchor=east,font=\scriptsize,black}]
+  table[col sep=comma,x expr=1.68,y=strategy_index,meta=n]
+  {\mtdResultsDir/native_attacker_update_p3.csv};
+\end{axis}
+\end{tikzpicture}}
+\caption{Attacker population-share changes within a single
+evolutionary update. Points denote mean changes and whiskers
+denote the full observed range, in percentage points (pp), across
+trials in which the strategy is eligible. These are virtual
+strategy weights and $N_{\mathrm{tr}}$ counts trials with an eligible strategy. A4 has one eligible observation and the panels
+do not depict longitudinal attacker adaptation.}
+\label{fig:res_attacker}
+\end{figure}
+
+\subsection{Observed Attacker Capability Loss}
+\label{subsec:res_validity}
+
+In each defense trial, we first verify the attacker’s tested capability. We confirm its loss only when two fresh checks fail after the decision. Each check is linked to its trial and operation and controller acceptance alone does not confirm capability loss. The tests cover new discovery and access attempts, not existing sessions or host compromise.
+Table~\ref{tab:res_validity} shows that Rule and Game remove the tested capability on every path. Game+LLM achieves more losses than LLM-no-prior, especially on the dual-homed path. Both LLM conditions usually leave subnet discovery available. Gateway isolation blocks service access, while observation leaves it available. No-defense probes remain successful. These results show that effectiveness depends on whether the selected action blocks the access used by the attacker.
+
+\begin{table}[t]
+\centering
+\caption{Confirmed capability loss by path and condition. Entries
+are losses/trials. No defense omits the pre-check and includes one
+alternate-route probe.}
+\label{tab:res_validity}
+\small
+\setlength{\tabcolsep}{4pt}
+\pgfplotstabletypeset[
+  mtdtable,columns={condition,p1_ratio,p2_ratio,p3_ratio,total_ratio},
+  columns/p1_ratio/.style={string type,column name=$\mathcal{P}_1$,column type=r},
+  columns/p2_ratio/.style={string type,column name=$\mathcal{P}_2$,column type=r},
+  columns/p3_ratio/.style={string type,column name=$\mathcal{P}_3$,column type=r},
+  columns/total_ratio/.style={string type,column name=Total,column type=r},
+]{\mtdResultsDir/capability_outcomes.csv}
+\end{table}
+
+% \begin{figure}[t]
+% \centering
+% \scalebox{0.7}{\begin{tikzpicture}
+% \begin{axis}[
+%   mtdaxis,width=\dimexpr\columnwidth-18pt\relax,height=5.8cm,
+%   xmin=-3,xmax=103,xtick={0,25,50,75,100},
+%   ymin=-0.5,ymax=4.5,y dir=reverse,ytick={0,1,2,3,4},
+%   yticklabels={Rule,Game,Game+LLM,LLM-no-prior,No defense},
+%   xmajorgrids=true,xlabel={Capability-loss trials (\%)},
+% ]
+% \addplot[only marks,mark=*,color=black,mark size=2pt,
+%   error bars/.cd,x dir=both,x explicit]
+%   table[col sep=comma,x=loss_percent,y=index,
+%     x error minus=error_low,x error plus=error_high]
+%   {\mtdResultsDir/capability_outcomes.csv};
+% \end{axis}
+% \end{tikzpicture}}
+% \caption{Observed capability-loss proportions with descriptive
+% Wilson 95\% intervals, using 15 trials per condition. The intervals
+% describe sample proportions and do not establish causal superiority.}
+% \label{fig:res_capability}
+% \end{figure}
+
+% The descriptive intervals in Fig.~\ref{fig:res_capability}
+% reflect the limited number of decision trials. Together with the
+% unmatched initial states, they constrain claims of generalization
+% and causal superiority. The instrumented probe events support
+% internal attribution, but partly unauthenticated logger records
+% do not establish a measurement channel resistant to forged
+% evidence.
+
+\subsection{LLM Influence on Defender Strategy Selection}
+\label{subsec:res_llm}
+\label{subsec:res_coverage}
+
+% Every actual LLM call returns a parseable response and an eligible
+% strategy identifier. The runner retains the selected identifiers
+% without a recorded request timeout, recovery, or selection
+% fallback. Figure~\ref{fig:res_action_mix} shows that the LLM
+% nevertheless changes the action distribution. On the
+% sensor-originating path, both LLM conditions favor restrictive
+% metering over the quarantine selected by the deterministic
+% methods. On the dual-homed path, Game+LLM retains quarantine,
+% whereas LLM-no-prior selects metering. Gateway choices
+% predominantly retain isolation. This pattern demonstrates
+% contextual selection within the registered catalog while
+% separating decision influence from security effectiveness.
+
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\textwidth]{paper_figures/res_action_mix.pdf}
+% \caption{Selected defender actions by path and condition, with
+% five decisions per cell. Segment labels give trial counts.
+% Across paths, Rule, Game, Game+LLM, LLM-no-prior, and No defense
+% select respectively 3, 3, 5, 3, and 1 distinct strategy identifiers.
+% Rotation, rerouting, and hardening are never selected.}
+% \label{fig:res_action_mix}
+% \end{figure*}
+
+% \begin{figure*}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%   mtdaxis,width=0.31\textwidth,height=5.5cm,
+%   xbar stacked,bar width=8pt,xmin=0,xmax=5,xtick={0,...,5},
+%   ymin=-0.6,ymax=4.6,y dir=reverse,ytick={0,...,4},
+%   yticklabels={Rule,Game,Game+LLM,LLM-no-prior,No defense},
+%   xmajorgrids=true,xlabel={Selected trials},
+%   title={$\mathcal{P}_{1}$},
+% ]
+% \addplot[draw=none,fill=mtdRule]
+%   table[col sep=comma,x=quarantine,y=index]
+%   {\mtdResultsDir/native_action_mix_p1.csv};
+% \addplot[draw=none,fill=mtdGame]
+%   table[col sep=comma,x=isolation,y=index]
+%   {\mtdResultsDir/native_action_mix_p1.csv};
+% \addplot[draw=none,fill=orange!80!yellow]
+%   table[col sep=comma,x=metering,y=index]
+%   {\mtdResultsDir/native_action_mix_p1.csv};
+% \addplot[draw=none,fill=gray!55]
+%   table[col sep=comma,x=observation,y=index]
+%   {\mtdResultsDir/native_action_mix_p1.csv};
+% \addplot[only marks,stack plots=false,mark=none,point meta=explicit,
+%   nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+%   every node near coord/.append style={anchor=center,font=\scriptsize,black}]
+%   table[col sep=comma,x=center,y=index,meta=count]
+%   {\mtdResultsDir/native_action_labels_p1.csv};
+% \end{axis}
+% \end{tikzpicture}
+% \hfill
+% \begin{tikzpicture}
+% \begin{axis}[
+%   mtdaxis,width=0.31\textwidth,height=5.5cm,
+%   xbar stacked,bar width=8pt,xmin=0,xmax=5,xtick={0,...,5},
+%   ymin=-0.6,ymax=4.6,y dir=reverse,ytick={0,...,4},
+%   yticklabels={},
+%   xmajorgrids=true,xlabel={Selected trials},
+%   title={$\mathcal{P}_{2}$},
+% ]
+% \addplot[draw=none,fill=mtdRule]
+%   table[col sep=comma,x=quarantine,y=index]
+%   {\mtdResultsDir/native_action_mix_p2.csv};
+% \addplot[draw=none,fill=mtdGame]
+%   table[col sep=comma,x=isolation,y=index]
+%   {\mtdResultsDir/native_action_mix_p2.csv};
+% \addplot[draw=none,fill=orange!80!yellow]
+%   table[col sep=comma,x=metering,y=index]
+%   {\mtdResultsDir/native_action_mix_p2.csv};
+% \addplot[draw=none,fill=gray!55]
+%   table[col sep=comma,x=observation,y=index]
+%   {\mtdResultsDir/native_action_mix_p2.csv};
+% \addplot[only marks,stack plots=false,mark=none,point meta=explicit,
+%   nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+%   every node near coord/.append style={anchor=center,font=\scriptsize,black}]
+%   table[col sep=comma,x=center,y=index,meta=count]
+%   {\mtdResultsDir/native_action_labels_p2.csv};
+% \end{axis}
+% \end{tikzpicture}
+% \hfill
+% \begin{tikzpicture}
+% \begin{axis}[
+%   mtdaxis,width=0.31\textwidth,height=5.5cm,
+%   xbar stacked,bar width=8pt,xmin=0,xmax=5,xtick={0,...,5},
+%   ymin=-0.6,ymax=4.6,y dir=reverse,ytick={0,...,4},
+%   yticklabels={},
+%   xmajorgrids=true,xlabel={Selected trials},
+%   title={$\mathcal{P}_{3}$},
+% ]
+% \addplot[draw=none,fill=mtdRule]
+%   table[col sep=comma,x=quarantine,y=index]
+%   {\mtdResultsDir/native_action_mix_p3.csv};
+% \addplot[draw=none,fill=mtdGame]
+%   table[col sep=comma,x=isolation,y=index]
+%   {\mtdResultsDir/native_action_mix_p3.csv};
+% \addplot[draw=none,fill=orange!80!yellow]
+%   table[col sep=comma,x=metering,y=index]
+%   {\mtdResultsDir/native_action_mix_p3.csv};
+% \addplot[draw=none,fill=gray!55]
+%   table[col sep=comma,x=observation,y=index]
+%   {\mtdResultsDir/native_action_mix_p3.csv};
+% \addplot[only marks,stack plots=false,mark=none,point meta=explicit,
+%   nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+%   every node near coord/.append style={anchor=center,font=\scriptsize,black}]
+%   table[col sep=comma,x=center,y=index,meta=count]
+%   {\mtdResultsDir/native_action_labels_p3.csv};
+% \end{axis}
+% \end{tikzpicture}
+% \par\smallskip
+% {\scriptsize
+% \tikz[baseline=-0.5ex]{\fill[mtdRule] (0,0) rectangle (0.28,0.12);}
+% Quarantine\quad
+% \tikz[baseline=-0.5ex]{\fill[mtdGame] (0,0) rectangle (0.28,0.12);}
+% Isolation\quad
+% \tikz[baseline=-0.5ex]{\fill[orange!80!yellow] (0,0) rectangle (0.28,0.12);}
+% Metering\quad
+% \tikz[baseline=-0.5ex]{\fill[gray!55] (0,0) rectangle (0.28,0.12);}
+% Observation}
+% \caption{Selected defender actions by path and condition, with
+% five decisions per cell. Segment labels give trial counts.
+% Across paths, Rule, Game, Game+LLM, LLM-no-prior, and No defense
+% select respectively 3, 3, 5, 3, and 1 distinct strategy identifiers.
+% Rotation, rerouting, and hardening are never selected.}
+% \label{fig:res_action_mix}
+% \end{figure*}
+
+
+Table~\ref{tab:res_alignment} compares LLM choices with the game recommendation. Every departure selects metering and leaves the tested capability available. In the LLM trials, capability loss occurs only when the model follows the game recommendation. The explanations favor metering to reduce expected service disruption, but traffic limits can still allow discovery or access probes. These departures therefore provide no additional security benefit on the tested capability.
+
+\begin{table}[t]
+\centering
+\caption{Identifier-based alignment and observed capability loss.
+The comparison is conditional on the recorded choices and states.}
+\label{tab:res_alignment}
+\small
+\setlength{\tabcolsep}{3pt}
+\pgfplotstabletypeset[
+  mtdtable,columns={condition,choice,trials,losses},
+  columns/choice/.style={string type,column name=Game recommendation,column type=l},
+  columns/trials/.style={column name=Trials,fixed,precision=0},
+  columns/losses/.style={column name=Losses,fixed,precision=0},
+]{\mtdResultsDir/llm_alignment.csv}
+\end{table}
+
+% Agreement is also insufficient when the decision state is stale.
+In the observation-only gateway trial, a successful pre-check
+occurs after state construction, but the prompt still reports an
+inactive attack at the initial progression stage. Both the game
+recommendation and the LLM select observation from that state. This
+case locates the problem in the evidence supplied to the decision
+pipeline, rather than in a departure from its ranking. It shows
+why bounded strategy selection must be coupled to observations
+that incorporate the latest capability evidence.
+
+% Alignment is computed from identifiers rather than the LLM's
+% self-description. Some metering responses describe agreement
+% with the baseline despite selecting a different identifier.
+% Decision explanations thus make reasoning inspectable, while
+% their claims of agreement and expected effectiveness require
+% independent verification. The empty trial histories also mean
+% that these results do not evaluate accumulated LLM memory.
+
+\subsection{Predicted Trade-offs and Selected Strategies}
+\label{subsec:res_tradeoff}
+
+Figure~\ref{fig:res_tradeoff} connects the choices to the heuristic
+attributes actually supplied to the LLM. Containment is presented
+as offering stronger protection with greater service impact and
+metering occupies an intermediate position. Rotation and hardening
+receive lower generic security estimates and remain unselected,
+despite their modeled relevance in the analytical sensitivity
+study. The candidate estimates summarize a different scoring
+representation from the attack-dependent utility $U_D$ and should
+not be interpreted as empirical security--availability frontiers.
+Some action variants have different traffic limits or declared impacts but receive the same security and service scores. Their descriptions show these differences, but the scores do not. Choosing a stricter limit does not prove that the attacker’s capability is blocked. Assessing effectiveness requires estimates tied to that capability and checks after applying the action.
+
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\textwidth]{paper_figures/res_tradeoff.pdf}
+% \caption{Predicted security and service attributes supplied to the
+% LLM. Bubble area increases with repeated candidate offers, and
+% orange rings identify coordinates selected at least once.
+% Labels report selections/offers, grouping coincident coordinates.
+% There are 99 offers for Game+LLM and 100 for LLM-no-prior across
+% 15 calls per condition. These counts represent repeated options,
+% not independent trials. The estimates are heuristic inputs, not
+% measured effects or LLM-validated probabilities.}
+% \label{fig:res_tradeoff}
+% \end{figure*}
+
+\begin{figure}[t]
+\centering
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.47\textwidth,height=6.1cm,
+  xmin=-0.015,xmax=0.37,ymin=0,ymax=0.94,
+  xtick={0,0.1,0.2,0.3},ytick={0,0.2,0.4,0.6,0.8},
+  grid=major,title={Game+LLM},
+  xlabel={Predicted service impact (heuristic)},
+  ylabel={Predicted security gain (heuristic)},
+]
+\addplot[only marks,scatter,mark=*,
+  scatter/use mapped color={draw=mtdRule,fill=mtdRule!15},
+  visualization depends on={value \thisrow{radius_pt} \as \mtdBubbleRadius},
+  scatter/@pre marker code/.append style={/tikz/mark size=\mtdBubbleRadius pt}]
+  table[col sep=comma,x=qos,y=security]
+  {\mtdResultsDir/native_tradeoff_game_plus_llm.csv};
+\addplot[only marks,scatter,mark=o,
+  scatter/use mapped color={draw=mtdHybrid,fill=none},line width=0.8pt,
+  visualization depends on={value \thisrow{ring_radius_pt} \as \mtdRingRadius},
+  scatter/@pre marker code/.append style={/tikz/mark size=\mtdRingRadius pt}]
+  table[col sep=comma,x=qos,y=security]
+  {\mtdResultsDir/native_tradeoff_selected_game_plus_llm.csv};
+\addplot[only marks,mark=none,point meta=explicit symbolic,
+  nodes near coords={\pgfplotspointmeta},
+  every node near coord/.append style={anchor=center,align=center,font=\scriptsize,black}]
+  table[col sep=comma,x=label_x,y=label_y,meta=label]
+  {\mtdResultsDir/native_tradeoff_game_plus_llm.csv};
+\end{axis}
+\end{tikzpicture}}
+\hfill
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.47\textwidth,height=6.1cm,
+  xmin=-0.015,xmax=0.37,ymin=0,ymax=0.94,
+  xtick={0,0.1,0.2,0.3},ytick={0,0.2,0.4,0.6,0.8},
+  grid=major,title={LLM-no-prior},
+  xlabel={Predicted service impact (heuristic)},
+  ylabel={},
+]
+\addplot[only marks,scatter,mark=*,
+  scatter/use mapped color={draw=mtdRule,fill=mtdRule!15},
+  visualization depends on={value \thisrow{radius_pt} \as \mtdBubbleRadius},
+  scatter/@pre marker code/.append style={/tikz/mark size=\mtdBubbleRadius pt}]
+  table[col sep=comma,x=qos,y=security]
+  {\mtdResultsDir/native_tradeoff_llm_no_game.csv};
+\addplot[only marks,scatter,mark=o,
+  scatter/use mapped color={draw=mtdHybrid,fill=none},line width=0.8pt,
+  visualization depends on={value \thisrow{ring_radius_pt} \as \mtdRingRadius},
+  scatter/@pre marker code/.append style={/tikz/mark size=\mtdRingRadius pt}]
+  table[col sep=comma,x=qos,y=security]
+  {\mtdResultsDir/native_tradeoff_selected_llm_no_game.csv};
+\addplot[only marks,mark=none,point meta=explicit symbolic,
+  nodes near coords={\pgfplotspointmeta},
+  every node near coord/.append style={anchor=center,align=center,font=\scriptsize,black}]
+  table[col sep=comma,x=label_x,y=label_y,meta=label]
+  {\mtdResultsDir/native_tradeoff_llm_no_game.csv};
+\end{axis}
+\end{tikzpicture}}
+\par\smallskip
+{\scriptsize
+\tikz[baseline=-0.5ex]{\filldraw[draw=mtdRule,fill=mtdRule!15] (0,0) circle (2pt);}
+Offered candidates\qquad
+\tikz[baseline=-0.5ex]{\draw[mtdHybrid,line width=0.8pt] (0,0) circle (2.5pt);}
+Selected at least once}
+\caption{Predicted security and service attributes supplied to the
+LLM. Bubble area increases with repeated candidate offers, and
+orange rings identify coordinates selected at least once.
+Labels report selections/offers, grouping coincident coordinates.
+There are 99 offers for Game+LLM and 100 for LLM-no-prior across
+15 calls per condition. These counts represent repeated options,
+not independent trials. The estimates are heuristic inputs, not
+measured effects or LLM-validated probabilities.}
+\label{fig:res_tradeoff}
+\end{figure}
+
+
+\subsection{Controller Execution}
+\label{subsec:res_rotation_timeline}
+\label{subsec:res_rotation_activation}
+
+Table~\ref{tab:res_actuator_coverage} distinguishes registered
+strategies, eligible opportunities, selected strategies, controller
+applications, generic effect confirmation, and capability loss.
+Quarantine and isolation receive application records and remove
+the tested capability. Metering also reaches the controller,
+and its generic effects are confirmed in several trials, while
+the capability probes remain successful. An applied policy or
+confirmed meter effect therefore answers a different question
+from whether the attacker can still exercise the tested
+capability. Observation has no network commit.
+
+\begin{table}[t]
+\centering
+\caption{Strategy-family coverage across the 75 trials. Registered
+counts catalog entries and eligible counts trials with at least one
+active entry from the family. Applied counts actual commits;
+effects retains generic effect flags only for committed actions;
+losses counts confirmed capability loss. Zero applications provide
+no empirical test of a family.}
+\label{tab:res_actuator_coverage}
+\small
+\setlength{\tabcolsep}{2pt}
+\pgfplotstabletypeset[
+  mtdtable,columns={family,registered,eligible_trials,selected,committed,effect_confirmed,losses},
+  columns/family/.style={string type,column name=Family,column type=l},
+  columns/registered/.style={column name=Registered,fixed,precision=0},
+  columns/eligible_trials/.style={column name=Eligible,fixed,precision=0},
+  columns/selected/.style={column name=Selected,fixed,precision=0},
+  columns/committed/.style={column name=Applied,fixed,precision=0},
+  columns/effect_confirmed/.style={column name=Effects,fixed,precision=0},
+  columns/losses/.style={column name=Losses,fixed,precision=0},
+]{\mtdResultsDir/actuator_coverage.csv}
+\end{table}
+
+The gateway isolation records expose a separate execution issue.
+The mission guard predicts interruption of a registered critical
+flow and proposes metering instead. The final controller payload
+and acknowledgment nevertheless retain isolation, with drop rules
+and no corresponding meter. 
+% Table~\ref{tab:res_guard} reports these
+% disagreements. The records show that the mission check operates,
+% but its proposed substitution is not enforced in this execution
+% path. Gateway capability loss must consequently be attributed to
+% the recorded isolation action, without inferring preservation of
+% the shared service flow.
+
+% \begin{table}[t]
+% \centering
+% \caption{Guard--controller disagreement. Conflicts count proposed
+% metering substitutions whose recorded controller payload and
+% acknowledgment retain gateway isolation. The control has no commit.}
+% \label{tab:res_guard}
+% \small
+% \setlength{\tabcolsep}{8pt}
+% \pgfplotstabletypeset[
+%   mtdtable,columns={condition,guard_conflicts},
+%   columns/guard_conflicts/.style={column name=Conflicts,fixed,precision=0},
+% ]{\mtdResultsDir/selected_actions.csv}
+% \end{table}
+
+% No trial selects address rotation, rerouting, or hardening, and
+% the rotation state records no activated epoch or stale-address
+% traffic. Their eligibility demonstrates access to the catalog,
+% not their live effectiveness. The experiments thus validate
+% selected containment and metering actions while leaving
+% autonomous mutation choice, attacker rediscovery delay, and
+% service continuity during address changes for further evaluation.
+% The analytical operating assumptions of rotation and metering
+% are examined in the appendix.
+
+\subsection{Legitimate Requests and Defense Exposure}
+\label{subsec:res_service}
+
+Table~\ref{tab:res_service} reports
+recorded completion, deadline attainment, and latency alongside the
+number of requests first offered after the logged controller commit which shows legitimate requests are duplicated by trial and request identifier,
+with retries counted separately.
+
+\begin{table*}[t]
+\centering
+\caption{Recorded request labels and defense exposure. Each
+condition offers 900 logical requests. After counts first offers
+after a logged commit and exposed trials gives their coverage among
+committed trials. Latencies are ledger diagnostics in ms, using
+the maximum saved latency across a logical request's attempts and
+a linearly interpolated 95th percentile. The control has no commit.}
+\label{tab:res_service}
+\label{tab:res_request_latency}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\pgfplotstabletypeset[
+  mtdtable,columns={condition,completed,deadline,retries,after_commit,exposure_ratio,mean_ms,p95_ms},
+  columns/completed/.style={column name=Completed,fixed,precision=0},
+  columns/deadline/.style={column name=Deadline,fixed,precision=0},
+  columns/retries/.style={column name=Retries,fixed,precision=0},
+  columns/after_commit/.style={column name=After,fixed,precision=0},
+  columns/exposure_ratio/.style={string type,column name=Exposed trials,column type=r},
+  columns/mean_ms/.style={column name=Mean (ms),fixed,fixed zerofill,precision=2},
+  columns/p95_ms/.style={column name=95th (ms),fixed,fixed zerofill,precision=2},
+]{\mtdResultsDir/service_exposure.csv}
+\end{table*}
+
+% \begin{figure}[t]
+% \centering
+% \scalebox{0.7}{\begin{tikzpicture}
+% \begin{axis}[
+%   mtdaxis,height=6.3cm,width=\dimexpr\columnwidth-34pt\relax,
+%   xmin=-68,xmax=42,xtick={-60,-30,0,30},
+%   ymin=-0.4,ymax=3.4,y dir=reverse,ytick={0,1,2,3},
+%   yticklabels={Rule (15),Game (15),Game+LLM (14),LLM-no-prior (15)},
+%   xmajorgrids=true,xlabel={Last response relative to\\logged commit (s)},
+%   xlabel style={align=center},
+% ]
+% \addplot[black,semithick,no marks,domain=-0.4:3.4,samples=2] ({0},{x});
+% \addplot[mtdpoints,color=mtdRule] table[col sep=comma,x=seconds,y=y]
+%   {\mtdResultsDir/service_timing_contextual_rule.csv};
+% \addplot[mtdpoints,color=mtdGame] table[col sep=comma,x=seconds,y=y]
+%   {\mtdResultsDir/service_timing_game_only.csv};
+% \addplot[mtdpoints,color=mtdHybrid] table[col sep=comma,x=seconds,y=y]
+%   {\mtdResultsDir/service_timing_game_plus_llm.csv};
+% \addplot[mtdpoints,color=mtdNoPrior] table[col sep=comma,x=seconds,y=y]
+%   {\mtdResultsDir/service_timing_llm_no_game.csv};
+% \end{axis}
+% \end{tikzpicture}}
+% \caption{Last recorded request response relative to controller
+% application, with one point per committed action. Negative values
+% mean that the workload ends before application. Observation-only
+% trials are excluded.}
+% \label{fig:res_service_timing}
+% \end{figure}
+
+In both LLM conditions, all offered requests were recorded as complete,
+but none was first offered after the logged controller commit.
+Rule and Game included requests
+first offered after application and recorded fewer completions and more
+retries. Because exposure to the applied defenses differed across
+conditions, these aggregate results do not support a direct comparison
+of service preservation. The completion labels also do not verify
+successful processing at the cloud service.
+
+% The recorded gateway responses acknowledge queue acceptance;
+% they are not joined to verified cloud-side processing.
+% Acknowledgments also coexist with timeout and retry labels.
+% The latency statistics therefore describe request-ledger
+% diagnostics rather than confirmed application transactions.
+% Demonstrating service continuity requires a distinct completion
+% endpoint and legitimate traffic maintained through decision,
+% enforcement, and recovery.
+
+\subsection{Inference and Controller Cost}
+\label{subsec:res_overhead}
+\label{subsec:res_cost}
+
+Table~\ref{tab:res_action_cost} summarizes controller costs and LLM
+inference times by condition and Fig.~\ref{fig:res_overhead} shows the
+individual observations behind these averages.
+The smaller rule footprint in the LLM conditions
+follows their greater use of metering, which installs fewer rules
+and adds meters. Since these actions also retain the tested
+capabilities, the difference represents an action-dependent
+deployment cost rather than an efficiency gain at equivalent
+security and service quality.
+Fig.~\ref{fig:res_overhead}(a)--(b) shows how the choice of defense
+changes the controller footprint, which the LLM conditions generally
+install fewer flow rules but add meters more often. Moreover sub figures (c)
+and (d) show that inference takes substantially longer than
+controller application. Mean inference time in both LLM conditions
+exceeds the configured legitimate workload window and controller
+application time covers request processing and rule enqueueing,
+while state observation and capability pre-checks add further delay.
+
+
+\begin{table*}[t]
+\centering
+\caption{Mean controller cost per committed action and inference
+cost per actual LLM call. $n_a$ counts commits. Apply time excludes
+inference and measures controller application/enqueue processing.
+Each LLM condition has 15 calls; SD is the sample standard deviation.}
+\label{tab:res_action_cost}
+\label{tab:res_inference}
+\small
+\setlength{\tabcolsep}{2pt}
+\pgfplotstabletypeset[
+  mtdtable,columns={condition,commits,rules,meters,apply_ms,llm_mean_sd},
+  columns/commits/.style={column name=$n_a$,fixed,precision=0},
+  columns/rules/.style={column name=Rules,fixed,fixed zerofill,precision=2},
+  columns/meters/.style={column name=Meters,fixed,fixed zerofill,precision=2},
+  columns/apply_ms/.style={column name=Apply (ms),fixed,fixed zerofill,precision=3},
+  columns/llm_mean_sd/.style={string type,column name=Inference mean $\pm$ SD (s),column type=r},
+]{\mtdResultsDir/controller_and_inference.csv}
+\end{table*}
+
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\textwidth]{paper_figures/res_overhead.pdf}
+% \caption{Controller footprint and decision cost on separate axes.
+% (a)--(c) Each point represents a committed action, with 15, 15,
+% 14, and 15 commits for Rule, Game, Game+LLM, and LLM-no-prior.
+% (d) Each point represents an actual LLM call, with 15 calls per
+% condition. Black diamonds denote means. Controller application
+% time measures request processing and rule enqueueing; inference
+% is reported separately in seconds. Observation-only decisions
+% have no network commit.}
+% \label{fig:res_overhead}
+% \label{fig:res_latency}
+% \end{figure*}
+
+\begin{figure}[t]
+\centering
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.47\textwidth,height=5.1cm,
+  xmin=-0.5,xmax=3.5,xtick={0,1,2,3},
+  xticklabels={Rule,Game,{Game+\\LLM},{LLM-no-\\prior}},
+  xticklabel style={align=center},ymin=-1,ymajorgrids=true,
+  title={(a) Installed flow rules},
+]
+\addplot[mtdpoints,color=mtdRule,opacity=0.6]
+  table[col sep=comma,x=x,y=rules]
+  {\mtdResultsDir/native_controller_contextual_rule.csv};
+\addplot[mtdpoints,color=mtdGame,opacity=0.6]
+  table[col sep=comma,x=x,y=rules]
+  {\mtdResultsDir/native_controller_game_only.csv};
+\addplot[mtdpoints,color=mtdHybrid,opacity=0.6]
+  table[col sep=comma,x=x,y=rules]
+  {\mtdResultsDir/native_controller_game_plus_llm.csv};
+\addplot[mtdpoints,color=mtdNoPrior,opacity=0.6]
+  table[col sep=comma,x=x,y=rules]
+  {\mtdResultsDir/native_controller_llm_no_game.csv};
+\addplot[only marks,mark=diamond*,color=black,mark size=2.2pt]
+  table[col sep=comma,x=index,y=rules]
+  {\mtdResultsDir/native_controller_means.csv};
+\end{axis}
+\end{tikzpicture}}
+\hfill
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.47\textwidth,height=5.1cm,
+  xmin=-0.5,xmax=3.5,xtick={0,1,2,3},
+  xticklabels={Rule,Game,{Game+\\LLM},{LLM-no-\\prior}},
+  xticklabel style={align=center},ymin=-0.2,ymajorgrids=true,
+  title={(b) Added meters},
+]
+\addplot[mtdpoints,color=mtdRule,opacity=0.6]
+  table[col sep=comma,x=x,y=meters]
+  {\mtdResultsDir/native_controller_contextual_rule.csv};
+\addplot[mtdpoints,color=mtdGame,opacity=0.6]
+  table[col sep=comma,x=x,y=meters]
+  {\mtdResultsDir/native_controller_game_only.csv};
+\addplot[mtdpoints,color=mtdHybrid,opacity=0.6]
+  table[col sep=comma,x=x,y=meters]
+  {\mtdResultsDir/native_controller_game_plus_llm.csv};
+\addplot[mtdpoints,color=mtdNoPrior,opacity=0.6]
+  table[col sep=comma,x=x,y=meters]
+  {\mtdResultsDir/native_controller_llm_no_game.csv};
+\addplot[only marks,mark=diamond*,color=black,mark size=2.2pt]
+  table[col sep=comma,x=index,y=meters]
+  {\mtdResultsDir/native_controller_means.csv};
+\end{axis}
+\end{tikzpicture}}
+\par\medskip
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.47\textwidth,height=5.1cm,
+  xmin=-0.5,xmax=3.5,xtick={0,1,2,3},
+  xticklabels={Rule,Game,{Game+\\LLM},{LLM-no-\\prior}},
+  xticklabel style={align=center},ymin=0,ymajorgrids=true,
+  title={(c) Controller apply time (ms)},
+]
+\addplot[mtdpoints,color=mtdRule,opacity=0.6]
+  table[col sep=comma,x=x,y=apply_ms]
+  {\mtdResultsDir/native_controller_contextual_rule.csv};
+\addplot[mtdpoints,color=mtdGame,opacity=0.6]
+  table[col sep=comma,x=x,y=apply_ms]
+  {\mtdResultsDir/native_controller_game_only.csv};
+\addplot[mtdpoints,color=mtdHybrid,opacity=0.6]
+  table[col sep=comma,x=x,y=apply_ms]
+  {\mtdResultsDir/native_controller_game_plus_llm.csv};
+\addplot[mtdpoints,color=mtdNoPrior,opacity=0.6]
+  table[col sep=comma,x=x,y=apply_ms]
+  {\mtdResultsDir/native_controller_llm_no_game.csv};
+\addplot[only marks,mark=diamond*,color=black,mark size=2.2pt]
+  table[col sep=comma,x=index,y=apply_ms]
+  {\mtdResultsDir/native_controller_means.csv};
+\end{axis}
+\end{tikzpicture}}
+\hfill
+\scalebox{0.7}{\begin{tikzpicture}
+\begin{axis}[
+  mtdaxis,width=0.47\textwidth,height=5.1cm,
+  xmin=-0.6,xmax=1.6,xtick={0,1},
+  xticklabels={Game+LLM,LLM-no-prior},
+  ymin=0,ymax=76,ytick={0,10,20,30,40,50,60,70},ymajorgrids=true,
+  title={(d) LLM inference time (s)},
+]
+\addplot[mtdpoints,color=mtdHybrid]
+  table[col sep=comma,x=x,y=latency_s]
+  {\mtdResultsDir/inference_game_plus_llm.csv};
+\addplot[mtdpoints,color=mtdNoPrior]
+  table[col sep=comma,x=x,y=latency_s]
+  {\mtdResultsDir/inference_llm_no_game.csv};
+\addplot[only marks,mark=diamond*,color=black,mark size=2.2pt]
+  table[col sep=comma,x=index,y=latency_s]
+  {\mtdResultsDir/native_inference_means.csv};
+\end{axis}
+\end{tikzpicture}}
+\caption{Controller footprint and decision cost on separate axes.
+(a)--(c) Each point represents a committed action, with 15, 15,
+14, and 15 commits for Rule, Game, Game+LLM, and LLM-no-prior.
+(d) Each point represents an actual LLM call, with 15 calls per
+condition. Black diamonds denote means. Controller application
+time measures request processing and rule enqueueing; inference
+is reported separately in seconds. Observation-only decisions
+have no network commit.}
+\label{fig:res_overhead}
+\label{fig:res_latency}
+\end{figure}
+
+% Inference takes substantially longer than controller application
+% and extends beyond the legitimate workload window. Successful
+% parsing and rapid controller processing consequently do not
+% establish a timely protective response. Observation and pre-check
+% activity introduce further delay, so inference alone is not the
+% complete observation-to-enforcement time. These measurements
+% support evaluating the LLM's placement in the response pipeline,
+% but do not demonstrate compatibility with the service deadline.
+% Whole-stage process measurements also do not isolate model-server
+% resource use or edge-node energy consumption.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Meaning of the Observed Outcomes}
+
+LLM-MTD makes the connection between numerical evaluation,
+contextual selection, and network action inspectable.
+The results support bounded decision authority and
+observed loss of previously demonstrated probe capabilities.
+They also show that these properties are insufficient
+to establish an additional benefit from language-model
+selection. The deterministic methods perform better on
+the tested endpoint, and successful LLM decisions retain
+the game recommendation. The framework contributes an executable and traceable
+connection between modeled suitability, contextual choice,
+and measured capability outcomes. The action-distribution and
+candidate-tradeoff comparisons locate the LLM's influence within
+that connection and explain the observed limits of its benefit.
+
+% Game-informed selection is associated with more capability
+% losses than selection without supplied game priors.
+% Yet initial populations differ, so the comparison
+% cannot isolate the value of those priors. A future study
+% should compare identical state snapshots and non-game
+% inputs, and include a structured contextual policy with
+% the same information. This would distinguish the value
+% of additional context from a benefit specific to LLM
+% inference.
+
+\subsection{Service Dependencies and Response Timing}
+
+The shared-gateway example in the introduction remains
+a relevant design problem, but service continuity must
+be demonstrated rather than inferred from a permitted
+action. Gateway records contain proposed guard substitutions
+that disagree with the payload and action acknowledged by
+the controller. The prototype therefore demonstrates
+inspectable mission-guard checks without establishing their
+enforcement in that execution path. Even an enforced check
+would not by itself establish successful cloud processing.
+Likewise, requests completed before a
+defense is applied provide no evidence about its
+subsequent service effect. A fair evaluation must
+maintain legitimate traffic throughout decision,
+enforcement, and recovery, with a common post-enforcement
+observation window and a distinct account of harm
+during the decision interval.
+
+Inference delay further limits synchronous contextual
+selection. It can age the state on which the
+recommendation depends and postpone a useful response,
+even when the controller applies that response quickly.
+The stale-state trial illustrates why recent observations
+must be reconciled with the decision state or represented
+as conflicting or unknown evidence. The current
+implementation does not establish a remedy. A slower
+contextual-review role for the LLM is a possible future
+design, requiring evaluation against a timely
+deterministic response.
+
+\subsection{Validity and Generalization}
+\label{subsec:threats}
+
+The balanced schedule, policy resets, and empty LLM
+histories improve experimental control, but unequal
+starting populations and placeholder initial-state
+hashes limit matched inference. No defense also differs
+in pre-check timing and one attacker capability.
+Complete trial records and internally correlated probe evidence
+do not resolve guard--controller disagreement, starting-population
+differences, or unequal service exposure.
+Small scenario samples, a single model backend, and
+laboratory vulnerability parameters restrict
+generalization. Request counts do not increase the
+number of independent trials.
+
+The capability endpoint measures fresh discovery or
+request access, rather than established-session
+termination or host compromise. Instrumented probe
+outputs, including partially unauthenticated logger
+events, support internal attribution without proving
+resistance to forged evidence. The prompt also contains
+the experiment-selected attacker and dispatch context,
+limiting conclusions about unknown attacks. Deployable
+defender observations should be separated from
+ground-truth labels reserved for scoring.
+The live campaign does not select mutation actions
+and does not vary workload demand or resource limits.
+Consequently, it cannot establish proactive
+address-rotation effectiveness, long-term evolutionary
+adaptation, resource-constrained scalability, or service
+preservation under changing demand. Analytical
+sensitivity explains the configured model and does
+not supply this missing empirical evidence.
+
+% \subsection{Priorities for Further Evaluation}
+
+% Further trials should restore explicit initial state
+% and population snapshots, reconcile observation
+% timestamps, and join immutable request identifiers
+% to verified cloud completion. Guard substitutions should
+% be checked against the final controller payload and
+% observed forwarding behavior. Traffic and attack
+% activity should continue through inference and a
+% common enforcement window. Mutation studies should
+% separately validate the actuator and test autonomous
+% selection against sustained attacker rediscovery
+% over multiple epochs. Held-out scenarios with
+% changing dependencies and resource budgets are then
+% needed to determine when contextual selection adds
+% value beyond an equally informed deterministic policy.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have proposed the LLM-MTD, an edge-cloud defense
+framework integrating vulnerability aware evolutionary
+game evaluation, bounded LLM selection, and registered
+SDN actions. Its decision records distinguish modeled
+suitability, selected strategies, controller application,
+and observed capability outcomes. The experimental
+results establish an operative selection interface
+and confirmed losses of tested attacker capabilities,
+while showing that deterministic methods outperform
+the LLM-assisted conditions on this endpoint.
+% Observed LLM departures do not provide an additional
+% security benefit, and synchronous inference introduces
+% substantial response delay.
+Service preservation remains unestablished because
+the LLM workloads end before defense application
+and gateway acknowledgments are not verified cloud
+transactions. Gateway controller records also retain
+isolation where the mission guard proposes metering.
+Address rotation, rerouting, and hardening are options in the strategy
+library with no live applications in this campaign and
+analytical sensitivity explains their modeled role.
+To determine whether contextual reasoning improves edge-cloud defense, tests should use the same starting conditions and up-to-date observations and apply the alternative actions proposed by the guard. 
+% They should also measure service during and after the response, and test mutation actions, such as address changes, while the attacker keeps searching for the target.
+
+\bibliographystyle{IEEEtran}
+\bibliography{ref}
+
+
+\appendix
+\section{Preliminaries}
+\label{sec:preliminaries}
+
+This appendix summarizes background security metrics,
+continuous evolutionary dynamics, and analytical address-rotation
+assumptions~\cite{zhang2024mttegdm}. The evaluated implementation
+uses the attack-class success model and weighted decision-step utilities
+in Eqs.~\eqref{eq:attack-success-model},
+\eqref{eq:attacker-utility}, and~\eqref{eq:defender-utility},
+with the discrete update in Section~\ref{sec:framework}.
+
+\subsection{Security Metrics and Utility Functions}
+
+The payoff terms distinguish modeled security impact,
+modeled protection, and operational cost. Their role is
+to compare eligible strategies and they do not replace the
+capability and service endpoints in Section~\ref{sec:evaluation}.
+The vulnerability registry supplies target values over
+confidentiality, integrity, and availability, together
+with exploitation costs and privilege requirements.
+
+\paragraph{Reachability.}
+Let $Z$ denote the number of modeled nodes. Node activity
+and the current communication relation are represented by
+\begin{equation}
+\beta_i(t)=
+\begin{cases}
+1,&\text{node $i$ is active at time $t$},\\
+0,&\text{otherwise},
+\end{cases}
+\label{eq:bi-unified}
+\end{equation}
+\begin{equation}
+c_{ij}(t)=r_{ij}(t)\beta_i(t)\beta_j(t),
+\label{eq:cij-unified}
+\end{equation}
+where $R_e(t)=[r_{ij}(t)]$ is the directed adjacency
+matrix and $r_{ii}(t)=0$. These quantities describe
+possible transitions, rather than verified compromise.
+
+For an analytical summary of multihop reachability,
+let $\lambda_{\mathrm{hop}}\in(0,1)$ discount each additional hop and
+let $\mathcal{W}_z(i)$ contain sequences
+$(v_1,\ldots,v_z)$ whose vertices are mutually distinct
+and distinct from $v_0=i$. Then
+\begin{equation}
+\xi_{i,1}(t)=\lambda_{\mathrm{hop}}\sum_{j=1}^{Z}c_{ij}(t),
+\label{eq:xi1-unified}
+\end{equation}
+\begin{equation}
+\xi_{i,z}(t)=\lambda_{\mathrm{hop}}^z
+\sum_{(v_1,\ldots,v_z)\in\mathcal{W}_z(i)}
+\prod_{r=0}^{z-1}c_{v_rv_{r+1}}(t).
+\label{eq:xim-unified}
+\end{equation}
+Longer paths receive less weight, but their aggregate
+contribution also depends on path multiplicity.
+The implemented payoff proxy uses recorded path
+progression and a path-length factor rather than
+enumerating this analytical sum.
+
+Containment removes permitted communication transitions.
+Address rotation instead changes the address-to-node
+mapping and is intended to reduce the usefulness of
+prior reconnaissance. Preserving legitimate reachability
+also requires correct address resolution and forwarding.
+Section~\ref{subsec:shuffling} states the corresponding
+analytical assumptions and the campaign does not establish
+this service-preserving effect.
+
+\paragraph{Security terms.}
+$\mathrm{SAL}(G_A,G_D,S)$ is a normalized loss proxy based on
+target importance, path progression, configured attack
+reward, and modeled defense effectiveness. The expected
+loss term additionally includes the attack-success
+factor in Eq.~\eqref{eq:attack-success-model}.
+$\mathrm{SAP}(G_A,G_D,S)$ is a normalized protection proxy based
+on mission importance, attack pressure, mitigation,
+and available enforcement signals. Neither proxy
+is a probability of observed defense success.
+Consequently, changes in utility or recorded
+progression are not counted as capability loss.
+
+\paragraph{Cost and incentive terms.}
+Attacker cost $\mathrm{AC}(G_A,S)$ summarizes declared time,
+resource, knowledge, risk, and detection components.
+For strategies referencing a vulnerability, the
+implementation combines the normalized node-specific
+exploitation cost with the declared component summary.
+A hardening overlay scales that node cost and it does
+not remove the vulnerability or install a software patch.
+
+Defender cost $\mathrm{DC}(G_D,S)$ combines declared action
+costs and component summaries with controller
+application time, rule and meter activity, service
+latency, and packet-loss measurements. These inputs
+are normalized for strategy comparison. Their
+presence in a payoff does not establish application
+completion or a resource saving at equivalent
+security. The penalty $G_p(G_A,S)$ represents modeled
+detection and exposure, while $\mathcal{R}_D(G_D,S)$
+represents a declared incentive and context reward.
+Neither is estimated as a monetary deployment outcome.
+
+The implemented decision-step utilities are therefore the
+weighted objectives in Eqs.~\eqref{eq:attacker-utility}
+and~\eqref{eq:defender-utility}. The model-success
+factor, cost weights, and observation endpoints
+remain distinct throughout the evaluation.
+
+\subsection{Evolutionary Game Formulation}
+
+EGT describes how strategy shares change with relative payoffs~\cite{weibull1997evolutionary}.
+For a fixed state $S$ and fixed eligible sets, we suppress the decision-step
+index $k$ and write $N_A=|\mathcal{G}_A^{\mathrm{elig}}|$ and
+$N_D=|\mathcal{G}_D^{\mathrm{elig}}|$. The payoff matrices are
+$\mathbf A=[a_{ij}]$ and $\mathbf B=[b_{ij}]$, with
+$a_{ij}=U_A(G_{Ai},G_{Dj},S)$ and $b_{ij}=U_D(G_{Ai},G_{Dj},S)$.
+A pure-strategy Nash equilibrium $(G_A^\star,G_D^\star)$ satisfies
+\begin{align}
+U_A(G_A^\star,G_D^\star,S)
+&\ge U_A(G_A,G_D^\star,S),
+\quad G_A\in\mathcal{G}_A^{\mathrm{elig}},
+\notag\\
+U_D(G_A^\star,G_D^\star,S)
+&\ge U_D(G_A^\star,G_D,S),
+\quad G_D\in\mathcal{G}_D^{\mathrm{elig}}.
+\label{eq:NE}
+\end{align}
+This is a static optimality condition and it does not establish convergence
+of the implemented update.
+
+Using the attacker shares $p_i$ and defender shares $q_j$ from
+Section~\ref{sec:evo-solution}, the expected pure-strategy payoffs are
+\begin{equation}
+\begin{aligned}
+f_{G_{Ai}}(\mathbf p,\mathbf q)&=\sum_{j=1}^{N_D}q_j a_{ij},\\
+f_{G_{Dj}}(\mathbf p,\mathbf q)&=\sum_{i=1}^{N_A}p_i b_{ij}.
+\end{aligned}
+\label{eq:exp-payoffs}
+\end{equation}
+The population averages are $\bar f_A=\sum_i p_i f_{G_{Ai}}$ and
+$\bar f_D=\sum_j q_j f_{G_{Dj}}$. In the continuous model, the dot
+denotes differentiation with respect to time $t$:
+\begin{equation}
+\begin{aligned}
+\dot p_i&=p_i\bigl(f_{G_{Ai}}-\bar f_A\bigr),\\
+\dot q_j&=q_j\bigl(f_{G_{Dj}}-\bar f_D\bigr).
+\end{aligned}
+\label{eq:replicator_pre}
+\end{equation}
+For the background fitness formulation, let
+$\theta_A,\theta_D\in[0,1]$ describe payoff sensitivity~\cite{tan2022wf}:
+\begin{equation}
+\begin{aligned}
+F_{G_{Ai}}&=(1-\theta_A)+\theta_A f_{G_{Ai}},\\
+F_{G_{Dj}}&=(1-\theta_D)+\theta_D f_{G_{Dj}}.
+\end{aligned}
+\label{eq:fitness}
+\end{equation}
+Zero gives payoff insensitivity and one gives full payoff sensitivity.
+These background fitness parameters are distinct from the utility
+weights $\omega_{\mathrm{ac}},\omega_{\mathrm{gp}},\omega_{\mathrm{dc}},\omega_r$
+and the implemented discrete update rates $\eta_A,\eta_D$.
+In the continuous model, a zero strategy share remains zero.
+The implemented update instead maps stored shares to the eligible sets
+and applies the population floor in
+Eq.~\eqref{eq:framework-population-normalization}. Single-decision trials
+do not establish longitudinal convergence or a benefit from library growth.
+
+\subsection{Address Rotation and the Break-Even Condition}
+\label{subsec:shuffling}
+
+We formalize the analytical address-rotation component
+of the strategy library. Let a rotating node $n$ reside in an addressing domain $\mathcal{D}$, a subnet with usable host space $\mathcal{A}_{\mathrm{use}}(\mathcal{D})$ of which a reserved set $\mathcal{A}_{\mathrm{res}}(\mathcal{D})$ is fixed for gateways and infrastructure. The \emph{free pool} available for rotation is
+\begin{equation}
+\mathcal{A}_{\mathrm{free}}(\mathcal{D}) \;=\; \mathcal{A}_{\mathrm{use}}(\mathcal{D})\setminus\mathcal{A}_{\mathrm{res}}(\mathcal{D}),
+\qquad
+N_{\mathrm{addr}} \;=\; |\mathcal{A}_{\mathrm{free}}(\mathcal{D})|.
+\label{eq:freepool}
+\end{equation}
+A rotation action with interval $T$ assigns node $n$ a new virtual address $\mathrm{vip}_n^{(e)}\in\mathcal{A}_{\mathrm{free}}(\mathcal{D})$ every $T$ seconds, where the \emph{rotation epoch} $e\in\mathbb{N}$ is a monotone per-interface counter incremented at each move. The control plane simultaneously installs two drop cookies: one on the node's now-dark real address and one on the expired virtual address $\mathrm{vip}_n^{(e-1)}$, so that any adversary packet arriving at either is counted rather than silently discarded. We write $\mathrm{sp}(e)$ for the number of such \emph{stale probes} accumulated in epoch $e$, it records use of obsolete addresses, but does not alone
+establish the duration or consequence of attacker confusion.
+Its absence is reported in Section~\ref{subsec:res_rotation_timeline}.
+
+The adversary's counter-move is to re-discover the moved service by sweeping the domain. Under a uniformly ordered sweep at probe rate $\nu$
+(probes per second) over a free pool of size $N_{\mathrm{addr}}$, we approximate
+the expected probes to first contact by $N_{\mathrm{addr}}/2$. This assumes
+no prior address knowledge or predictable allocation and
+gives an analytical \emph{re-scan time}
+\begin{equation}
+\tau(\nu) \;=\; \frac{N_{\mathrm{addr}}/2}{\nu}.
+\label{eq:tau}
+\end{equation}
+Comparing the rotation interval with expected rediscovery
+time gives the analytical \emph{break-even condition}
+\begin{equation}
+T \;<\; \tau(\nu) \;=\; \frac{N_{\mathrm{addr}}}{2\nu}
+\qquad\Longleftrightarrow\qquad
+\nu \;<\; \frac{N_{\mathrm{addr}}}{2T},
+\label{eq:breakeven}
+\end{equation}
+which compares expected timescales under the stated
+assumptions. A shorter interval may reduce the usefulness of
+discovered addresses and the inequality does not guarantee defeat
+of every slower attacker or invalidate an established session.
+
+The operating envelope depends on the free-address inventory,
+probing process, and rotation interval. Shorter intervals
+can increase reconfiguration overhead, motivating the
+parameter variants in Table~\ref{tab:impl-defender-strategies}.
+Empirical validation requires selected rotation and a sustained
+rediscovering attacker in the same window. The present campaign
+does not provide that test, so $\tau$ remains an analytical
+estimate rather than measured post-rotation reacquisition.
+
+Finally, address rotation is not a substitute for reducing exploitability.
+For node $v$, hardening changes the cost to
+$C_v^{\mathrm{eff}}(t)=\rho_v(t)C_v$, as defined in
+Section~\ref{sec:vuln_profile}. Increasing this cost can make an alternative
+strategy more attractive under the same reward and feasibility
+assumptions. Section~\ref{subsec:res_hardening_sensitivity}
+reports a sampled utility reversal rather than an exact
+crossover or observed route switch. Hardening and address rotation
+address different modeled dependencies: exploitation effort
+and address knowledge, respectively.
+
+
+\end{document}

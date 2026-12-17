@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llm-mtd.local/schemas/action-registry-v2.json",
+  "title": "LLM-MTD unified action registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "registry_version", "dynamic_runtime_enabled", "aliases",
+    "game_parameters", "attacker_actions", "defender_actions", "compatibility_sources"
+  ],
+  "properties": {
+    "schema_version": {"const": "llm-mtd-action-registry-v2"},
+    "registry_version": {"type": "string", "minLength": 1},
+    "dynamic_runtime_enabled": {"type": "boolean"},
+    "aliases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actions", "nodes", "controller_entities"],
+      "properties": {
+        "actions": {"type": "object", "additionalProperties": {"type": "string"}},
+        "nodes": {"type": "object", "additionalProperties": {"type": "string"}},
+        "controller_entities": {"type": "object", "additionalProperties": {"enum": ["trusted_enforcement_process", "emulated_management_decoy"]}}
+      }
+    },
+    "compatibility_sources": {"type": "array", "items": {"type": "string"}},
+    "game_parameters": {"type": "object"},
+    "attacker_actions": {"type": "array", "minItems": 8, "items": {"$ref": "#/$defs/attackerAction"}},
+    "defender_actions": {"type": "array", "minItems": 6, "items": {"$ref": "#/$defs/defenderAction"}}
+  },
+  "$defs": {
+    "precondition": {
+      "type": "object",
+      "required": ["predicate"],
+      "properties": {"predicate": {"type": "string", "minLength": 1}},
+      "additionalProperties": true
+    },
+    "costs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["security", "controller", "qos_availability"],
+      "properties": {
+        "security": {"type": "number", "minimum": 0},
+        "controller": {"type": "number", "minimum": 0},
+        "qos_availability": {"type": "number", "minimum": 0}
+      }
+    },
+    "executor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "benign", "family"],
+      "properties": {
+        "type": {"enum": ["caldera_ability_family", "internal_noop"]},
+        "benign": {"const": true},
+        "family": {"type": "string", "minLength": 1},
+        "evidence_schema": {"type": "string"}
+      }
+    },
+    "attackerAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "action_type", "source", "target", "vulnerability", "prerequisites",
+        "produced_evidence", "bandwidth_sensitive", "requires_source_continuity",
+        "required_path_edge", "base_cost", "detection_cost", "information_cost",
+        "information_reward", "prior_success_probability", "executor"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^AT_"},
+        "action_type": {"enum": ["recon_neighbors", "recon_services", "recon_rescan", "attempt_exploit", "pivot_to_node", "traffic_pressure", "probe_target_access", "confirm_objective", "wait"]},
+        "source": {"type": "string", "minLength": 1},
+        "target": {"type": "string", "minLength": 1},
+        "vulnerability": {"type": ["string", "null"]},
+        "prerequisites": {"type": "array", "items": {"$ref": "#/$defs/precondition"}},
+        "produced_evidence": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "bandwidth_sensitive": {"type": "boolean"},
+        "requires_source_continuity": {"type": ["string", "null"]},
+        "required_path_edge": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}], "minItems": 2, "maxItems": 2}
+          ]
+        },
+        "base_cost": {"type": "number", "minimum": 0},
+        "detection_cost": {"type": "number", "minimum": 0},
+        "information_cost": {"type": "number", "minimum": 0},
+        "information_reward": {"type": "number", "minimum": 0},
+        "prior_success_probability": {"type": "number", "minimum": 0, "maximum": 1},
+        "executor": {"$ref": "#/$defs/executor"}
+      }
+    },
+    "defenderAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "action_type", "enforcement_scope", "effect_classes", "target_position_policy",
+        "preconditions", "reversible", "reversal_action", "costs",
+        "mission_reachability_precheck", "ryu_payload_template"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^DT_"},
+        "action_type": {"enum": ["observe", "rate_limit_flow", "block_edge", "quarantine_node", "reroute_legitimate_flow", "move_service", "rotate_address", "harden_node", "release_policy"]},
+        "enforcement_scope": {"enum": ["node", "edge", "flow", "service"]},
+        "effect_classes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "target_position_policy": {"enum": ["frontier", "next_hop", "future_cut", "explicit_dependency_exception"]},
+        "preconditions": {"type": "array", "items": {"$ref": "#/$defs/precondition"}},
+        "reversible": {"type": "boolean"},
+        "reversal_action": {"type": ["string", "null"]},
+        "costs": {"$ref": "#/$defs/costs"},
+        "mission_reachability_precheck": {"type": "boolean"},
+        "ryu_payload_template": {"type": "object"}
+      }
+    }
+  }
+}

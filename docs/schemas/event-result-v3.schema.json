@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "llm-mtd-event-v3",
+  "type": "object",
+  "required": [
+    "schema_version", "event_type", "event_id", "run_id", "trial_id",
+    "episode_id", "condition_id", "stage_id", "correlation_id",
+    "operation_id", "capability_id", "target_id", "observation_phase",
+    "occurred_at", "observed_at", "provenance", "payload"
+  ],
+  "properties": {
+    "schema_version": {"const": "llm-mtd-event-v3"},
+    "event_type": {"type": "string", "minLength": 1},
+    "event_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "trial_id": {"type": "string", "minLength": 1},
+    "episode_id": {"type": "string", "minLength": 1},
+    "condition_id": {"type": "string", "minLength": 1},
+    "stage_id": {"type": ["string", "integer"]},
+    "correlation_id": {"type": "string", "minLength": 1},
+    "operation_id": {"type": "string", "minLength": 1},
+    "capability_id": {"type": "string", "minLength": 1},
+    "target_id": {"type": "string", "minLength": 1},
+    "observation_phase": {"enum": ["matched_control", "pre_defense", "post_defense", "post_defense_confirmation", "forced_actuator_diagnostic"]},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "controller_epoch": {"type": ["integer", "null"]},
+    "mtd_epoch": {"type": ["integer", "null"]},
+    "provenance": {
+      "type": "object",
+      "required": ["source", "trust", "authenticated", "identifier_authority"]
+    },
+    "payload": {"type": "object"}
+  },
+  "additionalProperties": true
+}

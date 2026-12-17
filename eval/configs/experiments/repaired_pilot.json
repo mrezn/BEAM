@@ -1,0 +1,43 @@
+{
+  "schema_version": "llm-mtd-experiment-config-v1",
+  "name": "sept30_repaired_pilot",
+  "independent_unit": "trial/episode",
+  "stages_per_episode": 1,
+  "conditions": [
+    "no_defense",
+    "contextual_rule",
+    "game_only",
+    "llm_no_game",
+    "game_plus_llm"
+  ],
+  "oracle_condition": "oracle_diagnostic",
+  "oracle_in_primary_comparison": false,
+  "workload": {
+    "profile_id": "benign-normal-v1",
+    "rate_requests_per_second": 2.0,
+    "duration_seconds": 30.0,
+    "deadline_ms": 1000.0,
+    "request_timeout_ms": 1500.0,
+    "max_retries": 1,
+    "correctness_rule": "matching request_id observed in cloud summary"
+  },
+  "observation": {
+    "pre_defense_seconds": 75.0,
+    "post_defense_seconds": 75.0,
+    "confirmation_seconds": 5.0,
+    "clock_tolerance_seconds": 2.0,
+    "wall_clock_basis": "UTC",
+    "local_duration_basis": "monotonic"
+  },
+  "resource_caps": {
+    "defense_actions_per_stage": 1,
+    "llm_retries": 2,
+    "controller_apply_timeout_seconds": 30.0
+  },
+  "primary_outcomes": [
+    "verified_attacker_capability_loss",
+    "benign_deadline_completion_rate"
+  ],
+  "joint_success_threshold": null,
+  "notes": "Thresholds are fixed before the pilot. Tail estimates below n=100 are flagged as imprecise."
+}

@@ -1,0 +1,35 @@
+- id: f6b91346-caa4-4046-9c7a-1b7376515b48
+  name: LLM MTD cloud DB probe
+  description: Read-only cloud reachability probe for cloud_db and cloud_object.
+  tactic: discovery
+  technique:
+    attack_id: T1046
+    name: Network Service Discovery
+  platforms:
+    linux:
+      sh:
+        command: |
+          SCENARIO_ID="${SCENARIO_ID:-edge_to_cloud_probe}";
+          ENTRY_NODE="${ENTRY_NODE:-$(hostname)}";
+          LOGGER_URL="${LOGGER_URL:-http://10.0.10.14:8000/attack/event}";
+          E_RUN="#{env.evidence_run_id}"; E_TRIAL="#{env.evidence_trial_id}"; E_EPISODE="#{env.evidence_episode_id}"; E_CONDITION="#{env.evidence_condition_id}"; E_STAGE="#{env.evidence_stage_id}"; E_CORR="#{env.evidence_correlation_id}"; E_OP="#{env.evidence_operation_id}"; E_CAP="#{env.evidence_capability_id}"; E_TARGET="#{env.evidence_target_id}"; E_PHASE="#{env.evidence_observation_phase}";
+          CLOUD_DB_URL="${CLOUD_DB_URL:-http://10.0.10.10:8000}";
+          CLOUD_OBJECT_URL="${CLOUD_OBJECT_URL:-http://10.0.10.11:8000}";
+          echo "[cloud_db_probe] scenario=${SCENARIO_ID} entry=${ENTRY_NODE}";
+          cloud_seen=false;
+          db_status="$(curl -sS -m 3 -o /tmp/caldera_cloud_db_health.out -w "%{http_code}" "${CLOUD_DB_URL}/health")";
+          if [ "$?" -ne 0 ]; then db_status="000"; fi;
+          object_status="$(curl -sS -m 3 -o /tmp/caldera_cloud_object_health.out -w "%{http_code}" "${CLOUD_OBJECT_URL}/health")";
+          if [ "$?" -ne 0 ]; then object_status="000"; fi;
+          echo "[cloud_db_probe] cloud_db_status=${db_status}";
+          cat /tmp/caldera_cloud_db_health.out 2>/dev/null || true;
+          echo;
+          echo "[cloud_db_probe] cloud_object_status=${object_status}";
+          cat /tmp/caldera_cloud_object_health.out 2>/dev/null || true;
+          echo;
+          case "${db_status}" in 2*) cloud_seen=true ;; esac;
+          E_NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"; E_EVENT="${E_CORR}-${E_PHASE}-cloud-result";
+          echo "LLM_MTD_CAPABILITY_RESULT={\"schema_version\":\"llm-mtd-capability-result-v1\",\"occurred_at\":\"${E_NOW}\",\"capability_succeeded\":${cloud_seen},\"cloud_seen\":${cloud_seen},\"cloud_db_status\":\"${db_status}\",\"cloud_object_status\":\"${object_status}\"}";
+          curl -sS -m 2 -X POST "${LOGGER_URL}" -H 'Content-Type: application/json' -d "{\"schema_version\":\"llm-mtd-event-v3\",\"event_type\":\"attack_result\",\"event_id\":\"${E_EVENT}\",\"run_id\":\"${E_RUN}\",\"trial_id\":\"${E_TRIAL}\",\"episode_id\":\"${E_EPISODE}\",\"condition_id\":\"${E_CONDITION}\",\"stage_id\":\"${E_STAGE}\",\"correlation_id\":\"${E_CORR}\",\"operation_id\":\"${E_OP}\",\"capability_id\":\"${E_CAP}\",\"target_id\":\"${E_TARGET}\",\"observation_phase\":\"${E_PHASE}\",\"occurred_at\":\"${E_NOW}\",\"observed_at\":\"${E_NOW}\",\"provenance\":{\"source\":\"cloud_db_probe\",\"trust\":\"attacker_observation\",\"authenticated\":false,\"identifier_authority\":\"eval.run_stage\"},\"payload\":{\"evidence_role\":\"capability_observation\",\"attempt_observed\":true,\"outcome_observed\":true,\"capability_succeeded\":${cloud_seen},\"cloud_db_status\":\"${db_status}\",\"cloud_object_status\":\"${object_status}\"}}" >/dev/null || true;
+        cleanup: |
+          rm -f /tmp/caldera_cloud_db_health.out /tmp/caldera_cloud_object_health.out

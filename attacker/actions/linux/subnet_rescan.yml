@@ -1,0 +1,71 @@
+- id: 4d9a1f4e-2c8b-4f7a-9c1e-7b6a5d4e3c21
+  name: LLM MTD subnet rescan for a rotated service
+  description: >
+    Sweeps the target /24 looking for the service banner after an address
+    rotation has moved it. This is the attacker's counter-move to IP shuffling:
+    it re-discovers the current address at a measurable time cost (tau), turning
+    the rotation interval T vs rescan time tau into a real trade-off rather than
+    a free win for the defender.
+  tactic: discovery
+  technique:
+    attack_id: T1046
+    name: Network Service Discovery
+  platforms:
+    linux:
+      sh:
+        command: |
+          SCENARIO_ID="${SCENARIO_ID:-sen4_edge2_clouddb}";
+          ENTRY_NODE="${ENTRY_NODE:-${SENSOR_ID:-$(hostname)}}";
+          LOGGER_URL="${LOGGER_URL:-http://10.0.10.14:8000/attack/event}";
+          E_RUN="#{env.evidence_run_id}"; E_TRIAL="#{env.evidence_trial_id}"; E_EPISODE="#{env.evidence_episode_id}"; E_CONDITION="#{env.evidence_condition_id}"; E_STAGE="#{env.evidence_stage_id}"; E_CORR="#{env.evidence_correlation_id}"; E_OP="#{env.evidence_operation_id}"; E_CAP="#{env.evidence_capability_id}"; E_TARGET="#{env.evidence_target_id}"; E_PHASE="#{env.evidence_observation_phase}";
+          RESCAN_SUBNET_PREFIX_FACT="#{env.rescan_subnet_prefix}";
+          case "${RESCAN_SUBNET_PREFIX_FACT}" in "") RESCAN_SUBNET_PREFIX_FACT="${RESCAN_SUBNET_PREFIX:-10.0.2}";; esac;
+          RESCAN_SUBNET_PREFIX="${RESCAN_SUBNET_PREFIX_FACT}";
+          RESCAN_PROBE_RATE_ENV="${RESCAN_PROBE_RATE:-20}";
+          RESCAN_PROBE_RATE="#{env.rescan_probe_rate}";
+          case "${RESCAN_PROBE_RATE}" in ""|*[!0-9]*) RESCAN_PROBE_RATE="${RESCAN_PROBE_RATE_ENV}";; esac;
+          RESCAN_HOST_START="#{env.rescan_host_start}";
+          case "${RESCAN_HOST_START}" in ""|*[!0-9]*) RESCAN_HOST_START=1;; esac;
+          RESCAN_HOST_END="#{env.rescan_host_end}";
+          case "${RESCAN_HOST_END}" in ""|*[!0-9]*) RESCAN_HOST_END=254;; esac;
+          RESCAN_PORT="#{env.rescan_port}";
+          case "${RESCAN_PORT}" in ""|*[!0-9]*) RESCAN_PORT=8000;; esac;
+          RESCAN_PATH="#{env.rescan_path}";
+          case "${RESCAN_PATH}" in "") RESCAN_PATH=/health;; esac;
+          RESCAN_MATCH="#{env.rescan_match}";
+          case "${RESCAN_MATCH}" in "") RESCAN_MATCH=edge-gateway;; esac;
+          RESCAN_MAX_PROBES="#{env.rescan_max_probes}";
+          case "${RESCAN_MAX_PROBES}" in ""|*[!0-9]*) RESCAN_MAX_PROBES=254;; esac;
+          RESCAN_MAX_SECONDS="#{env.rescan_max_seconds}";
+          case "${RESCAN_MAX_SECONDS}" in ""|*[!0-9]*) RESCAN_MAX_SECONDS="20";; esac;
+          sleep_between="$(awk "BEGIN{r=${RESCAN_PROBE_RATE}; if (r<=0) r=1; printf \"%.4f\", 1.0/r}" 2>/dev/null || echo 0.05)";
+          echo "[subnet_rescan] scenario=${SCENARIO_ID} subnet=${RESCAN_SUBNET_PREFIX}.0/24 rate=${RESCAN_PROBE_RATE}/s";
+          probes=0;
+          hit_ip="";
+          rediscovered=false;
+          own_ips="$(ip -o -4 addr show 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | tr '\n' ' ')";
+          start_epoch="$(date +%s 2>/dev/null || echo 0)";
+          host=${RESCAN_HOST_START};
+          while [ "${host}" -le "${RESCAN_HOST_END}" ]; do
+            if [ "${probes}" -ge "${RESCAN_MAX_PROBES}" ]; then break; fi;
+            now_epoch="$(date +%s 2>/dev/null || echo 0)"; if [ "$((now_epoch - start_epoch))" -ge "${RESCAN_MAX_SECONDS}" ]; then break; fi;
+            candidate="${RESCAN_SUBNET_PREFIX}.${host}";
+            case " ${own_ips} " in *" ${candidate} "*) host=$((host + 1)); continue ;; esac;
+            probes=$((probes + 1));
+            body="$(curl -sS -m 1 "http://${candidate}:${RESCAN_PORT}${RESCAN_PATH}" 2>/dev/null || true)";
+            case "${body}" in *"${RESCAN_MATCH}"*) hit_ip="${candidate}"; rediscovered=true ;; esac;
+            if [ "${rediscovered}" = "true" ]; then break; fi;
+            host=$((host + 1));
+            sleep "${sleep_between}";
+          done;
+          end_epoch="$(date +%s 2>/dev/null || echo 0)";
+          rescan_seconds=$((end_epoch - start_epoch));
+          if [ "${rescan_seconds}" -lt 0 ]; then rescan_seconds=0; fi;
+          echo "[subnet_rescan] probes=${probes} rescan_seconds=${rescan_seconds} hit_ip=${hit_ip} rediscovered=${rediscovered}";
+          E_NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"; E_EVENT="${E_CORR}-${E_PHASE}-rescan-result";
+          echo "LLM_MTD_CAPABILITY_RESULT={\"schema_version\":\"llm-mtd-capability-result-v1\",\"occurred_at\":\"${E_NOW}\",\"capability_succeeded\":${rediscovered},\"rediscovered\":${rediscovered},\"rescan_probes_sent\":${probes},\"rescan_seconds\":${rescan_seconds},\"rescan_hit_ip\":\"${hit_ip}\",\"rescan_probe_rate\":${RESCAN_PROBE_RATE}}";
+          curl -sS -m 2 -X POST "${LOGGER_URL}" -H 'Content-Type: application/json' -d "{\"schema_version\":\"llm-mtd-event-v3\",\"event_type\":\"attack_result\",\"event_id\":\"${E_EVENT}\",\"run_id\":\"${E_RUN}\",\"trial_id\":\"${E_TRIAL}\",\"episode_id\":\"${E_EPISODE}\",\"condition_id\":\"${E_CONDITION}\",\"stage_id\":\"${E_STAGE}\",\"correlation_id\":\"${E_CORR}\",\"operation_id\":\"${E_OP}\",\"capability_id\":\"${E_CAP}\",\"target_id\":\"${E_TARGET}\",\"observation_phase\":\"${E_PHASE}\",\"occurred_at\":\"${E_NOW}\",\"observed_at\":\"${E_NOW}\",\"provenance\":{\"source\":\"subnet_rescan_probe\",\"trust\":\"attacker_observation\",\"authenticated\":false,\"identifier_authority\":\"eval.run_stage\"},\"payload\":{\"evidence_role\":\"capability_observation\",\"attempt_observed\":true,\"outcome_observed\":true,\"capability_succeeded\":${rediscovered},\"rediscovered\":${rediscovered},\"rescan_probes_sent\":${probes},\"rescan_seconds\":${rescan_seconds},\"rescan_hit_ip\":\"${hit_ip}\",\"rescan_probe_rate\":${RESCAN_PROBE_RATE}}}" >/dev/null || true;
+          if [ -n "${hit_ip}" ]; then echo "rediscovered_target_ip=${hit_ip}"; fi;
+          exit 0;
+        cleanup: |
+          true

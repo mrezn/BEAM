@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llm-mtd.local/schemas/dynamic-state-v3.json",
+  "title": "LLM-MTD dynamic security game state",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version", "state_version", "scenario_id", "target_node", "initial_entry_nodes",
+    "compromised_nodes", "current_footholds", "frontier_nodes", "discovered_nodes",
+    "discovered_edges", "blocked_nodes", "blocked_edges", "available_path_ids",
+    "selected_path_id", "progress", "target_status", "active_defenses",
+    "service_availability", "telemetry_confidence"
+  ],
+  "properties": {
+    "schema_version": {"const": "llm-mtd-dynamic-state-v3"},
+    "state_version": {"type": "integer", "minimum": 0},
+    "scenario_id": {"type": "string", "minLength": 1},
+    "target_node": {"type": "string", "minLength": 1},
+    "initial_entry_nodes": {"$ref": "#/$defs/nodeSet"},
+    "compromised_nodes": {"$ref": "#/$defs/nodeSet"},
+    "current_footholds": {"$ref": "#/$defs/nodeSet"},
+    "frontier_nodes": {"$ref": "#/$defs/nodeSet"},
+    "discovered_nodes": {"$ref": "#/$defs/nodeSet"},
+    "discovered_edges": {"$ref": "#/$defs/edgeSet"},
+    "blocked_nodes": {"$ref": "#/$defs/nodeSet"},
+    "blocked_edges": {"$ref": "#/$defs/edgeSet"},
+    "available_path_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "selected_path_id": {"type": ["string", "null"]},
+    "progress": {"$ref": "#/$defs/progress"},
+    "per_path_progress": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
+    "target_status": {"$ref": "#/$defs/targetStatus"},
+    "active_defenses": {"type": "array", "items": {"type": "object"}},
+    "service_availability": {"type": "object"},
+    "telemetry_confidence": {"enum": ["low", "medium", "high"]},
+    "path_stage": {"type": "integer", "minimum": 0, "description": "Deprecated reporting-only compatibility field."}
+  },
+  "$defs": {
+    "nodeSet": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "edge": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}], "minItems": 2, "maxItems": 2},
+    "edgeSet": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_node", "confirmed_hops", "selected_path_hops", "normalized", "layer_label"],
+      "properties": {
+        "current_node": {"type": ["string", "null"]},
+        "confirmed_hops": {"type": "integer", "minimum": 0},
+        "selected_path_hops": {"type": "integer", "minimum": 0},
+        "normalized": {"type": "number", "minimum": 0, "maximum": 1},
+        "layer_label": {"enum": ["entry", "edge_gateway", "edge_worker", "control_plane", "cloud_ingress_host1", "cloud_internal_host2", "target_host3", "objective_confirmed", "unknown"]}
+      }
+    },
+    "targetStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reached", "compromised", "objective_confirmed"],
+      "properties": {
+        "reached": {"type": "boolean"},
+        "compromised": {"type": "boolean"},
+        "objective_confirmed": {"type": "boolean"}
+      }
+    }
+  }
+}

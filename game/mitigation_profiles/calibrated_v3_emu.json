@@ -1,0 +1,178 @@
+{
+  "base_profile": "calibrated_v2",
+  "calibration_seeds": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+  ],
+  "columns": [
+    "recon",
+    "traffic_pressure",
+    "exploit",
+    "pivot"
+  ],
+  "created_at": "2026-11-27T11:25:03.287071+00:00",
+  "evidence": {
+    "harden_node|recon": {
+      "base": 0.1,
+      "calibrated": 0.05,
+      "contained": 0,
+      "empirical": 0.0,
+      "n": 4
+    },
+    "harden_node|traffic_pressure": {
+      "base": 0.1,
+      "calibrated": 0.08,
+      "contained": 0,
+      "empirical": 0.0,
+      "n": 1
+    },
+    "isolate_sensor|exploit": {
+      "base": 0.85,
+      "calibrated": 0.986,
+      "contained": 40,
+      "empirical": 1.0,
+      "n": 40
+    },
+    "isolate_sensor|recon": {
+      "base": 0.85,
+      "calibrated": 0.212,
+      "contained": 0,
+      "empirical": 0.0,
+      "n": 12
+    },
+    "isolate_sensor|traffic_pressure": {
+      "base": 0.85,
+      "calibrated": 0.856,
+      "contained": 18,
+      "empirical": 0.857,
+      "n": 21
+    },
+    "quarantine_sensor|recon": {
+      "base": 0.9,
+      "calibrated": 0.989,
+      "contained": 33,
+      "empirical": 1.0,
+      "n": 33
+    },
+    "quarantine_sensor|traffic_pressure": {
+      "base": 0.9,
+      "calibrated": 0.988,
+      "contained": 28,
+      "empirical": 1.0,
+      "n": 28
+    },
+    "rate_limit|exploit": {
+      "base": 0.1,
+      "calibrated": 0.067,
+      "contained": 0,
+      "empirical": 0.0,
+      "n": 2
+    },
+    "rate_limit|recon": {
+      "base": 0.05,
+      "calibrated": 0.012,
+      "contained": 0,
+      "empirical": 0.0,
+      "n": 13
+    },
+    "rate_limit|traffic_pressure": {
+      "base": 0.85,
+      "calibrated": 0.11,
+      "contained": 0,
+      "empirical": 0.0,
+      "n": 27
+    },
+    "reroute_traffic|recon": {
+      "base": 0.3,
+      "calibrated": 0.08,
+      "contained": 0,
+      "empirical": 0.0,
+      "n": 11
+    },
+    "reroute_traffic|traffic_pressure": {
+      "base": 0.35,
+      "calibrated": 0.711,
+      "contained": 5,
+      "empirical": 1.0,
+      "n": 5
+    },
+    "rotate_address|recon": {
+      "base": 0.82,
+      "calibrated": 0.618,
+      "contained": 27,
+      "empirical": 0.6,
+      "n": 45
+    },
+    "rotate_address|traffic_pressure": {
+      "base": 0.3,
+      "calibrated": 0.745,
+      "contained": 7,
+      "empirical": 1.0,
+      "n": 7
+    }
+  },
+  "name": "calibrated_v3_emu",
+  "prior_weight": 4.0,
+  "schema_version": "llm-mtd-mitigation-profile-v1",
+  "source_steps": [
+    "emulation_reports/journal/steps.csv"
+  ],
+  "table": {
+    "deploy_decoy": [
+      0.6,
+      0.1,
+      0.4,
+      0.5
+    ],
+    "harden_node": [
+      0.05,
+      0.08,
+      0.8,
+      0.3
+    ],
+    "isolate_sensor": [
+      0.212,
+      0.856,
+      0.986,
+      0.85
+    ],
+    "observe": [
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "quarantine_sensor": [
+      0.989,
+      0.988,
+      0.9,
+      0.9
+    ],
+    "rate_limit": [
+      0.012,
+      0.11,
+      0.067,
+      0.15
+    ],
+    "reroute_traffic": [
+      0.08,
+      0.711,
+      0.3,
+      0.75
+    ],
+    "rotate_address": [
+      0.618,
+      0.745,
+      0.35,
+      0.45
+    ]
+  }
+}

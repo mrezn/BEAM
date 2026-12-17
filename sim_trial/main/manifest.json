@@ -1,0 +1,88 @@
+{
+  "experiment": "main",
+  "settings": {
+    "episodes": 60,
+    "benign_rate": 0.12,
+    "regime_switches": [
+      0.33,
+      0.66
+    ],
+    "regime_classes": [
+      "traffic_pressure",
+      "exploit"
+    ],
+    "novel_at": 0.8,
+    "cti_lead_episodes": 5,
+    "evidence_styles": [
+      "suricata",
+      "syslog"
+    ],
+    "detection_rate": 0.9,
+    "confusion_rate": 0.1,
+    "decoy_rate": 0.25,
+    "false_alert_rate": 0.1,
+    "belief_weight": 1.0,
+    "promote_every": 6,
+    "max_active": 5,
+    "demote_q_min": 0.05,
+    "dc_max": 0.9,
+    "llm": {
+      "provider": "claude_cli",
+      "model_name": "sonnet",
+      "timeout_seconds": 90.0,
+      "max_retries": 1,
+      "strict_json": true,
+      "effort": "low"
+    },
+    "llm_cache_path": "sim_trial/llm_cache/claude_cli_sonnet.jsonl",
+    "llm_cache_enabled": true,
+    "max_llm_calls": 6000,
+    "game_parameters": {
+      "eta_attacker": 0.18,
+      "eta_defender": 0.25,
+      "omega_ac": 0.65,
+      "omega_gp": 0.25,
+      "omega_dc": 0.4,
+      "omega_r": 0.25,
+      "regulatory_beta": 0.18,
+      "population_floor": 0.01,
+      "omega_mission": 0.06,
+      "mission_compromised_discount": 0.5,
+      "mitigation_profile": "calibrated_v2"
+    }
+  },
+  "conditions": [
+    "no_defense",
+    "rule",
+    "game_only",
+    "game_keyword_belief",
+    "game_classifier_belief",
+    "game_placebo_belief",
+    "bandit",
+    "llm_only",
+    "game_plus_llm",
+    "game_llm_belief",
+    "game_llm_belief_pool",
+    "game_oracle_belief"
+  ],
+  "attacker_classes": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "seeds": [
+    1,
+    2
+  ],
+  "extra": {},
+  "llm_calls": 858,
+  "llm_failures": 162,
+  "llm_cache_hits": 1142,
+  "llm_cache_misses": 858,
+  "llm_latency_ms_median": 23832.72410200061,
+  "llm_latency_ms_p95": 60324.50478099963,
+  "wall_clock_seconds": 5420.7,
+  "python": "3.11.0",
+  "created_at": "2026-11-22T06:34:17Z"
+}

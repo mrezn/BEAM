@@ -1,0 +1,867 @@
+nohup: ignoring input
+== LLM-MTD journal campaign ==
+scenarios : sen4_edge2_clouddb sen6_edge3_clouddb edge2_gateway_clouddb
+seeds     : 11 12 13 14 15 16 17 18 19 20
+steps     : 3
+conditions: game_only game_keyword_belief game_llm_belief game_llm_belief_haiku game_llm_belief_local game_oracle_belief
+strategies: game/strategy_space_journal_v3emu.json
+LLMs      : main=sonnet small=haiku local=qwen3-coder:30b@http://127.0.0.1:11435
+LLM-MTD full-stack health check
+Repository: /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP
+
+  [OK]   Claude CLI         authMethod=oauth_token
+  [OK]   Ryu status         http://127.0.0.1:8080/mtd/status
+  [OK]   Ryu metrics        http://127.0.0.1:8080/mtd/metrics
+  [OK]   Dispatch bridge    http://127.0.0.1:9000/health
+  [OK]   Bridge creds       Caldera credentials loaded
+  [OK]   Dashboard core     http://127.0.0.1:8088/core
+  [OK]   Dashboard UI       http://127.0.0.1:8088/
+  [OK]   Caldera agents     authenticated; required agents alive, trusted, and sleep_max <= 5s: sen4, sen6, edge2_gw
+  [OK]   Caldera content    4 project adversaries synchronized
+  [OK]   Topology           29 mn.* containers running; required nodes present
+  [OK]   mn.cloud_logger    http://127.0.0.1:32825/health
+  [OK]   mn.cloud_policy    http://127.0.0.1:32824/health
+
+Summary: 12 passed, 0 failed, 0 warnings
+Stack is ready for a full evaluation.
+LLM preflight [game_llm_belief] claude_cli:sonnet -> ok 
+LLM preflight [game_llm_belief_haiku] claude_cli:haiku -> ok 
+LLM preflight [game_llm_belief_local] ollama:qwen3-coder:30b -> ok 
+run dir   : /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP/evaluation_runs_journal/runs/20261201T034901Z-ecf6e3b0 (540 stages)
+[1/540] sen4_edge2_clouddb-seed11-game_oracle_belief step 1 (03:49:02)
+[2/540] sen4_edge2_clouddb-seed11-game_oracle_belief step 2 (03:50:25)
+[3/540] sen4_edge2_clouddb-seed11-game_oracle_belief step 3 (03:52:41)
+[4/540] sen4_edge2_clouddb-seed11-game_keyword_belief step 1 (03:54:31)
+[5/540] sen4_edge2_clouddb-seed11-game_keyword_belief step 2 (03:56:00)
+[6/540] sen4_edge2_clouddb-seed11-game_keyword_belief step 3 (03:58:18)
+[7/540] sen4_edge2_clouddb-seed11-game_llm_belief_local step 1 (04:00:06)
+[8/540] sen4_edge2_clouddb-seed11-game_llm_belief_local step 2 (04:02:27)
+[9/540] sen4_edge2_clouddb-seed11-game_llm_belief_local step 3 (04:04:11)
+[10/540] sen4_edge2_clouddb-seed11-game_llm_belief_haiku step 1 (04:06:32)
+[11/540] sen4_edge2_clouddb-seed11-game_llm_belief_haiku step 2 (04:08:23)
+[12/540] sen4_edge2_clouddb-seed11-game_llm_belief_haiku step 3 (04:11:23)
+[13/540] sen4_edge2_clouddb-seed11-game_only step 1 (04:13:45)
+[14/540] sen4_edge2_clouddb-seed11-game_only step 2 (04:15:05)
+[15/540] sen4_edge2_clouddb-seed11-game_only step 3 (04:17:21)
+[16/540] sen4_edge2_clouddb-seed11-game_llm_belief step 1 (04:19:02)
+[17/540] sen4_edge2_clouddb-seed11-game_llm_belief step 2 (04:21:18)
+[18/540] sen4_edge2_clouddb-seed11-game_llm_belief step 3 (04:23:08)
+[19/540] sen4_edge2_clouddb-seed12-game_oracle_belief step 1 (04:25:28)
+[20/540] sen4_edge2_clouddb-seed12-game_oracle_belief step 2 (04:26:56)
+[21/540] sen4_edge2_clouddb-seed12-game_oracle_belief step 3 (04:29:06)
+[22/540] sen4_edge2_clouddb-seed12-game_llm_belief_haiku step 1 (04:30:47)
+[23/540] sen4_edge2_clouddb-seed12-game_llm_belief_haiku step 2 (04:33:05)
+[24/540] sen4_edge2_clouddb-seed12-game_llm_belief_haiku step 3 (04:36:35)
+[25/540] sen4_edge2_clouddb-seed12-game_keyword_belief step 1 (04:38:52)
+[26/540] sen4_edge2_clouddb-seed12-game_keyword_belief step 2 (04:40:15)
+[27/540] sen4_edge2_clouddb-seed12-game_keyword_belief step 3 (04:42:35)
+[28/540] sen4_edge2_clouddb-seed12-game_llm_belief_local step 1 (04:44:19)
+[29/540] sen4_edge2_clouddb-seed12-game_llm_belief_local step 2 (04:45:50)
+[30/540] sen4_edge2_clouddb-seed12-game_llm_belief_local step 3 (04:48:06)
+[31/540] sen4_edge2_clouddb-seed12-game_only step 1 (04:49:49)
+[32/540] sen4_edge2_clouddb-seed12-game_only step 2 (04:51:16)
+[33/540] sen4_edge2_clouddb-seed12-game_only step 3 (04:53:35)
+[34/540] sen4_edge2_clouddb-seed12-game_llm_belief step 1 (04:55:19)
+[35/540] sen4_edge2_clouddb-seed12-game_llm_belief step 2 (04:57:38)
+[36/540] sen4_edge2_clouddb-seed12-game_llm_belief step 3 (04:59:30)
+[37/540] sen4_edge2_clouddb-seed13-game_llm_belief step 1 (05:02:13)
+[38/540] sen4_edge2_clouddb-seed13-game_llm_belief step 2 (05:04:26)
+[39/540] sen4_edge2_clouddb-seed13-game_llm_belief step 3 (05:06:37)
+[40/540] sen4_edge2_clouddb-seed13-game_llm_belief_local step 1 (05:09:11)
+[41/540] sen4_edge2_clouddb-seed13-game_llm_belief_local step 2 (05:11:16)
+[42/540] sen4_edge2_clouddb-seed13-game_llm_belief_local step 3 (05:12:58)
+[43/540] sen4_edge2_clouddb-seed13-game_llm_belief_haiku step 1 (05:15:00)
+[44/540] sen4_edge2_clouddb-seed13-game_llm_belief_haiku step 2 (05:16:59)
+[45/540] sen4_edge2_clouddb-seed13-game_llm_belief_haiku step 3 (05:20:13)
+[46/540] sen4_edge2_clouddb-seed13-game_only step 1 (05:22:31)
+[47/540] sen4_edge2_clouddb-seed13-game_only step 2 (05:24:01)
+[48/540] sen4_edge2_clouddb-seed13-game_only step 3 (05:26:17)
+[49/540] sen4_edge2_clouddb-seed13-game_oracle_belief step 1 (05:28:02)
+[50/540] sen4_edge2_clouddb-seed13-game_oracle_belief step 2 (05:29:32)
+[51/540] sen4_edge2_clouddb-seed13-game_oracle_belief step 3 (05:30:48)
+[52/540] sen4_edge2_clouddb-seed13-game_keyword_belief step 1 (05:32:04)
+[53/540] sen4_edge2_clouddb-seed13-game_keyword_belief step 2 (05:33:39)
+[54/540] sen4_edge2_clouddb-seed13-game_keyword_belief step 3 (05:35:55)
+[55/540] sen4_edge2_clouddb-seed14-game_keyword_belief step 1 (05:37:39)
+[56/540] sen4_edge2_clouddb-seed14-game_keyword_belief step 2 (05:39:43)
+[57/540] sen4_edge2_clouddb-seed14-game_keyword_belief step 3 (05:42:02)
+[58/540] sen4_edge2_clouddb-seed14-game_llm_belief_haiku step 1 (05:43:45)
+[59/540] sen4_edge2_clouddb-seed14-game_llm_belief_haiku step 2 (05:45:52)
+[60/540] sen4_edge2_clouddb-seed14-game_llm_belief_haiku step 3 (05:48:51)
+[61/540] sen4_edge2_clouddb-seed14-game_llm_belief step 1 (05:51:02)
+[62/540] sen4_edge2_clouddb-seed14-game_llm_belief step 2 (05:52:46)
+[63/540] sen4_edge2_clouddb-seed14-game_llm_belief step 3 (05:55:14)
+[64/540] sen4_edge2_clouddb-seed14-game_oracle_belief step 1 (05:57:21)
+[65/540] sen4_edge2_clouddb-seed14-game_oracle_belief step 2 (05:58:55)
+[66/540] sen4_edge2_clouddb-seed14-game_oracle_belief step 3 (06:01:19)
+[67/540] sen4_edge2_clouddb-seed14-game_llm_belief_local step 1 (06:03:05)
+[68/540] sen4_edge2_clouddb-seed14-game_llm_belief_local step 2 (06:05:18)
+[69/540] sen4_edge2_clouddb-seed14-game_llm_belief_local step 3 (06:07:01)
+[70/540] sen4_edge2_clouddb-seed14-game_only step 1 (06:09:04)
+[71/540] sen4_edge2_clouddb-seed14-game_only step 2 (06:11:18)
+[72/540] sen4_edge2_clouddb-seed14-game_only step 3 (06:13:08)
+[73/540] sen4_edge2_clouddb-seed15-game_only step 1 (06:15:25)
+[74/540] sen4_edge2_clouddb-seed15-game_only step 2 (06:17:41)
+[75/540] sen4_edge2_clouddb-seed15-game_only step 3 (06:19:27)
+[76/540] sen4_edge2_clouddb-seed15-game_llm_belief step 1 (06:21:50)
+[77/540] sen4_edge2_clouddb-seed15-game_llm_belief step 2 (06:24:13)
+[78/540] sen4_edge2_clouddb-seed15-game_llm_belief step 3 (06:26:07)
+[79/540] sen4_edge2_clouddb-seed15-game_llm_belief_local step 1 (06:28:15)
+[80/540] sen4_edge2_clouddb-seed15-game_llm_belief_local step 2 (06:29:44)
+[81/540] sen4_edge2_clouddb-seed15-game_llm_belief_local step 3 (06:31:47)
+[82/540] sen4_edge2_clouddb-seed15-game_keyword_belief step 1 (06:33:03)
+[83/540] sen4_edge2_clouddb-seed15-game_keyword_belief step 2 (06:34:25)
+[84/540] sen4_edge2_clouddb-seed15-game_keyword_belief step 3 (06:35:50)
+[85/540] sen4_edge2_clouddb-seed15-game_llm_belief_haiku step 1 (06:37:06)
+[86/540] sen4_edge2_clouddb-seed15-game_llm_belief_haiku step 2 (06:39:29)
+[87/540] sen4_edge2_clouddb-seed15-game_llm_belief_haiku step 3 (06:42:35)
+[88/540] sen4_edge2_clouddb-seed15-game_oracle_belief step 1 (06:44:53)
+[89/540] sen4_edge2_clouddb-seed15-game_oracle_belief step 2 (06:46:28)
+[90/540] sen4_edge2_clouddb-seed15-game_oracle_belief step 3 (06:48:15)
+[91/540] sen4_edge2_clouddb-seed16-game_only step 1 (06:50:00)
+[92/540] sen4_edge2_clouddb-seed16-game_only step 2 (06:52:01)
+[93/540] sen4_edge2_clouddb-seed16-game_only step 3 (06:53:46)
+[94/540] sen4_edge2_clouddb-seed16-game_oracle_belief step 1 (06:55:56)
+[95/540] sen4_edge2_clouddb-seed16-game_oracle_belief step 2 (06:57:32)
+[96/540] sen4_edge2_clouddb-seed16-game_oracle_belief step 3 (06:59:52)
+[97/540] sen4_edge2_clouddb-seed16-game_llm_belief_haiku step 1 (07:01:40)
+[98/540] sen4_edge2_clouddb-seed16-game_llm_belief_haiku step 2 (07:04:24)
+[99/540] sen4_edge2_clouddb-seed16-game_llm_belief_haiku step 3 (07:06:53)
+[100/540] sen4_edge2_clouddb-seed16-game_llm_belief step 1 (07:09:40)
+[101/540] sen4_edge2_clouddb-seed16-game_llm_belief step 2 (07:11:26)
+[102/540] sen4_edge2_clouddb-seed16-game_llm_belief step 3 (07:13:39)
+[103/540] sen4_edge2_clouddb-seed16-game_keyword_belief step 1 (07:14:55)
+[104/540] sen4_edge2_clouddb-seed16-game_keyword_belief step 2 (07:16:25)
+[105/540] sen4_edge2_clouddb-seed16-game_keyword_belief step 3 (07:18:30)
+[106/540] sen4_edge2_clouddb-seed16-game_llm_belief_local step 1 (07:19:46)
+[107/540] sen4_edge2_clouddb-seed16-game_llm_belief_local step 2 (07:22:08)
+[108/540] sen4_edge2_clouddb-seed16-game_llm_belief_local step 3 (07:24:34)
+[109/540] sen4_edge2_clouddb-seed17-game_llm_belief_haiku step 1 (07:26:36)
+[110/540] sen4_edge2_clouddb-seed17-game_llm_belief_haiku step 2 (07:29:20)
+[111/540] sen4_edge2_clouddb-seed17-game_llm_belief_haiku step 3 (07:31:38)
+[112/540] sen4_edge2_clouddb-seed17-game_only step 1 (07:34:23)
+[113/540] sen4_edge2_clouddb-seed17-game_only step 2 (07:35:55)
+[114/540] sen4_edge2_clouddb-seed17-game_only step 3 (07:37:56)
+[115/540] sen4_edge2_clouddb-seed17-game_llm_belief_local step 1 (07:39:12)
+[116/540] sen4_edge2_clouddb-seed17-game_llm_belief_local step 2 (07:41:19)
+[117/540] sen4_edge2_clouddb-seed17-game_llm_belief_local step 3 (07:43:06)
+[118/540] sen4_edge2_clouddb-seed17-game_keyword_belief step 1 (07:45:13)
+[119/540] sen4_edge2_clouddb-seed17-game_keyword_belief step 2 (07:46:44)
+[120/540] sen4_edge2_clouddb-seed17-game_keyword_belief step 3 (07:48:45)
+[121/540] sen4_edge2_clouddb-seed17-game_llm_belief step 1 (07:50:02)
+[122/540] sen4_edge2_clouddb-seed17-game_llm_belief step 2 (07:52:20)
+[123/540] sen4_edge2_clouddb-seed17-game_llm_belief step 3 (07:54:36)
+[124/540] sen4_edge2_clouddb-seed17-game_oracle_belief step 1 (07:57:24)
+[125/540] sen4_edge2_clouddb-seed17-game_oracle_belief step 2 (07:58:50)
+[126/540] sen4_edge2_clouddb-seed17-game_oracle_belief step 3 (08:00:12)
+[127/540] sen4_edge2_clouddb-seed18-game_only step 1 (08:01:34)
+[128/540] sen4_edge2_clouddb-seed18-game_only step 2 (08:03:48)
+[129/540] sen4_edge2_clouddb-seed18-game_only step 3 (08:05:43)
+[130/540] sen4_edge2_clouddb-seed18-game_oracle_belief step 1 (08:08:07)
+[131/540] sen4_edge2_clouddb-seed18-game_oracle_belief step 2 (08:09:48)
+[132/540] sen4_edge2_clouddb-seed18-game_oracle_belief step 3 (08:11:16)
+[133/540] sen4_edge2_clouddb-seed18-game_llm_belief step 1 (08:12:59)
+[134/540] sen4_edge2_clouddb-seed18-game_llm_belief step 2 (08:16:03)
+[135/540] sen4_edge2_clouddb-seed18-game_llm_belief step 3 (08:18:55)
+[136/540] sen4_edge2_clouddb-seed18-game_llm_belief_haiku step 1 (08:20:35)
+[137/540] sen4_edge2_clouddb-seed18-game_llm_belief_haiku step 2 (08:23:18)
+[138/540] sen4_edge2_clouddb-seed18-game_llm_belief_haiku step 3 (08:26:51)
+[139/540] sen4_edge2_clouddb-seed18-game_keyword_belief step 1 (08:29:10)
+[140/540] sen4_edge2_clouddb-seed18-game_keyword_belief step 2 (08:31:07)
+[141/540] sen4_edge2_clouddb-seed18-game_keyword_belief step 3 (08:33:32)
+[142/540] sen4_edge2_clouddb-seed18-game_llm_belief_local step 1 (08:34:49)
+[143/540] sen4_edge2_clouddb-seed18-game_llm_belief_local step 2 (08:37:18)
+nohup: ignoring input
+== LLM-MTD journal campaign ==
+scenarios : sen4_edge2_clouddb sen6_edge3_clouddb edge2_gateway_clouddb
+seeds     : 11 12 13 14 15 16 17 18 19 20
+steps     : 3
+conditions: game_only game_keyword_belief game_llm_belief game_llm_belief_haiku game_llm_belief_local game_oracle_belief
+strategies: game/strategy_space_journal_v3emu.json
+LLMs      : main=sonnet small=haiku local=qwen3-coder:30b@http://127.0.0.1:11435
+LLM-MTD full-stack health check
+Repository: /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP
+
+  [OK]   Claude CLI         authMethod=oauth_token
+  [OK]   Ryu status         http://127.0.0.1:8080/mtd/status
+  [OK]   Ryu metrics        http://127.0.0.1:8080/mtd/metrics
+  [OK]   Dispatch bridge    http://127.0.0.1:9000/health
+  [OK]   Bridge creds       Caldera credentials loaded
+  [OK]   Dashboard core     http://127.0.0.1:8088/core
+  [OK]   Dashboard UI       http://127.0.0.1:8088/
+  [OK]   Caldera agents     authenticated; required agents alive, trusted, and sleep_max <= 5s: sen4, sen6, edge2_gw
+  [OK]   Caldera content    4 project adversaries synchronized
+  [OK]   Topology           29 mn.* containers running; required nodes present
+  [OK]   mn.cloud_logger    http://127.0.0.1:32796/health
+  [OK]   mn.cloud_policy    http://127.0.0.1:32795/health
+
+Summary: 12 passed, 0 failed, 0 warnings
+Stack is ready for a full evaluation.
+LLM preflight [game_llm_belief] claude_cli:sonnet -> ok 
+LLM preflight [game_llm_belief_haiku] claude_cli:haiku -> ok 
+LLM preflight [game_llm_belief_local] ollama:qwen3-coder:30b -> ok 
+run dir   : /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP/evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0 (540 stages)
+[1/540] sen4_edge2_clouddb-seed11-game_llm_belief_local step 1 (11:57:55)
+[2/540] sen4_edge2_clouddb-seed11-game_llm_belief_local step 2 (12:00:09)
+[3/540] sen4_edge2_clouddb-seed11-game_llm_belief_local step 3 (12:01:49)
+[4/540] sen4_edge2_clouddb-seed11-game_oracle_belief step 1 (12:04:04)
+[5/540] sen4_edge2_clouddb-seed11-game_oracle_belief step 2 (12:05:26)
+[6/540] sen4_edge2_clouddb-seed11-game_oracle_belief step 3 (12:07:33)
+[7/540] sen4_edge2_clouddb-seed11-game_only step 1 (12:09:13)
+[8/540] sen4_edge2_clouddb-seed11-game_only step 2 (12:10:33)
+[9/540] sen4_edge2_clouddb-seed11-game_only step 3 (12:12:44)
+[10/540] sen4_edge2_clouddb-seed11-game_keyword_belief step 1 (12:14:23)
+[11/540] sen4_edge2_clouddb-seed11-game_keyword_belief step 2 (12:15:42)
+[12/540] sen4_edge2_clouddb-seed11-game_keyword_belief step 3 (12:18:00)
+[13/540] sen4_edge2_clouddb-seed11-game_llm_belief_haiku step 1 (12:19:43)
+[14/540] sen4_edge2_clouddb-seed11-game_llm_belief_haiku step 2 (12:21:43)
+[15/540] sen4_edge2_clouddb-seed11-game_llm_belief_haiku step 3 (12:24:32)
+[16/540] sen4_edge2_clouddb-seed11-game_llm_belief step 1 (12:27:00)
+[17/540] sen4_edge2_clouddb-seed11-game_llm_belief step 2 (12:28:27)
+[18/540] sen4_edge2_clouddb-seed11-game_llm_belief step 3 (12:29:51)
+[19/540] sen4_edge2_clouddb-seed12-game_only step 1 (12:31:07)
+[20/540] sen4_edge2_clouddb-seed12-game_only step 2 (12:32:31)
+[21/540] sen4_edge2_clouddb-seed12-game_only step 3 (12:34:43)
+[22/540] sen4_edge2_clouddb-seed12-game_llm_belief_local step 1 (12:36:22)
+[23/540] sen4_edge2_clouddb-seed12-game_llm_belief_local step 2 (12:37:52)
+[24/540] sen4_edge2_clouddb-seed12-game_llm_belief_local step 3 (12:40:04)
+[25/540] sen4_edge2_clouddb-seed12-game_keyword_belief step 1 (12:41:51)
+[26/540] sen4_edge2_clouddb-seed12-game_keyword_belief step 2 (12:43:09)
+[27/540] sen4_edge2_clouddb-seed12-game_keyword_belief step 3 (12:45:03)
+[28/540] sen4_edge2_clouddb-seed12-game_llm_belief_haiku step 1 (12:46:31)
+[29/540] sen4_edge2_clouddb-seed12-game_llm_belief_haiku step 2 (12:48:28)
+[30/540] sen4_edge2_clouddb-seed12-game_llm_belief_haiku step 3 (12:51:24)
+[31/540] sen4_edge2_clouddb-seed12-game_llm_belief step 1 (12:53:44)
+[32/540] sen4_edge2_clouddb-seed12-game_llm_belief step 2 (12:55:04)
+[33/540] sen4_edge2_clouddb-seed12-game_llm_belief step 3 (12:56:20)
+[34/540] sen4_edge2_clouddb-seed12-game_oracle_belief step 1 (12:57:37)
+[35/540] sen4_edge2_clouddb-seed12-game_oracle_belief step 2 (12:58:56)
+[36/540] sen4_edge2_clouddb-seed12-game_oracle_belief step 3 (13:01:08)
+[37/540] sen4_edge2_clouddb-seed13-game_llm_belief step 1 (13:02:53)
+[38/540] sen4_edge2_clouddb-seed13-game_llm_belief step 2 (13:05:03)
+[39/540] sen4_edge2_clouddb-seed13-game_llm_belief step 3 (13:06:45)
+[40/540] sen4_edge2_clouddb-seed13-game_llm_belief_local step 1 (13:09:05)
+[41/540] sen4_edge2_clouddb-seed13-game_llm_belief_local step 2 (13:11:00)
+[42/540] sen4_edge2_clouddb-seed13-game_llm_belief_local step 3 (13:12:39)
+[43/540] sen4_edge2_clouddb-seed13-game_oracle_belief step 1 (13:14:39)
+[44/540] sen4_edge2_clouddb-seed13-game_oracle_belief step 2 (13:15:57)
+[45/540] sen4_edge2_clouddb-seed13-game_oracle_belief step 3 (13:17:13)
+[46/540] sen4_edge2_clouddb-seed13-game_llm_belief_haiku step 1 (13:18:29)
+[47/540] sen4_edge2_clouddb-seed13-game_llm_belief_haiku step 2 (13:20:25)
+[48/540] sen4_edge2_clouddb-seed13-game_llm_belief_haiku step 3 (13:23:26)
+[49/540] sen4_edge2_clouddb-seed13-game_keyword_belief step 1 (13:25:50)
+[50/540] sen4_edge2_clouddb-seed13-game_keyword_belief step 2 (13:27:12)
+[51/540] sen4_edge2_clouddb-seed13-game_keyword_belief step 3 (13:29:10)
+[52/540] sen4_edge2_clouddb-seed13-game_only step 1 (13:30:39)
+[53/540] sen4_edge2_clouddb-seed13-game_only step 2 (13:32:00)
+[54/540] sen4_edge2_clouddb-seed13-game_only step 3 (13:34:07)
+[55/540] sen4_edge2_clouddb-seed14-game_llm_belief_local step 1 (13:35:36)
+[56/540] sen4_edge2_clouddb-seed14-game_llm_belief_local step 2 (13:37:32)
+[57/540] sen4_edge2_clouddb-seed14-game_llm_belief_local step 3 (13:39:12)
+[58/540] sen4_edge2_clouddb-seed14-game_llm_belief_haiku step 1 (13:41:13)
+[59/540] sen4_edge2_clouddb-seed14-game_llm_belief_haiku step 2 (13:43:09)
+[60/540] sen4_edge2_clouddb-seed14-game_llm_belief_haiku step 3 (13:46:04)
+[61/540] sen4_edge2_clouddb-seed14-game_oracle_belief step 1 (13:48:18)
+[62/540] sen4_edge2_clouddb-seed14-game_oracle_belief step 2 (13:49:46)
+[63/540] sen4_edge2_clouddb-seed14-game_oracle_belief step 3 (13:52:00)
+[64/540] sen4_edge2_clouddb-seed14-game_llm_belief step 1 (13:53:41)
+[65/540] sen4_edge2_clouddb-seed14-game_llm_belief step 2 (13:55:11)
+[66/540] sen4_edge2_clouddb-seed14-game_llm_belief step 3 (13:58:03)
+[67/540] sen4_edge2_clouddb-seed14-game_keyword_belief step 1 (13:59:55)
+[68/540] sen4_edge2_clouddb-seed14-game_keyword_belief step 2 (14:01:25)
+[69/540] sen4_edge2_clouddb-seed14-game_keyword_belief step 3 (14:03:29)
+[70/540] sen4_edge2_clouddb-seed14-game_only step 1 (14:05:12)
+[71/540] sen4_edge2_clouddb-seed14-game_only step 2 (14:07:11)
+[72/540] sen4_edge2_clouddb-seed14-game_only step 3 (14:08:51)
+[73/540] sen4_edge2_clouddb-seed15-game_keyword_belief step 1 (14:10:50)
+[74/540] sen4_edge2_clouddb-seed15-game_keyword_belief step 2 (14:12:08)
+[75/540] sen4_edge2_clouddb-seed15-game_keyword_belief step 3 (14:13:24)
+[76/540] sen4_edge2_clouddb-seed15-game_only step 1 (14:14:40)
+[77/540] sen4_edge2_clouddb-seed15-game_only step 2 (14:16:03)
+[78/540] sen4_edge2_clouddb-seed15-game_only step 3 (14:18:18)
+[79/540] sen4_edge2_clouddb-seed15-game_oracle_belief step 1 (14:19:59)
+[80/540] sen4_edge2_clouddb-seed15-game_oracle_belief step 2 (14:21:59)
+[81/540] sen4_edge2_clouddb-seed15-game_oracle_belief step 3 (14:24:03)
+[82/540] sen4_edge2_clouddb-seed15-game_llm_belief step 1 (14:25:19)
+[83/540] sen4_edge2_clouddb-seed15-game_llm_belief step 2 (14:27:33)
+[84/540] sen4_edge2_clouddb-seed15-game_llm_belief step 3 (14:28:50)
+[85/540] sen4_edge2_clouddb-seed15-game_llm_belief_local step 1 (14:30:06)
+[86/540] sen4_edge2_clouddb-seed15-game_llm_belief_local step 2 (14:31:38)
+[87/540] sen4_edge2_clouddb-seed15-game_llm_belief_local step 3 (14:33:53)
+[88/540] sen4_edge2_clouddb-seed15-game_llm_belief_haiku step 1 (14:35:35)
+[89/540] sen4_edge2_clouddb-seed15-game_llm_belief_haiku step 2 (14:37:45)
+[90/540] sen4_edge2_clouddb-seed15-game_llm_belief_haiku step 3 (14:39:47)
+[91/540] sen4_edge2_clouddb-seed16-game_llm_belief_haiku step 1 (14:41:03)
+[92/540] sen4_edge2_clouddb-seed16-game_llm_belief_haiku step 2 (14:43:07)
+[93/540] sen4_edge2_clouddb-seed16-game_llm_belief_haiku step 3 (14:46:23)
+[94/540] sen4_edge2_clouddb-seed16-game_only step 1 (14:48:51)
+[95/540] sen4_edge2_clouddb-seed16-game_only step 2 (14:50:50)
+[96/540] sen4_edge2_clouddb-seed16-game_only step 3 (14:52:30)
+[97/540] sen4_edge2_clouddb-seed16-game_llm_belief step 1 (14:54:32)
+[98/540] sen4_edge2_clouddb-seed16-game_llm_belief step 2 (14:56:06)
+[99/540] sen4_edge2_clouddb-seed16-game_llm_belief step 3 (14:58:06)
+[100/540] sen4_edge2_clouddb-seed16-game_keyword_belief step 1 (14:59:23)
+[101/540] sen4_edge2_clouddb-seed16-game_keyword_belief step 2 (15:00:44)
+[102/540] sen4_edge2_clouddb-seed16-game_keyword_belief step 3 (15:02:51)
+[103/540] sen4_edge2_clouddb-seed16-game_oracle_belief step 1 (15:04:07)
+[104/540] sen4_edge2_clouddb-seed16-game_oracle_belief step 2 (15:06:08)
+[105/540] sen4_edge2_clouddb-seed16-game_oracle_belief step 3 (15:07:59)
+[106/540] sen4_edge2_clouddb-seed16-game_llm_belief_local step 1 (15:09:15)
+[107/540] sen4_edge2_clouddb-seed16-game_llm_belief_local step 2 (15:11:25)
+[108/540] sen4_edge2_clouddb-seed16-game_llm_belief_local step 3 (15:13:06)
+[109/540] sen4_edge2_clouddb-seed17-game_llm_belief step 1 (15:15:14)
+[110/540] sen4_edge2_clouddb-seed17-game_llm_belief step 2 (15:17:32)
+[111/540] sen4_edge2_clouddb-seed17-game_llm_belief step 3 (15:19:25)
+[112/540] sen4_edge2_clouddb-seed17-game_llm_belief_local step 1 (15:21:43)
+[113/540] sen4_edge2_clouddb-seed17-game_llm_belief_local step 2 (15:23:41)
+[114/540] sen4_edge2_clouddb-seed17-game_llm_belief_local step 3 (15:25:23)
+[115/540] sen4_edge2_clouddb-seed17-game_keyword_belief step 1 (15:27:26)
+[116/540] sen4_edge2_clouddb-seed17-game_keyword_belief step 2 (15:29:28)
+[117/540] sen4_edge2_clouddb-seed17-game_keyword_belief step 3 (15:31:29)
+[118/540] sen4_edge2_clouddb-seed17-game_oracle_belief step 1 (15:32:45)
+[119/540] sen4_edge2_clouddb-seed17-game_oracle_belief step 2 (15:34:04)
+[120/540] sen4_edge2_clouddb-seed17-game_oracle_belief step 3 (15:35:20)
+[121/540] sen4_edge2_clouddb-seed17-game_llm_belief_haiku step 1 (15:36:37)
+[122/540] sen4_edge2_clouddb-seed17-game_llm_belief_haiku step 2 (15:39:28)
+[123/540] sen4_edge2_clouddb-seed17-game_llm_belief_haiku step 3 (15:41:36)
+[124/540] sen4_edge2_clouddb-seed17-game_only step 1 (15:44:04)
+[125/540] sen4_edge2_clouddb-seed17-game_only step 2 (15:45:39)
+[126/540] sen4_edge2_clouddb-seed17-game_only step 3 (15:47:19)
+[127/540] sen4_edge2_clouddb-seed18-game_keyword_belief step 1 (15:49:17)
+[128/540] sen4_edge2_clouddb-seed18-game_keyword_belief step 2 (15:50:51)
+[129/540] sen4_edge2_clouddb-seed18-game_keyword_belief step 3 (15:52:07)
+[130/540] sen4_edge2_clouddb-seed18-game_oracle_belief step 1 (15:53:23)
+[131/540] sen4_edge2_clouddb-seed18-game_oracle_belief step 2 (15:54:54)
+[132/540] sen4_edge2_clouddb-seed18-game_oracle_belief step 3 (15:57:04)
+[133/540] sen4_edge2_clouddb-seed18-game_llm_belief_haiku step 1 (15:58:50)
+[134/540] sen4_edge2_clouddb-seed18-game_llm_belief_haiku step 2 (16:00:46)
+[135/540] sen4_edge2_clouddb-seed18-game_llm_belief_haiku step 3 (16:03:29)
+[136/540] sen4_edge2_clouddb-seed18-game_llm_belief step 1 (16:05:18)
+[137/540] sen4_edge2_clouddb-seed18-game_llm_belief step 2 (16:07:00)
+[138/540] sen4_edge2_clouddb-seed18-game_llm_belief step 3 (16:09:18)
+[139/540] sen4_edge2_clouddb-seed18-game_llm_belief_local step 1 (16:10:47)
+[140/540] sen4_edge2_clouddb-seed18-game_llm_belief_local step 2 (16:12:19)
+[141/540] sen4_edge2_clouddb-seed18-game_llm_belief_local step 3 (16:14:28)
+[142/540] sen4_edge2_clouddb-seed18-game_only step 1 (16:15:44)
+[143/540] sen4_edge2_clouddb-seed18-game_only step 2 (16:17:45)
+[144/540] sen4_edge2_clouddb-seed18-game_only step 3 (16:19:31)
+[145/540] sen4_edge2_clouddb-seed19-game_llm_belief_local step 1 (16:21:32)
+[146/540] sen4_edge2_clouddb-seed19-game_llm_belief_local step 2 (16:23:33)
+[147/540] sen4_edge2_clouddb-seed19-game_llm_belief_local step 3 (16:25:48)
+[148/540] sen4_edge2_clouddb-seed19-game_llm_belief_haiku step 1 (16:27:41)
+[149/540] sen4_edge2_clouddb-seed19-game_llm_belief_haiku step 2 (16:29:43)
+[150/540] sen4_edge2_clouddb-seed19-game_llm_belief_haiku step 3 (16:32:33)
+[151/540] sen4_edge2_clouddb-seed19-game_oracle_belief step 1 (16:34:07)
+[152/540] sen4_edge2_clouddb-seed19-game_oracle_belief step 2 (16:35:27)
+[153/540] sen4_edge2_clouddb-seed19-game_oracle_belief step 3 (16:37:35)
+[154/540] sen4_edge2_clouddb-seed19-game_keyword_belief step 1 (16:39:07)
+[155/540] sen4_edge2_clouddb-seed19-game_keyword_belief step 2 (16:41:08)
+[156/540] sen4_edge2_clouddb-seed19-game_keyword_belief step 3 (16:43:10)
+[157/540] sen4_edge2_clouddb-seed19-game_llm_belief step 1 (16:44:26)
+[158/540] sen4_edge2_clouddb-seed19-game_llm_belief step 2 (16:46:42)
+[159/540] sen4_edge2_clouddb-seed19-game_llm_belief step 3 (16:48:43)
+[160/540] sen4_edge2_clouddb-seed19-game_only step 1 (16:51:06)
+[161/540] sen4_edge2_clouddb-seed19-game_only step 2 (16:52:33)
+[162/540] sen4_edge2_clouddb-seed19-game_only step 3 (16:54:40)
+[163/540] sen4_edge2_clouddb-seed20-game_only step 1 (16:55:56)
+[164/540] sen4_edge2_clouddb-seed20-game_only step 2 (16:57:59)
+[165/540] sen4_edge2_clouddb-seed20-game_only step 3 (16:59:35)
+[166/540] sen4_edge2_clouddb-seed20-game_llm_belief_haiku step 1 (17:01:33)
+[167/540] sen4_edge2_clouddb-seed20-game_llm_belief_haiku step 2 (17:03:55)
+[168/540] sen4_edge2_clouddb-seed20-game_llm_belief_haiku step 3 (17:06:52)
+[169/540] sen4_edge2_clouddb-seed20-game_oracle_belief step 1 (17:08:13)
+[170/540] sen4_edge2_clouddb-seed20-game_oracle_belief step 2 (17:09:42)
+[171/540] sen4_edge2_clouddb-seed20-game_oracle_belief step 3 (17:11:44)
+[172/540] sen4_edge2_clouddb-seed20-game_llm_belief_local step 1 (17:13:00)
+[173/540] sen4_edge2_clouddb-seed20-game_llm_belief_local step 2 (17:15:09)
+[174/540] sen4_edge2_clouddb-seed20-game_llm_belief_local step 3 (17:16:55)
+[175/540] sen4_edge2_clouddb-seed20-game_llm_belief step 1 (17:18:49)
+[176/540] sen4_edge2_clouddb-seed20-game_llm_belief step 2 (17:20:58)
+[177/540] sen4_edge2_clouddb-seed20-game_llm_belief step 3 (17:22:53)
+[178/540] sen4_edge2_clouddb-seed20-game_keyword_belief step 1 (17:25:25)
+[179/540] sen4_edge2_clouddb-seed20-game_keyword_belief step 2 (17:27:33)
+[180/540] sen4_edge2_clouddb-seed20-game_keyword_belief step 3 (17:29:15)
+[181/540] sen6_edge3_clouddb-seed11-game_oracle_belief step 1 (17:31:23)
+[182/540] sen6_edge3_clouddb-seed11-game_oracle_belief step 2 (17:33:36)
+[183/540] sen6_edge3_clouddb-seed11-game_oracle_belief step 3 (17:35:55)
+[184/540] sen6_edge3_clouddb-seed11-game_llm_belief_local step 1 (17:38:19)
+[185/540] sen6_edge3_clouddb-seed11-game_llm_belief_local step 2 (17:40:30)
+[186/540] sen6_edge3_clouddb-seed11-game_llm_belief_local step 3 (17:42:43)
+[187/540] sen6_edge3_clouddb-seed11-game_keyword_belief step 1 (17:45:02)
+[188/540] sen6_edge3_clouddb-seed11-game_keyword_belief step 2 (17:47:20)
+[189/540] sen6_edge3_clouddb-seed11-game_keyword_belief step 3 (17:49:46)
+[190/540] sen6_edge3_clouddb-seed11-game_llm_belief step 1 (17:52:05)
+[191/540] sen6_edge3_clouddb-seed11-game_llm_belief step 2 (17:54:31)
+[192/540] sen6_edge3_clouddb-seed11-game_llm_belief step 3 (17:56:46)
+[193/540] sen6_edge3_clouddb-seed11-game_llm_belief_haiku step 1 (17:59:18)
+[194/540] sen6_edge3_clouddb-seed11-game_llm_belief_haiku step 2 (18:01:57)
+[195/540] sen6_edge3_clouddb-seed11-game_llm_belief_haiku step 3 (18:04:48)
+[196/540] sen6_edge3_clouddb-seed11-game_only step 1 (18:07:33)
+[197/540] sen6_edge3_clouddb-seed11-game_only step 2 (18:09:53)
+[198/540] sen6_edge3_clouddb-seed11-game_only step 3 (18:12:11)
+[199/540] sen6_edge3_clouddb-seed12-game_llm_belief_local step 1 (18:14:31)
+[200/540] sen6_edge3_clouddb-seed12-game_llm_belief_local step 2 (18:17:06)
+[201/540] sen6_edge3_clouddb-seed12-game_llm_belief_local step 3 (18:19:35)
+[202/540] sen6_edge3_clouddb-seed12-game_oracle_belief step 1 (18:22:02)
+[203/540] sen6_edge3_clouddb-seed12-game_oracle_belief step 2 (18:24:19)
+[204/540] sen6_edge3_clouddb-seed12-game_oracle_belief step 3 (18:26:33)
+[205/540] sen6_edge3_clouddb-seed12-game_llm_belief_haiku step 1 (18:28:51)
+[206/540] sen6_edge3_clouddb-seed12-game_llm_belief_haiku step 2 (18:31:40)
+[207/540] sen6_edge3_clouddb-seed12-game_llm_belief_haiku step 3 (18:34:32)
+[208/540] sen6_edge3_clouddb-seed12-game_only step 1 (18:37:23)
+[209/540] sen6_edge3_clouddb-seed12-game_only step 2 (18:39:40)
+[210/540] sen6_edge3_clouddb-seed12-game_only step 3 (18:41:52)
+[211/540] sen6_edge3_clouddb-seed12-game_llm_belief step 1 (18:44:06)
+[212/540] sen6_edge3_clouddb-seed12-game_llm_belief step 2 (18:46:36)
+[213/540] sen6_edge3_clouddb-seed12-game_llm_belief step 3 (18:49:17)
+[214/540] sen6_edge3_clouddb-seed12-game_keyword_belief step 1 (18:51:40)
+[215/540] sen6_edge3_clouddb-seed12-game_keyword_belief step 2 (18:54:02)
+[216/540] sen6_edge3_clouddb-seed12-game_keyword_belief step 3 (18:56:19)
+[217/540] sen6_edge3_clouddb-seed13-game_llm_belief_local step 1 (18:58:35)
+[218/540] sen6_edge3_clouddb-seed13-game_llm_belief_local step 2 (19:01:06)
+[219/540] sen6_edge3_clouddb-seed13-game_llm_belief_local step 3 (19:03:20)
+[220/540] sen6_edge3_clouddb-seed13-game_llm_belief_haiku step 1 (19:05:43)
+[221/540] sen6_edge3_clouddb-seed13-game_llm_belief_haiku step 2 (19:08:40)
+[222/540] sen6_edge3_clouddb-seed13-game_llm_belief_haiku step 3 (19:11:32)
+[223/540] sen6_edge3_clouddb-seed13-game_only step 1 (19:14:14)
+[224/540] sen6_edge3_clouddb-seed13-game_only step 2 (19:16:27)
+[225/540] sen6_edge3_clouddb-seed13-game_only step 3 (19:18:41)
+[226/540] sen6_edge3_clouddb-seed13-game_llm_belief step 1 (19:21:01)
+[227/540] sen6_edge3_clouddb-seed13-game_llm_belief step 2 (19:23:34)
+[228/540] sen6_edge3_clouddb-seed13-game_llm_belief step 3 (19:26:15)
+[229/540] sen6_edge3_clouddb-seed13-game_keyword_belief step 1 (19:28:49)
+[230/540] sen6_edge3_clouddb-seed13-game_keyword_belief step 2 (19:31:09)
+[231/540] sen6_edge3_clouddb-seed13-game_keyword_belief step 3 (19:33:27)
+[232/540] sen6_edge3_clouddb-seed13-game_oracle_belief step 1 (19:35:49)
+[233/540] sen6_edge3_clouddb-seed13-game_oracle_belief step 2 (19:38:08)
+[234/540] sen6_edge3_clouddb-seed13-game_oracle_belief step 3 (19:40:26)
+[235/540] sen6_edge3_clouddb-seed14-game_only step 1 (19:42:42)
+[236/540] sen6_edge3_clouddb-seed14-game_only step 2 (19:45:00)
+[237/540] sen6_edge3_clouddb-seed14-game_only step 3 (19:47:19)
+[238/540] sen6_edge3_clouddb-seed14-game_llm_belief step 1 (19:49:38)
+[239/540] sen6_edge3_clouddb-seed14-game_llm_belief step 2 (19:52:06)
+[240/540] sen6_edge3_clouddb-seed14-game_llm_belief step 3 (19:54:39)
+[241/540] sen6_edge3_clouddb-seed14-game_oracle_belief step 1 (19:57:02)
+[242/540] sen6_edge3_clouddb-seed14-game_oracle_belief step 2 (19:59:27)
+[243/540] sen6_edge3_clouddb-seed14-game_oracle_belief step 3 (20:01:47)
+[244/540] sen6_edge3_clouddb-seed14-game_llm_belief_local step 1 (20:04:09)
+  ! stage failed (exit 1); see /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP/evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0/logs/stage-sen6_edge3_clouddb-seed14-game_llm_belief_local-1.log
+[245/540] sen6_edge3_clouddb-seed14-game_llm_belief_local step 2 (20:05:27)
+  ! stage failed (exit 1); see /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP/evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0/logs/stage-sen6_edge3_clouddb-seed14-game_llm_belief_local-2.log
+[246/540] sen6_edge3_clouddb-seed14-game_llm_belief_local step 3 (20:06:43)
+  ! stage failed (exit 1); see /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP/evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0/logs/stage-sen6_edge3_clouddb-seed14-game_llm_belief_local-3.log
+[247/540] sen6_edge3_clouddb-seed14-game_llm_belief_haiku step 1 (20:07:58)
+  ! 3 stages failed in a row; stopping. Check the last stage log, then resume with RESUME_RUN_DIR=/home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP/evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0
+nohup: ignoring input
+== LLM-MTD journal campaign ==
+scenarios : sen4_edge2_clouddb sen6_edge3_clouddb edge2_gateway_clouddb
+seeds     : 11 12 13 14 15 16 17 18 19 20
+steps     : 3
+conditions: game_only game_keyword_belief game_llm_belief game_llm_belief_haiku game_llm_belief_local game_oracle_belief
+strategies: game/strategy_space_journal_v3emu.json
+LLMs      : main=sonnet small=haiku local=qwen3-coder:30b@http://127.0.0.1:11435
+LLM-MTD full-stack health check
+Repository: /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP
+
+  [OK]   Claude CLI         authMethod=oauth_token
+  [OK]   Ryu status         http://127.0.0.1:8080/mtd/status
+  [OK]   Ryu metrics        http://127.0.0.1:8080/mtd/metrics
+  [OK]   Dispatch bridge    http://127.0.0.1:9000/health
+  [OK]   Bridge creds       Caldera credentials loaded
+  [OK]   Dashboard core     http://127.0.0.1:8088/core
+  [OK]   Dashboard UI       http://127.0.0.1:8088/
+  [OK]   Caldera agents     authenticated; required agents alive, trusted, and sleep_max <= 5s: sen4, sen6, edge2_gw
+  [OK]   Caldera content    4 project adversaries synchronized
+  [OK]   Topology           29 mn.* containers running; required nodes present
+  [OK]   mn.cloud_logger    http://127.0.0.1:32796/health
+  [OK]   mn.cloud_policy    http://127.0.0.1:32795/health
+
+Summary: 12 passed, 0 failed, 0 warnings
+Stack is ready for a full evaluation.
+LLM preflight [game_llm_belief] claude_cli:sonnet -> ok 
+LLM preflight [game_llm_belief_haiku] claude_cli:haiku -> ok 
+LLM preflight [game_llm_belief_local] ollama:qwen3-coder:30b -> ok 
+Resuming evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0
+run dir   : evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0 (540 stages)
+[244/540] sen6_edge3_clouddb-seed14-game_llm_belief_local step 1 (21:45:05)
+[245/540] sen6_edge3_clouddb-seed14-game_llm_belief_local step 2 (21:47:27)
+[246/540] sen6_edge3_clouddb-seed14-game_llm_belief_local step 3 (21:49:44)
+[247/540] sen6_edge3_clouddb-seed14-game_llm_belief_haiku step 1 (21:52:11)
+[248/540] sen6_edge3_clouddb-seed14-game_llm_belief_haiku step 2 (21:55:00)
+[249/540] sen6_edge3_clouddb-seed14-game_llm_belief_haiku step 3 (21:57:42)
+[250/540] sen6_edge3_clouddb-seed14-game_keyword_belief step 1 (22:00:43)
+[251/540] sen6_edge3_clouddb-seed14-game_keyword_belief step 2 (22:03:03)
+[252/540] sen6_edge3_clouddb-seed14-game_keyword_belief step 3 (22:05:30)
+[253/540] sen6_edge3_clouddb-seed15-game_llm_belief step 1 (22:07:59)
+[254/540] sen6_edge3_clouddb-seed15-game_llm_belief step 2 (22:10:36)
+[255/540] sen6_edge3_clouddb-seed15-game_llm_belief step 3 (22:13:09)
+[256/540] sen6_edge3_clouddb-seed15-game_only step 1 (22:16:00)
+[257/540] sen6_edge3_clouddb-seed15-game_only step 2 (22:18:21)
+[258/540] sen6_edge3_clouddb-seed15-game_only step 3 (22:20:41)
+[259/540] sen6_edge3_clouddb-seed15-game_keyword_belief step 1 (22:23:08)
+nohup: ignoring input
+Another campaign is already running on this testbed (lock /tmp/llm_mtd_campaign.lock held).
+Running: 546116 873158 881320 881328 
+Stop it first (see DEPLOY_JOURNAL_RUNS.md, 'Stopping and resuming').
+[260/540] sen6_edge3_clouddb-seed15-game_keyword_belief step 2 (22:25:36)
+nohup: ignoring input
+Another campaign is already running on this testbed (lock /tmp/llm_mtd_campaign.lock held).
+Running: 546116 894699 898608 898612 
+Stop it first (see DEPLOY_JOURNAL_RUNS.md, 'Stopping and resuming').
+[261/540] sen6_edge3_clouddb-seed15-game_keyword_belief step 3 (22:28:01)
+Terminated
+campaign stopped by signal
+nohup: ignoring input
+== LLM-MTD journal campaign ==
+scenarios : sen4_edge2_clouddb sen6_edge3_clouddb edge2_gateway_clouddb
+seeds     : 11 12 13 14 15 16 17 18 19 20
+steps     : 3
+conditions: game_only game_keyword_belief game_llm_belief game_llm_belief_haiku game_llm_belief_local game_oracle_belief
+strategies: game/strategy_space_journal_v3emu.json
+LLMs      : main=sonnet small=haiku local=qwen3-coder:30b@http://127.0.0.1:11435
+LLM-MTD full-stack health check
+Repository: /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP
+
+  [OK]   Claude CLI         authMethod=oauth_token
+  [OK]   Ryu status         http://127.0.0.1:8080/mtd/status
+  [OK]   Ryu metrics        http://127.0.0.1:8080/mtd/metrics
+  [OK]   Dispatch bridge    http://127.0.0.1:9000/health
+  [OK]   Bridge creds       Caldera credentials loaded
+  [OK]   Dashboard core     http://127.0.0.1:8088/core
+  [OK]   Dashboard UI       http://127.0.0.1:8088/
+  [OK]   Caldera agents     authenticated; required agents alive, trusted, and sleep_max <= 5s: sen4, sen6, edge2_gw
+  [OK]   Caldera content    4 project adversaries synchronized
+  [OK]   Topology           29 mn.* containers running; required nodes present
+  [OK]   mn.cloud_logger    http://127.0.0.1:32796/health
+  [OK]   mn.cloud_policy    http://127.0.0.1:32795/health
+
+Summary: 12 passed, 0 failed, 0 warnings
+Stack is ready for a full evaluation.
+LLM preflight [game_llm_belief] claude_cli:sonnet -> ok 
+LLM preflight [game_llm_belief_haiku] claude_cli:haiku -> ok 
+LLM preflight [game_llm_belief_local] ollama:qwen3-coder:30b -> ok 
+Resuming evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0
+run dir   : evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0 (540 stages)
+[259/540] sen6_edge3_clouddb-seed15-game_keyword_belief step 1 (22:30:50)
+[260/540] sen6_edge3_clouddb-seed15-game_keyword_belief step 2 (22:33:13)
+[261/540] sen6_edge3_clouddb-seed15-game_keyword_belief step 3 (22:35:28)
+[262/540] sen6_edge3_clouddb-seed15-game_oracle_belief step 1 (22:37:50)
+[263/540] sen6_edge3_clouddb-seed15-game_oracle_belief step 2 (22:40:12)
+[264/540] sen6_edge3_clouddb-seed15-game_oracle_belief step 3 (22:42:33)
+[265/540] sen6_edge3_clouddb-seed15-game_llm_belief_haiku step 1 (22:44:48)
+[266/540] sen6_edge3_clouddb-seed15-game_llm_belief_haiku step 2 (22:47:49)
+[267/540] sen6_edge3_clouddb-seed15-game_llm_belief_haiku step 3 (22:50:37)
+[268/540] sen6_edge3_clouddb-seed15-game_llm_belief_local step 1 (22:53:25)
+[269/540] sen6_edge3_clouddb-seed15-game_llm_belief_local step 2 (22:55:56)
+[270/540] sen6_edge3_clouddb-seed15-game_llm_belief_local step 3 (22:58:18)
+[271/540] sen6_edge3_clouddb-seed16-game_llm_belief step 1 (23:00:46)
+[272/540] sen6_edge3_clouddb-seed16-game_llm_belief step 2 (23:03:50)
+[273/540] sen6_edge3_clouddb-seed16-game_llm_belief step 3 (23:06:43)
+[274/540] sen6_edge3_clouddb-seed16-game_llm_belief_haiku step 1 (23:09:11)
+[275/540] sen6_edge3_clouddb-seed16-game_llm_belief_haiku step 2 (23:12:13)
+[276/540] sen6_edge3_clouddb-seed16-game_llm_belief_haiku step 3 (23:15:03)
+[277/540] sen6_edge3_clouddb-seed16-game_only step 1 (23:18:01)
+[278/540] sen6_edge3_clouddb-seed16-game_only step 2 (23:20:22)
+[279/540] sen6_edge3_clouddb-seed16-game_only step 3 (23:22:44)
+[280/540] sen6_edge3_clouddb-seed16-game_llm_belief_local step 1 (23:25:07)
+[281/540] sen6_edge3_clouddb-seed16-game_llm_belief_local step 2 (23:27:33)
+[282/540] sen6_edge3_clouddb-seed16-game_llm_belief_local step 3 (23:29:53)
+[283/540] sen6_edge3_clouddb-seed16-game_oracle_belief step 1 (23:32:17)
+[284/540] sen6_edge3_clouddb-seed16-game_oracle_belief step 2 (23:34:39)
+[285/540] sen6_edge3_clouddb-seed16-game_oracle_belief step 3 (23:36:59)
+[286/540] sen6_edge3_clouddb-seed16-game_keyword_belief step 1 (23:39:18)
+[287/540] sen6_edge3_clouddb-seed16-game_keyword_belief step 2 (23:41:41)
+[288/540] sen6_edge3_clouddb-seed16-game_keyword_belief step 3 (23:44:02)
+[289/540] sen6_edge3_clouddb-seed17-game_only step 1 (23:46:25)
+[290/540] sen6_edge3_clouddb-seed17-game_only step 2 (23:48:48)
+[291/540] sen6_edge3_clouddb-seed17-game_only step 3 (23:51:05)
+[292/540] sen6_edge3_clouddb-seed17-game_llm_belief step 1 (23:53:23)
+[293/540] sen6_edge3_clouddb-seed17-game_llm_belief step 2 (23:56:04)
+[294/540] sen6_edge3_clouddb-seed17-game_llm_belief step 3 (23:58:52)
+[295/540] sen6_edge3_clouddb-seed17-game_oracle_belief step 1 (00:01:51)
+[296/540] sen6_edge3_clouddb-seed17-game_oracle_belief step 2 (00:04:49)
+[297/540] sen6_edge3_clouddb-seed17-game_oracle_belief step 3 (00:07:35)
+[298/540] sen6_edge3_clouddb-seed17-game_llm_belief_local step 1 (00:10:28)
+[299/540] sen6_edge3_clouddb-seed17-game_llm_belief_local step 2 (00:13:18)
+[300/540] sen6_edge3_clouddb-seed17-game_llm_belief_local step 3 (00:16:24)
+[301/540] sen6_edge3_clouddb-seed17-game_llm_belief_haiku step 1 (00:19:48)
+[302/540] sen6_edge3_clouddb-seed17-game_llm_belief_haiku step 2 (00:23:55)
+[303/540] sen6_edge3_clouddb-seed17-game_llm_belief_haiku step 3 (00:27:32)
+[304/540] sen6_edge3_clouddb-seed17-game_keyword_belief step 1 (00:31:04)
+[305/540] sen6_edge3_clouddb-seed17-game_keyword_belief step 2 (00:34:18)
+[306/540] sen6_edge3_clouddb-seed17-game_keyword_belief step 3 (00:37:27)
+[307/540] sen6_edge3_clouddb-seed18-game_keyword_belief step 1 (00:40:48)
+[308/540] sen6_edge3_clouddb-seed18-game_keyword_belief step 2 (00:43:23)
+[309/540] sen6_edge3_clouddb-seed18-game_keyword_belief step 3 (00:45:47)
+[310/540] sen6_edge3_clouddb-seed18-game_llm_belief_local step 1 (00:48:22)
+[311/540] sen6_edge3_clouddb-seed18-game_llm_belief_local step 2 (00:50:51)
+[312/540] sen6_edge3_clouddb-seed18-game_llm_belief_local step 3 (00:53:14)
+[313/540] sen6_edge3_clouddb-seed18-game_llm_belief step 1 (00:55:46)
+[314/540] sen6_edge3_clouddb-seed18-game_llm_belief step 2 (00:58:31)
+[315/540] sen6_edge3_clouddb-seed18-game_llm_belief step 3 (01:01:25)
+[316/540] sen6_edge3_clouddb-seed18-game_llm_belief_haiku step 1 (01:04:07)
+[317/540] sen6_edge3_clouddb-seed18-game_llm_belief_haiku step 2 (01:07:04)
+[318/540] sen6_edge3_clouddb-seed18-game_llm_belief_haiku step 3 (01:09:58)
+[319/540] sen6_edge3_clouddb-seed18-game_only step 1 (01:13:15)
+[320/540] sen6_edge3_clouddb-seed18-game_only step 2 (01:15:45)
+[321/540] sen6_edge3_clouddb-seed18-game_only step 3 (01:18:12)
+[322/540] sen6_edge3_clouddb-seed18-game_oracle_belief step 1 (01:20:45)
+[323/540] sen6_edge3_clouddb-seed18-game_oracle_belief step 2 (01:23:20)
+[324/540] sen6_edge3_clouddb-seed18-game_oracle_belief step 3 (01:25:48)
+[325/540] sen6_edge3_clouddb-seed19-game_llm_belief_haiku step 1 (01:28:18)
+[326/540] sen6_edge3_clouddb-seed19-game_llm_belief_haiku step 2 (01:31:20)
+[327/540] sen6_edge3_clouddb-seed19-game_llm_belief_haiku step 3 (01:34:18)
+[328/540] sen6_edge3_clouddb-seed19-game_oracle_belief step 1 (01:37:26)
+[329/540] sen6_edge3_clouddb-seed19-game_oracle_belief step 2 (01:40:02)
+[330/540] sen6_edge3_clouddb-seed19-game_oracle_belief step 3 (01:42:31)
+[331/540] sen6_edge3_clouddb-seed19-game_keyword_belief step 1 (01:45:02)
+[332/540] sen6_edge3_clouddb-seed19-game_keyword_belief step 2 (01:47:34)
+[333/540] sen6_edge3_clouddb-seed19-game_keyword_belief step 3 (01:50:03)
+[334/540] sen6_edge3_clouddb-seed19-game_llm_belief_local step 1 (01:52:33)
+[335/540] sen6_edge3_clouddb-seed19-game_llm_belief_local step 2 (01:55:02)
+[336/540] sen6_edge3_clouddb-seed19-game_llm_belief_local step 3 (01:57:27)
+[337/540] sen6_edge3_clouddb-seed19-game_only step 1 (02:00:06)
+[338/540] sen6_edge3_clouddb-seed19-game_only step 2 (02:02:39)
+[339/540] sen6_edge3_clouddb-seed19-game_only step 3 (02:05:07)
+[340/540] sen6_edge3_clouddb-seed19-game_llm_belief step 1 (02:07:38)
+[341/540] sen6_edge3_clouddb-seed19-game_llm_belief step 2 (02:10:26)
+[342/540] sen6_edge3_clouddb-seed19-game_llm_belief step 3 (02:12:59)
+[343/540] sen6_edge3_clouddb-seed20-game_llm_belief_local step 1 (02:15:37)
+[344/540] sen6_edge3_clouddb-seed20-game_llm_belief_local step 2 (02:18:09)
+[345/540] sen6_edge3_clouddb-seed20-game_llm_belief_local step 3 (02:20:36)
+[346/540] sen6_edge3_clouddb-seed20-game_only step 1 (02:23:14)
+[347/540] sen6_edge3_clouddb-seed20-game_only step 2 (02:25:48)
+[348/540] sen6_edge3_clouddb-seed20-game_only step 3 (02:28:06)
+[349/540] sen6_edge3_clouddb-seed20-game_llm_belief step 1 (02:30:32)
+[350/540] sen6_edge3_clouddb-seed20-game_llm_belief step 2 (02:33:13)
+[351/540] sen6_edge3_clouddb-seed20-game_llm_belief step 3 (02:35:50)
+[352/540] sen6_edge3_clouddb-seed20-game_llm_belief_haiku step 1 (02:38:37)
+[353/540] sen6_edge3_clouddb-seed20-game_llm_belief_haiku step 2 (02:41:42)
+[354/540] sen6_edge3_clouddb-seed20-game_llm_belief_haiku step 3 (02:45:01)
+[355/540] sen6_edge3_clouddb-seed20-game_oracle_belief step 1 (02:47:58)
+[356/540] sen6_edge3_clouddb-seed20-game_oracle_belief step 2 (02:50:49)
+[357/540] sen6_edge3_clouddb-seed20-game_oracle_belief step 3 (02:53:18)
+[358/540] sen6_edge3_clouddb-seed20-game_keyword_belief step 1 (02:55:53)
+[359/540] sen6_edge3_clouddb-seed20-game_keyword_belief step 2 (02:58:24)
+[360/540] sen6_edge3_clouddb-seed20-game_keyword_belief step 3 (03:00:53)
+[361/540] edge2_gateway_clouddb-seed11-game_oracle_belief step 1 (03:03:31)
+[362/540] edge2_gateway_clouddb-seed11-game_oracle_belief step 2 (03:04:50)
+[363/540] edge2_gateway_clouddb-seed11-game_oracle_belief step 3 (03:06:06)
+[364/540] edge2_gateway_clouddb-seed11-game_only step 1 (03:07:22)
+[365/540] edge2_gateway_clouddb-seed11-game_only step 2 (03:10:06)
+[366/540] edge2_gateway_clouddb-seed11-game_only step 3 (03:11:59)
+[367/540] edge2_gateway_clouddb-seed11-game_llm_belief_haiku step 1 (03:13:46)
+[368/540] edge2_gateway_clouddb-seed11-game_llm_belief_haiku step 2 (03:16:34)
+[369/540] edge2_gateway_clouddb-seed11-game_llm_belief_haiku step 3 (03:19:12)
+[370/540] edge2_gateway_clouddb-seed11-game_llm_belief_local step 1 (03:21:18)
+[371/540] edge2_gateway_clouddb-seed11-game_llm_belief_local step 2 (03:23:59)
+[372/540] edge2_gateway_clouddb-seed11-game_llm_belief_local step 3 (03:26:10)
+[373/540] edge2_gateway_clouddb-seed11-game_keyword_belief step 1 (03:27:55)
+[374/540] edge2_gateway_clouddb-seed11-game_keyword_belief step 2 (03:30:33)
+[375/540] edge2_gateway_clouddb-seed11-game_keyword_belief step 3 (03:32:23)
+[376/540] edge2_gateway_clouddb-seed11-game_llm_belief step 1 (03:34:06)
+[377/540] edge2_gateway_clouddb-seed11-game_llm_belief step 2 (03:36:23)
+[378/540] edge2_gateway_clouddb-seed11-game_llm_belief step 3 (03:38:45)
+[379/540] edge2_gateway_clouddb-seed12-game_only step 1 (03:40:52)
+[380/540] edge2_gateway_clouddb-seed12-game_only step 2 (03:43:37)
+[381/540] edge2_gateway_clouddb-seed12-game_only step 3 (03:45:31)
+[382/540] edge2_gateway_clouddb-seed12-game_keyword_belief step 1 (03:47:30)
+[383/540] edge2_gateway_clouddb-seed12-game_keyword_belief step 2 (03:50:09)
+[384/540] edge2_gateway_clouddb-seed12-game_keyword_belief step 3 (03:51:51)
+[385/540] edge2_gateway_clouddb-seed12-game_llm_belief_haiku step 1 (03:53:45)
+[386/540] edge2_gateway_clouddb-seed12-game_llm_belief_haiku step 2 (03:55:58)
+[387/540] edge2_gateway_clouddb-seed12-game_llm_belief_haiku step 3 (03:58:38)
+[388/540] edge2_gateway_clouddb-seed12-game_llm_belief_local step 1 (04:01:10)
+[389/540] edge2_gateway_clouddb-seed12-game_llm_belief_local step 2 (04:03:44)
+[390/540] edge2_gateway_clouddb-seed12-game_llm_belief_local step 3 (04:05:29)
+[391/540] edge2_gateway_clouddb-seed12-game_llm_belief step 1 (04:07:23)
+[392/540] edge2_gateway_clouddb-seed12-game_llm_belief step 2 (04:09:31)
+[393/540] edge2_gateway_clouddb-seed12-game_llm_belief step 3 (04:11:58)
+[394/540] edge2_gateway_clouddb-seed12-game_oracle_belief step 1 (04:14:01)
+[395/540] edge2_gateway_clouddb-seed12-game_oracle_belief step 2 (04:24:04)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[396/540] edge2_gateway_clouddb-seed12-game_oracle_belief step 3 (04:25:57)
+[397/540] edge2_gateway_clouddb-seed13-game_only step 1 (04:35:03)
+[398/540] edge2_gateway_clouddb-seed13-game_only step 2 (04:43:58)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[399/540] edge2_gateway_clouddb-seed13-game_only step 3 (04:47:01)
+[400/540] edge2_gateway_clouddb-seed13-game_oracle_belief step 1 (04:51:10)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[401/540] edge2_gateway_clouddb-seed13-game_oracle_belief step 2 (04:54:38)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[402/540] edge2_gateway_clouddb-seed13-game_oracle_belief step 3 (04:57:28)
+[403/540] edge2_gateway_clouddb-seed13-game_keyword_belief step 1 (04:59:25)
+[404/540] edge2_gateway_clouddb-seed13-game_keyword_belief step 2 (05:00:43)
+[405/540] edge2_gateway_clouddb-seed13-game_keyword_belief step 3 (05:03:00)
+[406/540] edge2_gateway_clouddb-seed13-game_llm_belief_local step 1 (05:14:37)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[407/540] edge2_gateway_clouddb-seed13-game_llm_belief_local step 2 (05:22:47)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[408/540] edge2_gateway_clouddb-seed13-game_llm_belief_local step 3 (05:32:15)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[409/540] edge2_gateway_clouddb-seed13-game_llm_belief step 1 (05:35:43)
+[410/540] edge2_gateway_clouddb-seed13-game_llm_belief step 2 (05:38:17)
+[411/540] edge2_gateway_clouddb-seed13-game_llm_belief step 3 (05:44:57)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[412/540] edge2_gateway_clouddb-seed13-game_llm_belief_haiku step 1 (05:51:23)
+[413/540] edge2_gateway_clouddb-seed13-game_llm_belief_haiku step 2 (05:59:11)
+[414/540] edge2_gateway_clouddb-seed13-game_llm_belief_haiku step 3 (06:05:00)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[415/540] edge2_gateway_clouddb-seed14-game_keyword_belief step 1 (06:07:17)
+[416/540] edge2_gateway_clouddb-seed14-game_keyword_belief step 2 (06:23:37)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[417/540] edge2_gateway_clouddb-seed14-game_keyword_belief step 3 (06:25:44)
+[418/540] edge2_gateway_clouddb-seed14-game_oracle_belief step 1 (06:27:31)
+[419/540] edge2_gateway_clouddb-seed14-game_oracle_belief step 2 (06:32:00)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[420/540] edge2_gateway_clouddb-seed14-game_oracle_belief step 3 (06:38:16)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[421/540] edge2_gateway_clouddb-seed14-game_llm_belief step 1 (06:40:48)
+[422/540] edge2_gateway_clouddb-seed14-game_llm_belief step 2 (06:48:39)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[423/540] edge2_gateway_clouddb-seed14-game_llm_belief step 3 (06:59:35)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[424/540] edge2_gateway_clouddb-seed14-game_only step 1 (07:06:09)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[425/540] edge2_gateway_clouddb-seed14-game_only step 2 (07:15:47)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[426/540] edge2_gateway_clouddb-seed14-game_only step 3 (07:17:15)
+[427/540] edge2_gateway_clouddb-seed14-game_llm_belief_haiku step 1 (07:24:07)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[428/540] edge2_gateway_clouddb-seed14-game_llm_belief_haiku step 2 (07:26:18)
+[429/540] edge2_gateway_clouddb-seed14-game_llm_belief_haiku step 3 (07:32:03)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[430/540] edge2_gateway_clouddb-seed14-game_llm_belief_local step 1 (07:36:25)
+[431/540] edge2_gateway_clouddb-seed14-game_llm_belief_local step 2 (07:41:54)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[432/540] edge2_gateway_clouddb-seed14-game_llm_belief_local step 3 (07:43:40)
+[433/540] edge2_gateway_clouddb-seed15-game_only step 1 (07:48:32)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[434/540] edge2_gateway_clouddb-seed15-game_only step 2 (07:56:18)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[435/540] edge2_gateway_clouddb-seed15-game_only step 3 (08:03:44)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[436/540] edge2_gateway_clouddb-seed15-game_llm_belief_haiku step 1 (08:09:53)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[437/540] edge2_gateway_clouddb-seed15-game_llm_belief_haiku step 2 (08:19:18)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[438/540] edge2_gateway_clouddb-seed15-game_llm_belief_haiku step 3 (08:20:49)
+[439/540] edge2_gateway_clouddb-seed15-game_llm_belief step 1 (08:23:03)
+[440/540] edge2_gateway_clouddb-seed15-game_llm_belief step 2 (08:33:14)
+[441/540] edge2_gateway_clouddb-seed15-game_llm_belief step 3 (08:37:47)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[442/540] edge2_gateway_clouddb-seed15-game_oracle_belief step 1 (08:39:44)
+[443/540] edge2_gateway_clouddb-seed15-game_oracle_belief step 2 (08:45:09)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[444/540] edge2_gateway_clouddb-seed15-game_oracle_belief step 3 (08:46:57)
+[445/540] edge2_gateway_clouddb-seed15-game_keyword_belief step 1 (08:48:35)
+[446/540] edge2_gateway_clouddb-seed15-game_keyword_belief step 2 (08:49:53)
+[447/540] edge2_gateway_clouddb-seed15-game_keyword_belief step 3 (08:51:09)
+[448/540] edge2_gateway_clouddb-seed15-game_llm_belief_local step 1 (08:53:56)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[449/540] edge2_gateway_clouddb-seed15-game_llm_belief_local step 2 (08:56:40)
+[450/540] edge2_gateway_clouddb-seed15-game_llm_belief_local step 3 (09:02:19)
+[451/540] edge2_gateway_clouddb-seed16-game_only step 1 (09:06:33)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[452/540] edge2_gateway_clouddb-seed16-game_only step 2 (09:17:07)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[453/540] edge2_gateway_clouddb-seed16-game_only step 3 (09:19:40)
+[454/540] edge2_gateway_clouddb-seed16-game_llm_belief_haiku step 1 (09:21:22)
+[455/540] edge2_gateway_clouddb-seed16-game_llm_belief_haiku step 2 (09:25:55)
+[456/540] edge2_gateway_clouddb-seed16-game_llm_belief_haiku step 3 (09:28:24)
+[457/540] edge2_gateway_clouddb-seed16-game_llm_belief_local step 1 (09:34:30)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[458/540] edge2_gateway_clouddb-seed16-game_llm_belief_local step 2 (09:35:49)
+[459/540] edge2_gateway_clouddb-seed16-game_llm_belief_local step 3 (09:38:37)
+[460/540] edge2_gateway_clouddb-seed16-game_llm_belief step 1 (09:40:21)
+[461/540] edge2_gateway_clouddb-seed16-game_llm_belief step 2 (09:50:43)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[462/540] edge2_gateway_clouddb-seed16-game_llm_belief step 3 (10:10:29)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[463/540] edge2_gateway_clouddb-seed16-game_oracle_belief step 1 (10:13:57)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[464/540] edge2_gateway_clouddb-seed16-game_oracle_belief step 2 (10:22:23)
+[465/540] edge2_gateway_clouddb-seed16-game_oracle_belief step 3 (10:24:16)
+[466/540] edge2_gateway_clouddb-seed16-game_keyword_belief step 1 (10:26:10)
+[467/540] edge2_gateway_clouddb-seed16-game_keyword_belief step 2 (10:35:27)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[468/540] edge2_gateway_clouddb-seed16-game_keyword_belief step 3 (10:37:34)
+[469/540] edge2_gateway_clouddb-seed17-game_llm_belief_local step 1 (10:39:18)
+[470/540] edge2_gateway_clouddb-seed17-game_llm_belief_local step 2 (10:51:09)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[471/540] edge2_gateway_clouddb-seed17-game_llm_belief_local step 3 (10:56:26)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[472/540] edge2_gateway_clouddb-seed17-game_oracle_belief step 1 (11:02:15)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[473/540] edge2_gateway_clouddb-seed17-game_oracle_belief step 2 (11:09:58)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[474/540] edge2_gateway_clouddb-seed17-game_oracle_belief step 3 (11:17:31)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[475/540] edge2_gateway_clouddb-seed17-game_llm_belief step 1 (11:25:08)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[476/540] edge2_gateway_clouddb-seed17-game_llm_belief step 2 (11:26:41)
+[477/540] edge2_gateway_clouddb-seed17-game_llm_belief step 3 (11:33:03)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[478/540] edge2_gateway_clouddb-seed17-game_keyword_belief step 1 (11:38:08)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[479/540] edge2_gateway_clouddb-seed17-game_keyword_belief step 2 (11:40:45)
+[480/540] edge2_gateway_clouddb-seed17-game_keyword_belief step 3 (11:48:20)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[481/540] edge2_gateway_clouddb-seed17-game_llm_belief_haiku step 1 (11:54:02)
+[482/540] edge2_gateway_clouddb-seed17-game_llm_belief_haiku step 2 (12:04:44)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[483/540] edge2_gateway_clouddb-seed17-game_llm_belief_haiku step 3 (12:06:15)
+[484/540] edge2_gateway_clouddb-seed17-game_only step 1 (12:17:06)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[485/540] edge2_gateway_clouddb-seed17-game_only step 2 (12:22:27)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[486/540] edge2_gateway_clouddb-seed17-game_only step 3 (12:25:24)
+[487/540] edge2_gateway_clouddb-seed18-game_llm_belief_local step 1 (12:31:01)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[488/540] edge2_gateway_clouddb-seed18-game_llm_belief_local step 2 (12:33:37)
+[489/540] edge2_gateway_clouddb-seed18-game_llm_belief_local step 3 (12:37:34)
+[490/540] edge2_gateway_clouddb-seed18-game_only step 1 (12:47:19)
+[491/540] edge2_gateway_clouddb-seed18-game_only step 2 (12:48:37)
+[492/540] edge2_gateway_clouddb-seed18-game_only step 3 (13:07:20)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[493/540] edge2_gateway_clouddb-seed18-game_oracle_belief step 1 (13:11:46)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[494/540] edge2_gateway_clouddb-seed18-game_oracle_belief step 2 (13:18:22)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[495/540] edge2_gateway_clouddb-seed18-game_oracle_belief step 3 (13:21:05)
+[496/540] edge2_gateway_clouddb-seed18-game_keyword_belief step 1 (13:22:48)
+[497/540] edge2_gateway_clouddb-seed18-game_keyword_belief step 2 (13:27:42)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[498/540] edge2_gateway_clouddb-seed18-game_keyword_belief step 3 (13:29:39)
+[499/540] edge2_gateway_clouddb-seed18-game_llm_belief_haiku step 1 (13:36:22)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[500/540] edge2_gateway_clouddb-seed18-game_llm_belief_haiku step 2 (13:38:06)
+[501/540] edge2_gateway_clouddb-seed18-game_llm_belief_haiku step 3 (13:40:08)
+[502/540] edge2_gateway_clouddb-seed18-game_llm_belief step 1 (13:45:28)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[503/540] edge2_gateway_clouddb-seed18-game_llm_belief step 2 (14:11:17)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[504/540] edge2_gateway_clouddb-seed18-game_llm_belief step 3 (14:18:01)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[505/540] edge2_gateway_clouddb-seed19-game_llm_belief step 1 (14:20:13)
+[506/540] edge2_gateway_clouddb-seed19-game_llm_belief step 2 (14:27:35)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[507/540] edge2_gateway_clouddb-seed19-game_llm_belief step 3 (14:29:39)
+[508/540] edge2_gateway_clouddb-seed19-game_llm_belief_haiku step 1 (14:43:56)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[509/540] edge2_gateway_clouddb-seed19-game_llm_belief_haiku step 2 (14:45:31)
+[510/540] edge2_gateway_clouddb-seed19-game_llm_belief_haiku step 3 (14:50:47)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[511/540] edge2_gateway_clouddb-seed19-game_keyword_belief step 1 (14:59:27)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[512/540] edge2_gateway_clouddb-seed19-game_keyword_belief step 2 (15:05:39)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[513/540] edge2_gateway_clouddb-seed19-game_keyword_belief step 3 (15:07:29)
+[514/540] edge2_gateway_clouddb-seed19-game_llm_belief_local step 1 (15:15:59)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[515/540] edge2_gateway_clouddb-seed19-game_llm_belief_local step 2 (15:22:53)
+[516/540] edge2_gateway_clouddb-seed19-game_llm_belief_local step 3 (15:54:28)
+  caldera: re-trusted sen4:cudpqz, sen6:xeytzo, edge2_gw:tqacco
+[517/540] edge2_gateway_clouddb-seed19-game_oracle_belief step 1 (15:56:43)
+  caldera: cannot list agents at http://127.0.0.1:8888 (<urlopen error [Errno 111] Connection refused>); is CALDERA_API_KEY set (source .env)?
+  ! Caldera agents not usable; stopping. Redeploy (scripts/deploy_agents.sh), then resume with RESUME_RUN_DIR=evaluation_runs_journal/runs/20261201T115754Z-ecf6e3b0

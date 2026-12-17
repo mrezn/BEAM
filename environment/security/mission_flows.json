@@ -1,0 +1,21 @@
+{
+  "schema_version": "llm-mtd-mission-flows-v1",
+  "profiles": [
+    {
+      "profile_id": "patient_telemetry_to_host3",
+      "description": "Critical telemetry ingestion and trusted control/observability communications.",
+      "required_flows": [
+        {"flow_id": "sen1_to_edge1_gw", "source": "sen1", "target": "edge1_gw", "critical": true, "minimum_redundant_paths": 1},
+        {"flow_id": "sen4_to_edge2_gw", "source": "sen4", "target": "edge2_gw", "critical": true, "minimum_redundant_paths": 1},
+        {"flow_id": "edge1_gw_to_edge1_vm_s1", "source": "edge1_gw", "target": "edge1_vm_s1", "critical": true, "minimum_redundant_paths": 1},
+        {"flow_id": "edge2_gw_to_edge2_vm_s4", "source": "edge2_gw", "target": "edge2_vm_s4", "critical": true, "minimum_redundant_paths": 1},
+        {"flow_id": "edge1_vm_s1_to_host1", "source": "edge1_vm_s1", "target": "host1", "critical": true, "minimum_redundant_paths": 1},
+        {"flow_id": "edge2_vm_s4_to_host1", "source": "edge2_vm_s4", "target": "host1", "critical": true, "minimum_redundant_paths": 1},
+        {"flow_id": "host1_to_host3", "source": "host1", "target": "host3", "critical": true, "minimum_redundant_paths": 1, "required_waypoints": ["host2"]},
+        {"flow_id": "ryu_to_managed_switches", "source": "ryu_enforcer", "target_group": "managed_switches", "critical": true, "minimum_redundant_paths": 1},
+        {"flow_id": "services_to_logger", "source_group": "experiment_services", "target": "cloud_logger", "critical": true, "minimum_redundant_paths": 1},
+        {"flow_id": "services_to_metrics", "source_group": "experiment_services", "target": "cloud_metrics", "critical": true, "minimum_redundant_paths": 1}
+      ]
+    }
+  ]
+}

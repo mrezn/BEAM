@@ -1,0 +1,42 @@
+- id: 87b6de2e-fcb6-4f44-9a7e-79af476c7d41
+  name: LLM MTD sensor probe
+  description: Safe discovery from a sensor or edge container in the LLM_MTD_emo lab.
+  tactic: discovery
+  technique:
+    attack_id: T1016
+    name: System Network Configuration Discovery
+  platforms:
+    linux:
+      sh:
+        command: |
+          SCENARIO_ID="${SCENARIO_ID:-sen4_edge2_clouddb}";
+          ENTRY_NODE="${ENTRY_NODE:-${SENSOR_ID:-$(hostname)}}";
+          LOGGER_URL="${LOGGER_URL:-http://10.0.10.14:8000/attack/event}";
+          E_RUN="#{env.evidence_run_id}"; E_TRIAL="#{env.evidence_trial_id}"; E_EPISODE="#{env.evidence_episode_id}"; E_CONDITION="#{env.evidence_condition_id}"; E_STAGE="#{env.evidence_stage_id}"; E_CORR="#{env.evidence_correlation_id}"; E_OP="#{env.evidence_operation_id}"; E_CAP="#{env.evidence_capability_id}"; E_TARGET="#{env.evidence_target_id}"; E_PHASE="#{env.evidence_observation_phase}";
+          EDGE2_GW_URL="${EDGE2_GW_URL:-http://10.0.2.1:8000/health}";
+          EDGE3_GW_URL="${EDGE3_GW_URL:-http://10.0.3.1:8000/health}";
+          echo "[sensor_probe] scenario=${SCENARIO_ID} entry=${ENTRY_NODE}";
+          echo "[sensor_probe] hostname";
+          hostname || true;
+          echo "[sensor_probe] interfaces";
+          ip -br addr || true;
+          echo "[sensor_probe] routes";
+          ip route || true;
+          echo "[sensor_probe] edge2 gateway health";
+          edge2_status="$(curl -sS -m 3 -o /tmp/caldera_sensor_probe_edge2.out -w "%{http_code}" "${EDGE2_GW_URL}" || true)";
+          cat /tmp/caldera_sensor_probe_edge2.out 2>/dev/null || true;
+          echo;
+          echo "[sensor_probe] edge3 gateway health";
+          edge3_status="$(curl -sS -m 3 -o /tmp/caldera_sensor_probe_edge3.out -w "%{http_code}" "${EDGE3_GW_URL}" || true)";
+          cat /tmp/caldera_sensor_probe_edge3.out 2>/dev/null || true;
+          echo;
+          gateway_seen=false;
+          emit_capability_result=false;
+          case "${E_TARGET}" in
+            edge2_gw) emit_capability_result=true; case "${edge2_status}" in 2*) gateway_seen=true ;; esac ;;
+            edge3_gw) emit_capability_result=true; case "${edge3_status}" in 2*) gateway_seen=true ;; esac ;;
+          esac;
+          echo "[sensor_probe] edge2_status=${edge2_status} edge3_status=${edge3_status} target=${E_TARGET} gateway_seen=${gateway_seen}";
+          if [ "${emit_capability_result}" = "true" ]; then E_NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"; E_EVENT="${E_CORR}-${E_PHASE}-sensor-result"; echo "LLM_MTD_CAPABILITY_RESULT={\"schema_version\":\"llm-mtd-capability-result-v1\",\"occurred_at\":\"${E_NOW}\",\"capability_succeeded\":${gateway_seen},\"gateway_seen\":${gateway_seen},\"edge2_gateway_status\":\"${edge2_status}\",\"edge3_gateway_status\":\"${edge3_status}\"}"; curl -sS -m 2 -X POST "${LOGGER_URL}" -H 'Content-Type: application/json' -d "{\"schema_version\":\"llm-mtd-event-v3\",\"event_type\":\"attack_result\",\"event_id\":\"${E_EVENT}\",\"run_id\":\"${E_RUN}\",\"trial_id\":\"${E_TRIAL}\",\"episode_id\":\"${E_EPISODE}\",\"condition_id\":\"${E_CONDITION}\",\"stage_id\":\"${E_STAGE}\",\"correlation_id\":\"${E_CORR}\",\"operation_id\":\"${E_OP}\",\"capability_id\":\"${E_CAP}\",\"target_id\":\"${E_TARGET}\",\"observation_phase\":\"${E_PHASE}\",\"occurred_at\":\"${E_NOW}\",\"observed_at\":\"${E_NOW}\",\"provenance\":{\"source\":\"sensor_gateway_probe\",\"trust\":\"attacker_observation\",\"authenticated\":false,\"identifier_authority\":\"eval.run_stage\"},\"payload\":{\"evidence_role\":\"capability_observation\",\"attempt_observed\":true,\"outcome_observed\":true,\"capability_succeeded\":${gateway_seen},\"gateway_seen\":${gateway_seen},\"edge2_gateway_status\":\"${edge2_status}\",\"edge3_gateway_status\":\"${edge3_status}\"}}" >/dev/null || true; fi;
+        cleanup: |
+          rm -f /tmp/caldera_sensor_probe_edge2.out /tmp/caldera_sensor_probe_edge3.out

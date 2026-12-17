@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+
+# Repository-local test and bytecode caches.
+tmp/pytest/
+tmp/pycache/
+
+# Legacy and ad-hoc generated artifacts. The v3 evaluation roots below are
+# the only supported experiment outputs; none of these belong to source
+# provenance.
+/tmp/
+/output/
+/outputs/
+/report_aug13/
+/_to_delete/
+
+# Mutable standalone game state. The evaluation runner writes isolated copies
+# under each immutable v3 run directory.
+/game/decision_trace.jsonl
+/game/stage_history.jsonl
+/game/population_state.json
+
+# Versioned evaluation roots contain generated immutable run artifacts. Keep
+# them outside source-control cleanliness checks used by the campaign gate.
+evaluation_runs_v3/
+evaluation_diagnostics_v3/
+evaluation_replays_v3/
+
+# Secrets: never track the live Caldera credentials.
+.env
+.env-old
+
+# Journal campaign (2026-11) outputs.
+evaluation_runs_journal/
+sim_results/
+sim_smoke/

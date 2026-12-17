@@ -1,0 +1,12 @@
+id: 5f2b7c8d-9e1a-4b3c-8d7e-6a5f4c3b2a19
+name: LLM MTD rescan and abuse
+description: >
+  Attacker counter-move to IP shuffling. Phase 1 re-discovers the rotated
+  service address by sweeping the subnet; phase 2 replays the controlled edge
+  HTTP load against whatever it found. Used to measure the rotation-interval T
+  vs rescan-time tau trade-off.
+phases:
+  1:
+    - 4d9a1f4e-2c8b-4f7a-9c1e-7b6a5d4e3c21 # subnet rescan for the rotated service
+  2:
+    - 62e7655e-dc3e-49e2-9564-220d7c15582e # controlled edge HTTP telemetry load

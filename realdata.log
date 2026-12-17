@@ -1,0 +1,100 @@
+  read Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv: labels so far {'BENIGN': 97718, 'DDoS': 128027}
+  read Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv: labels so far {'BENIGN': 225255, 'DDoS': 128027, 'PortScan': 158930}
+  read Friday-WorkingHours-Morning.pcap_ISCX.csv: labels so far {'BENIGN': 414322, 'DDoS': 128027, 'PortScan': 158930}
+  read Monday-WorkingHours.pcap_ISCX.csv: labels so far {'BENIGN': 944240, 'DDoS': 128027, 'PortScan': 158930}
+  read Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv: labels so far {'BENIGN': 1232806, 'DDoS': 128027, 'PortScan': 158930, 'Infiltration': 36}
+  read Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv: labels so far {'BENIGN': 1400992, 'DDoS': 128027, 'PortScan': 158930, 'Infiltration': 36}
+  read Tuesday-WorkingHours.pcap_ISCX.csv: labels so far {'BENIGN': 1833066, 'DDoS': 128027, 'PortScan': 158930, 'Infiltration': 36, 'FTP-Patator': 7938, 'SSH-Patator': 5897}
+  read Wednesday-workingHours.pcap_ISCX.csv: labels so far {'BENIGN': 2273097, 'DDoS': 128027, 'PortScan': 158930, 'Infiltration': 36, 'FTP-Patator': 7938, 'SSH-Patator': 5897, 'DoS slowloris': 5796, 'DoS Slowhttptest': 5499, 'DoS Hulk': 231073, 'DoS GoldenEye': 10293, 'Heartbleed': 11}
+built 300 windows (Counter({'benign': 60, 'recon': 60, 'traffic_pressure': 60, 'exploit': 60, 'pivot': 60}))
+  [none] 50/300
+  [none] 100/300
+  [none] 150/300
+  [none] 200/300
+  [none] 250/300
+  [none] 300/300
+[none] done in 0s
+  [oracle] 50/300
+  [oracle] 100/300
+  [oracle] 150/300
+  [oracle] 200/300
+  [oracle] 250/300
+  [oracle] 300/300
+[oracle] done in 1s
+  [keyword] 50/300
+  [keyword] 100/300
+  [keyword] 150/300
+  [keyword] 200/300
+  [keyword] 250/300
+  [keyword] 300/300
+[keyword] done in 1s
+  [classifier] 50/300
+  [classifier] 100/300
+  [classifier] 150/300
+  [classifier] 200/300
+  [classifier] 250/300
+  [classifier] 300/300
+[classifier] done in 1s
+  [claude:sonnet] 50/300
+  [claude:sonnet] 100/300
+  [claude:sonnet] 150/300
+  [claude:sonnet] 200/300
+  [claude:sonnet] 250/300
+  [claude:sonnet] 300/300
+[claude:sonnet] done in 1486s
+  [claude:haiku] 50/300
+  [claude:haiku] 100/300
+  [claude:haiku] 150/300
+  [claude:haiku] 200/300
+  [claude:haiku] 250/300
+  [claude:haiku] 300/300
+[claude:haiku] done in 2847s
+# Real-traffic belief evaluation (CIC-IDS2017 flow windows)
+
+Windows: 300 ({'benign': 60, 'recon': 60, 'traffic_pressure': 60, 'exploit': 60, 'pivot': 60}), 8 flows each.
+`none` = game without belief, `oracle` = true class. decision_loss = expected loss of the defense the game picks.
+
+| source | acc | macro-F1 | Brier | recall recon | traffic | exploit | pivot | benign | valid | latency med/p95 (s) | decision loss |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| oracle | 1.000 | 1.000 | 0.002 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.0/0.0 | 0.061 |
+| claude:haiku | 0.423 | 0.373 | 0.713 | 1.000 | 0.200 | 0.400 | 0.450 | 0.067 | 1.000 | 35.7/58.0 | 0.114 |
+| none | -- | -- | -- | -- | -- | -- | -- | -- | 1.000 | 0.0/0.0 | 0.121 |
+| classifier | 0.200 | 0.067 | 1.600 | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 1.000 | 0.0/0.0 | 0.121 |
+| claude:sonnet | 0.323 | 0.269 | 0.764 | 1.000 | 0.250 | 0.100 | 0.017 | 0.250 | 1.000 | 17.4/34.6 | 0.128 |
+| keyword | 0.200 | 0.067 | 0.805 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 | 0.0/0.0 | 0.149 |
+reusing 300 windows from realdata_results/windows.jsonl
+  [none] 50/300
+  [none] 100/300
+  [none] 150/300
+  [none] 200/300
+  [none] 250/300
+  [none] 300/300
+[none] done in 1s
+  [oracle] 50/300
+  [oracle] 100/300
+  [oracle] 150/300
+  [oracle] 200/300
+  [oracle] 250/300
+  [oracle] 300/300
+[oracle] done in 1s
+  [ollama:gemma3n_e4b] 50/300
+  [ollama:gemma3n_e4b] 100/300
+  [ollama:gemma3n_e4b] 150/300
+  [ollama:gemma3n_e4b] 200/300
+  [ollama:gemma3n_e4b] 250/300
+  [ollama:gemma3n_e4b] 300/300
+[ollama:gemma3n_e4b] done in 10s
+# Real-traffic belief evaluation (CIC-IDS2017 flow windows)
+
+Windows: 300 ({'benign': 60, 'recon': 60, 'traffic_pressure': 60, 'exploit': 60, 'pivot': 60}), 8 flows each.
+`none` = game without belief, `oracle` = true class. decision_loss = expected loss of the defense the game picks.
+
+| source | acc | macro-F1 | Brier | recall recon | traffic | exploit | pivot | benign | valid | latency med/p95 (s) | decision loss |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| oracle | 1.000 | 1.000 | 0.002 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.0/0.0 | 0.061 |
+| claude:haiku | 0.423 | 0.373 | 0.713 | 1.000 | 0.200 | 0.400 | 0.450 | 0.067 | 1.000 | 35.7/58.0 | 0.114 |
+| classifier | 0.200 | 0.067 | 1.600 | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 1.000 | 0.0/0.0 | 0.121 |
+| none | -- | -- | -- | -- | -- | -- | -- | -- | 1.000 | 0.0/0.0 | 0.121 |
+| claude:sonnet | 0.323 | 0.269 | 0.764 | 1.000 | 0.250 | 0.100 | 0.017 | 0.250 | 1.000 | 17.4/34.6 | 0.128 |
+| ollama:gemma3n_e4b | 0.200 | 0.067 | 0.800 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.0/0.0 | 0.149 |
+| keyword | 0.200 | 0.067 | 0.805 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 | 0.0/0.0 | 0.149 |

@@ -1,0 +1,59 @@
+reusing 300 windows from realdata_hostwin/windows.jsonl
+  [none] 50/300
+  [none] 100/300
+  [none] 150/300
+  [none] 200/300
+  [none] 250/300
+  [none] 300/300
+[none] done in 1s
+  [oracle] 50/300
+  [oracle] 100/300
+  [oracle] 150/300
+  [oracle] 200/300
+  [oracle] 250/300
+  [oracle] 300/300
+[oracle] done in 1s
+  [keyword] 50/300
+  [keyword] 100/300
+  [keyword] 150/300
+  [keyword] 200/300
+  [keyword] 250/300
+  [keyword] 300/300
+[keyword] done in 1s
+  [classifier] 50/300
+  [classifier] 100/300
+  [classifier] 150/300
+  [classifier] 200/300
+  [classifier] 250/300
+  [classifier] 300/300
+[classifier] done in 1s
+  [claude:sonnet] 50/300
+  [claude:sonnet] 100/300
+  [claude:sonnet] 150/300
+  [claude:sonnet] 200/300
+  [claude:sonnet] 250/300
+  [claude:sonnet] LLM failure: RuntimeError:Claude CLI completion failed: timed out after 180s
+  [claude:sonnet] LLM failure: RuntimeError:Claude CLI completion failed: timed out after 180s
+  [claude:sonnet] LLM failure: RuntimeError:Claude CLI completion failed: timed out after 180s
+  [claude:sonnet] 300/300
+[claude:sonnet] done in 3731s
+  [claude:haiku] 50/300
+  [claude:haiku] 100/300
+  [claude:haiku] 150/300
+  [claude:haiku] 200/300
+  [claude:haiku] 250/300
+  [claude:haiku] 300/300
+[claude:haiku] done in 5921s
+# Real-traffic belief evaluation (CIC-IDS2017 flow windows)
+
+Windows: 300 ({'benign': 60, 'recon': 60, 'traffic_pressure': 60, 'exploit': 60, 'pivot': 60}), 8 flows each.
+`none` = game without belief, `oracle` = true class. decision_loss = expected loss of the defense the game picks.
+
+| source | acc | macro-F1 | Brier | recall recon | traffic | exploit | pivot | benign | valid | latency med/p95 (s) | decision loss |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| oracle | 1.000 | 1.000 | 0.002 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.0/0.0 | 0.061 |
+| claude:haiku | 0.383 | 0.323 | 0.760 | 0.983 | 0.133 | 0.400 | 0.383 | 0.017 | 1.000 | 37.5/57.3 | 0.117 |
+| none | -- | -- | -- | -- | -- | -- | -- | -- | 1.000 | 0.0/0.0 | 0.121 |
+| classifier | 0.200 | 0.067 | 1.600 | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 1.000 | 0.0/0.0 | 0.121 |
+| claude:sonnet | 0.343 | 0.296 | 0.746 | 1.000 | 0.233 | 0.117 | 0.083 | 0.283 | 0.987 | 16.8/36.4 | 0.127 |
+| keyword | 0.200 | 0.067 | 0.805 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | 1.000 | 0.0/0.0 | 0.149 |

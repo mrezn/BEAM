@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llm-mtd.local/schemas/scenario-registry-v2.json",
+  "title": "LLM-MTD scenario registry v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scenarios"],
+  "properties": {
+    "schema_version": {"const": "llm-mtd-scenario-v2"},
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/scenario"}
+    }
+  },
+  "$defs": {
+    "outagePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reject_total_outage", "max_unreachable_critical_flows", "break_glass_allowed"],
+      "properties": {
+        "reject_total_outage": {"type": "boolean"},
+        "max_unreachable_critical_flows": {"type": "integer", "minimum": 0},
+        "break_glass_allowed": {"type": "boolean"}
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "scenario_id", "entry_nodes", "initial_compromised_nodes",
+        "target_node", "objective", "allowed_path_ids", "mission_flow_profile",
+        "strict_mulval", "max_attack_steps", "post_dispatch_observation_seconds", "outage_policy"
+      ],
+      "properties": {
+        "schema_version": {"const": "llm-mtd-scenario-v2"},
+        "scenario_id": {"type": "string", "minLength": 1},
+        "entry_nodes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "initial_compromised_nodes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "target_node": {"type": "string", "minLength": 1},
+        "objective": {"const": "confirm_authorized_target_access"},
+        "allowed_path_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^P_"}},
+        "mission_flow_profile": {"type": "string", "minLength": 1},
+        "strict_mulval": {"type": "boolean"},
+        "max_attack_steps": {"type": "integer", "minimum": 1},
+        "post_dispatch_observation_seconds": {"type": "number", "minimum": 0, "maximum": 60},
+        "outage_policy": {"$ref": "#/$defs/outagePolicy"}
+      }
+    }
+  }
+}

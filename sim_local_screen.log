@@ -1,0 +1,78 @@
+[ladder_local_screen/llama3.2_latest] 8 runs (8 with LLM), 50 episodes each
+  [ladder_local_screen/llama3.2_latest] LLM run 1/8 done; calls=48 cache_hits=3 failures=0
+  [ladder_local_screen/llama3.2_latest] LLM run 2/8 done; calls=84 cache_hits=17 failures=0
+  [ladder_local_screen/llama3.2_latest] LLM run 3/8 done; calls=117 cache_hits=34 failures=0
+  [ladder_local_screen/llama3.2_latest] LLM run 4/8 done; calls=147 cache_hits=55 failures=0
+  [ladder_local_screen/llama3.2_latest] LLM run 5/8 done; calls=172 cache_hits=79 failures=0
+  [ladder_local_screen/llama3.2_latest] LLM run 6/8 done; calls=194 cache_hits=107 failures=0
+  [ladder_local_screen/llama3.2_latest] LLM run 7/8 done; calls=215 cache_hits=136 failures=0
+  [ladder_local_screen/llama3.2_latest] LLM run 8/8 done; calls=235 cache_hits=165 failures=0
+[ladder_local_screen/llama3.2_latest] wrote 400 rows to sim_results/ladder_local_screen/llama3.2_latest
+[ladder_local_screen/gemma3n_e4b] 8 runs (8 with LLM), 50 episodes each
+  [ladder_local_screen/gemma3n_e4b] LLM run 1/8 done; calls=49 cache_hits=2 failures=0
+  [ladder_local_screen/gemma3n_e4b] LLM run 2/8 done; calls=85 cache_hits=16 failures=0
+  [ladder_local_screen/gemma3n_e4b] LLM run 3/8 done; calls=117 cache_hits=34 failures=0
+  [ladder_local_screen/gemma3n_e4b] LLM run 4/8 done; calls=150 cache_hits=51 failures=0
+  [ladder_local_screen/gemma3n_e4b] LLM run 5/8 done; calls=177 cache_hits=74 failures=0
+  [ladder_local_screen/gemma3n_e4b] LLM run 6/8 done; calls=201 cache_hits=100 failures=0
+  [ladder_local_screen/gemma3n_e4b] LLM run 7/8 done; calls=222 cache_hits=129 failures=0
+  [ladder_local_screen/gemma3n_e4b] LLM run 8/8 done; calls=240 cache_hits=160 failures=0
+[ladder_local_screen/gemma3n_e4b] wrote 400 rows to sim_results/ladder_local_screen/gemma3n_e4b
+[ladder_local_screen/gemma4_e4b] 8 runs (8 with LLM), 50 episodes each
+  [llm failure #1 belief] unparseable belief
+  [llm failure #2 belief] unparseable belief
+  [llm failure #3 belief] unparseable belief
+  [llm failure #4 belief] unparseable belief
+  [llm failure #5 belief] unparseable belief
+  [ladder_local_screen/gemma4_e4b] LLM run 1/8 done; calls=51 cache_hits=0 failures=49
+  [llm failure #50 belief] unparseable belief
+  [ladder_local_screen/gemma4_e4b] LLM run 2/8 done; calls=101 cache_hits=0 failures=97
+  [llm failure #100 belief] unparseable belief
+  [ladder_local_screen/gemma4_e4b] LLM run 3/8 done; calls=151 cache_hits=0 failures=144
+  [llm failure #150 belief] unparseable belief
+  [ladder_local_screen/gemma4_e4b] LLM run 4/8 done; calls=201 cache_hits=0 failures=193
+  [llm failure #200 belief] unparseable belief
+  [ladder_local_screen/gemma4_e4b] LLM run 5/8 done; calls=251 cache_hits=0 failures=236
+  [llm failure #250 belief] unparseable belief
+  [ladder_local_screen/gemma4_e4b] LLM run 6/8 done; calls=298 cache_hits=3 failures=282
+  [llm failure #300 belief] unparseable belief
+  [ladder_local_screen/gemma4_e4b] LLM run 7/8 done; calls=345 cache_hits=6 failures=327
+  [llm failure #350 belief] unparseable belief
+  [ladder_local_screen/gemma4_e4b] LLM run 8/8 done; calls=388 cache_hits=12 failures=369
+  !! [ladder_local_screen/gemma4_e4b] LLM validity below 98%: {'game_llm_belief': 0.0775}; budget exhausted 0 times. Re-run this experiment (successful answers are cached). Errors: sim_results/ladder_local_screen/gemma4_e4b/llm_failures.jsonl
+[ladder_local_screen/gemma4_e4b] wrote 400 rows to sim_results/ladder_local_screen/gemma4_e4b
+[ladder_local_screen/gpt-oss_latest] 8 runs (8 with LLM), 50 episodes each
+  [llm failure #1 belief] ValueError:Could not find a JSON object in the LLM response
+  [llm failure #2 belief] ValueError:Could not find a JSON object in the LLM response
+  [llm failure #3 belief] ValueError:Could not find a JSON object in the LLM response
+  [llm failure #4 belief] ValueError:Could not find a JSON object in the LLM response
+  [llm failure #5 belief] ValueError:Could not find a JSON object in the LLM response
+  [llm failure #50 belief] ValueError:Could not find a JSON object in the LLM response
+  [ladder_local_screen/gpt-oss_latest] LLM run 1/8 done; calls=51 cache_hits=0 failures=50
+  [llm failure #100 belief] ValueError:Could not find a JSON object in the LLM response
+  [ladder_local_screen/gpt-oss_latest] LLM run 2/8 done; calls=101 cache_hits=0 failures=100
+  [llm failure #150 belief] ValueError:Could not find a JSON object in the LLM response
+  [ladder_local_screen/gpt-oss_latest] LLM run 3/8 done; calls=151 cache_hits=0 failures=150
+  [llm failure #200 belief] ValueError:Could not find a JSON object in the LLM response
+  [ladder_local_screen/gpt-oss_latest] LLM run 4/8 done; calls=201 cache_hits=0 failures=200
+  [llm failure #250 belief] ValueError:Could not find a JSON object in the LLM response
+  [ladder_local_screen/gpt-oss_latest] LLM run 5/8 done; calls=251 cache_hits=0 failures=250
+  [llm failure #300 belief] ValueError:Could not find a JSON object in the LLM response
+  [ladder_local_screen/gpt-oss_latest] LLM run 6/8 done; calls=301 cache_hits=0 failures=300
+  [llm failure #350 belief] ValueError:Could not find a JSON object in the LLM response
+  [ladder_local_screen/gpt-oss_latest] LLM run 7/8 done; calls=351 cache_hits=0 failures=350
+  [llm failure #400 belief] ValueError:Could not find a JSON object in the LLM response
+  [ladder_local_screen/gpt-oss_latest] LLM run 8/8 done; calls=400 cache_hits=0 failures=400
+  !! [ladder_local_screen/gpt-oss_latest] LLM validity below 98%: {'game_llm_belief': 0.0}; budget exhausted 0 times. Re-run this experiment (successful answers are cached). Errors: sim_results/ladder_local_screen/gpt-oss_latest/llm_failures.jsonl
+[ladder_local_screen/gpt-oss_latest] wrote 400 rows to sim_results/ladder_local_screen/gpt-oss_latest
+[ladder_local_screen/qwen3-coder_30b] 8 runs (8 with LLM), 50 episodes each
+  [ladder_local_screen/qwen3-coder_30b] LLM run 1/8 done; calls=48 cache_hits=3 failures=0
+  [ladder_local_screen/qwen3-coder_30b] LLM run 2/8 done; calls=86 cache_hits=15 failures=0
+  [ladder_local_screen/qwen3-coder_30b] LLM run 3/8 done; calls=120 cache_hits=31 failures=0
+  [ladder_local_screen/qwen3-coder_30b] LLM run 4/8 done; calls=151 cache_hits=51 failures=0
+  [ladder_local_screen/qwen3-coder_30b] LLM run 5/8 done; calls=176 cache_hits=75 failures=0
+  [ladder_local_screen/qwen3-coder_30b] LLM run 6/8 done; calls=199 cache_hits=102 failures=0
+  [ladder_local_screen/qwen3-coder_30b] LLM run 7/8 done; calls=220 cache_hits=131 failures=0
+  [ladder_local_screen/qwen3-coder_30b] LLM run 8/8 done; calls=240 cache_hits=160 failures=0
+[ladder_local_screen/qwen3-coder_30b] wrote 400 rows to sim_results/ladder_local_screen/qwen3-coder_30b
+done: /home/reza/Desktop/najafi/LLM_MTD_AUG_IP_HOP/sim_results

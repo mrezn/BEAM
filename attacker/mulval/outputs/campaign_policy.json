@@ -1,0 +1,128 @@
+{
+  "attack_paths": [
+    [
+      "sen4",
+      "edge2_gw",
+      "edge2_vm_s4",
+      "cloud_db"
+    ],
+    [
+      "sen6",
+      "edge3_gw",
+      "edge3_vm_s6",
+      "cloud_db"
+    ],
+    [
+      "edge2_gw",
+      "edge2_vm_s4",
+      "cloud_db"
+    ]
+  ],
+  "attacker_strategy_space": [
+    {
+      "candidate_defender_actions": [
+        {
+          "action": "quarantine_sensor",
+          "target": "sen4"
+        },
+        {
+          "action": "rate_limit",
+          "kbps": 128,
+          "target": "sen4"
+        },
+        {
+          "action": "isolate_sensor",
+          "target": "edge2_gw"
+        },
+        {
+          "action": "isolate_sensor",
+          "target": "edge2_vm_s4"
+        },
+        {
+          "action": "rate_limit",
+          "kbps": 64,
+          "target": "sen4"
+        }
+      ],
+      "entry_node": "sen4",
+      "expected_damage_weight": 0.82,
+      "pivot_sequence": [
+        "edge2_gw",
+        "edge2_vm_s4"
+      ],
+      "target_asset": "cloud_db"
+    },
+    {
+      "candidate_defender_actions": [
+        {
+          "action": "quarantine_sensor",
+          "target": "sen6"
+        },
+        {
+          "action": "rate_limit",
+          "kbps": 128,
+          "target": "sen6"
+        },
+        {
+          "action": "reroute_traffic",
+          "target": "sen6",
+          "via": "s_edge2"
+        },
+        {
+          "action": "isolate_sensor",
+          "target": "edge3_gw"
+        },
+        {
+          "action": "isolate_sensor",
+          "target": "edge3_vm_s6"
+        },
+        {
+          "action": "rate_limit",
+          "kbps": 64,
+          "target": "sen6"
+        }
+      ],
+      "entry_node": "sen6",
+      "expected_damage_weight": 0.82,
+      "pivot_sequence": [
+        "edge3_gw",
+        "edge3_vm_s6"
+      ],
+      "target_asset": "cloud_db"
+    },
+    {
+      "candidate_defender_actions": [
+        {
+          "action": "isolate_sensor",
+          "target": "edge2_vm_s4"
+        },
+        {
+          "action": "rate_limit",
+          "kbps": 64,
+          "target": "edge2_gw"
+        }
+      ],
+      "entry_node": "edge2_gw",
+      "expected_damage_weight": 0.74,
+      "pivot_sequence": [
+        "edge2_vm_s4"
+      ],
+      "target_asset": "cloud_db"
+    }
+  ],
+  "critical_targets": [
+    "cloud_db"
+  ],
+  "entry_points": [
+    "sen4",
+    "sen6",
+    "edge2_gw"
+  ],
+  "path_risk_scores": {
+    "edge2_gw->edge2_vm_s4->cloud_db": 0.74,
+    "sen4->edge2_gw->edge2_vm_s4->cloud_db": 0.82,
+    "sen6->edge3_gw->edge3_vm_s6->cloud_db": 0.82
+  },
+  "scenario_id": "paper_campaign_v1",
+  "schema_version": "llm-mtd-mulval-policy-v1"
+}

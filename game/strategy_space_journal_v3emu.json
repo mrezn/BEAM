@@ -1,0 +1,1245 @@
+{
+  "attacker_strategies": [
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "max_path_stage": 1,
+        "min_path_stage": 0
+      },
+      "attack_class": "recon",
+      "attack_cost": {
+        "detectability": 0.1,
+        "knowledge": 0.12,
+        "resource": 0.08,
+        "risk": 0.08,
+        "time": 0.12
+      },
+      "base_cost": 0.1,
+      "base_reward": 0.3,
+      "entry_node": "sen4",
+      "executor": {
+        "adversary_file": "attacker/adversaries/sensor_to_edge.yml",
+        "adversary_yaml_id": "c9bdece2-df3a-4c3f-bb70-31ff46bb7351",
+        "name": "sensor_to_edge",
+        "phase_hint": "discovery",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "entry_node_present",
+        "gateway_seen"
+      ],
+      "exploit_target": "edge2_gw",
+      "id": "A1_sensor_probe_sen4",
+      "layer": "sensor_edge",
+      "live_attack_type": "sensor_to_edge_probe",
+      "name": "Probe sen4 to Edge 2 path",
+      "path": [
+        "sen4",
+        "edge2_gw"
+      ],
+      "preconditions": [
+        "sen4 agent alive",
+        "edge2_gw reachable"
+      ],
+      "regulatory_beta": 0.1,
+      "scenario_id": "sen4_edge2_clouddb",
+      "target_asset": "edge2_gw",
+      "target_criticality": 0.3
+    },
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "max_path_stage": 2,
+        "min_path_stage": 0
+      },
+      "attack_class": "traffic_pressure",
+      "attack_cost": {
+        "detectability": 0.32,
+        "knowledge": 0.2,
+        "resource": 0.22,
+        "risk": 0.24,
+        "time": 0.28
+      },
+      "base_cost": 0.25,
+      "base_reward": 0.6,
+      "entry_node": "sen4",
+      "executor": {
+        "adversary_file": "attacker/adversaries/sensor_to_edge.yml",
+        "adversary_yaml_id": "c9bdece2-df3a-4c3f-bb70-31ff46bb7351",
+        "env": {
+          "ATTACK_SENSOR_ID": "sen4",
+          "TARGET_GATEWAYS": "http://10.0.2.1:8000/telemetry"
+        },
+        "name": "sensor_to_edge",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "gateway_seen",
+        "worker_seen",
+        "attack_effect_success"
+      ],
+      "exploit_target": "edge2_vm_s4",
+      "id": "A2_sensor_http_abuse_sen4",
+      "layer": "sensor_edge_cloud",
+      "live_attack_type": "sensor_to_edge_http_abuse",
+      "name": "Controlled sen4 HTTP telemetry abuse",
+      "path": [
+        "sen4",
+        "edge2_gw",
+        "edge2_vm_s4"
+      ],
+      "preconditions": [
+        "sen4 agent alive",
+        "edge2_gw reachable",
+        "edge2_vm_s4 worker reachable"
+      ],
+      "regulatory_beta": 0.18,
+      "scenario_id": "sen4_edge2_clouddb",
+      "target_asset": "edge2_vm_s4",
+      "target_criticality": 0.6,
+      "vulnerability_id": "CVE-2021-44228"
+    },
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "max_path_stage": 3,
+        "min_path_stage": 2,
+        "requires_mulval_path": true
+      },
+      "attack_class": "recon",
+      "attack_cost": {
+        "detectability": 0.22,
+        "knowledge": 0.22,
+        "resource": 0.14,
+        "risk": 0.2,
+        "time": 0.2
+      },
+      "base_cost": 0.45,
+      "base_reward": 0.82,
+      "entry_node": "sen4",
+      "executor": {
+        "adversary_file": "attacker/adversaries/edge_to_cloud.yml",
+        "adversary_yaml_id": "7a0bcb0f-1ad5-494a-847d-75a746377a47",
+        "env": {
+          "ENTRY_NODE": "edge2_vm_s4",
+          "SCENARIO_ID": "sen4_edge2_clouddb"
+        },
+        "name": "edge_to_cloud",
+        "phase_hint": "discovery",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "cloud_seen",
+        "cloud_summary_rate_changes"
+      ],
+      "exploit_target": "cloud_db",
+      "id": "A6_sen4_edge_to_cloud_probe",
+      "layer": "edge_cloud",
+      "live_attack_type": "edge_to_cloud_probe",
+      "name": "Probe cloud reachability after sen4 Edge 2 pivot",
+      "path": [
+        "sen4",
+        "edge2_gw",
+        "edge2_vm_s4",
+        "cloud_db"
+      ],
+      "preconditions": [
+        "sen4 path plausible in MulVAL",
+        "edge2_vm_s4 reachable",
+        "cloud_db reachable"
+      ],
+      "regulatory_beta": 0.16,
+      "scenario_id": "sen4_edge2_clouddb",
+      "target_asset": "cloud_db",
+      "target_criticality": 0.82,
+      "vulnerability_id": "LLMMTD-DB-EXFIL-2026"
+    },
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "max_path_stage": 3,
+        "min_path_stage": 0
+      },
+      "attack_class": "traffic_pressure",
+      "attack_cost": {
+        "detectability": 0.36,
+        "knowledge": 0.35,
+        "resource": 0.28,
+        "risk": 0.3,
+        "time": 0.35
+      },
+      "base_cost": 0.45,
+      "base_reward": 0.86,
+      "entry_node": "sen6",
+      "executor": {
+        "adversary_file": "attacker/adversaries/dual_homed_sensor_path.yml",
+        "adversary_yaml_id": "588894b1-aa2c-4e7a-ad72-f46e319417a8",
+        "env": {
+          "ATTACK_SENSOR_ID": "sen6"
+        },
+        "name": "dual_homed_sensor_path",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "gateway_seen",
+        "worker_seen",
+        "cloud_seen",
+        "path_shift_pressure"
+      ],
+      "exploit_target": "edge3_vm_s6",
+      "id": "A3_dual_homed_http_abuse_sen6",
+      "layer": "sensor_edge_cloud",
+      "live_attack_type": "dual_homed_sensor_path_abuse",
+      "name": "Dual-homed sen6 Edge 3 path abuse",
+      "path": [
+        "sen6",
+        "edge3_gw",
+        "edge3_vm_s6",
+        "cloud_db"
+      ],
+      "preconditions": [
+        "sen6 agent alive",
+        "edge2_gw reachable",
+        "edge3_gw reachable"
+      ],
+      "regulatory_beta": 0.2,
+      "scenario_id": "sen6_edge3_clouddb",
+      "target_asset": "cloud_db",
+      "target_criticality": 0.82,
+      "vulnerability_id": "CVE-2022-22965"
+    },
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "requires_mulval_path": true
+      },
+      "attack_class": "traffic_pressure",
+      "attack_cost": {
+        "detectability": 0.34,
+        "knowledge": 0.32,
+        "resource": 0.26,
+        "risk": 0.28,
+        "time": 0.3
+      },
+      "base_cost": 0.4,
+      "base_reward": 0.78,
+      "entry_node": "sen6",
+      "executor": {
+        "adversary_file": "attacker/adversaries/dual_homed_sensor_path.yml",
+        "adversary_yaml_id": "588894b1-aa2c-4e7a-ad72-f46e319417a8",
+        "env": {
+          "ATTACK_SENSOR_ID": "sen6",
+          "TARGET_GATEWAYS": "http://10.0.3.1:8000/telemetry"
+        },
+        "name": "dual_homed_sensor_path",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "gateway_seen",
+        "worker_seen",
+        "path_shift_pressure"
+      ],
+      "exploit_target": "cloud_db",
+      "id": "A7_edge3_path_pressure_sen6",
+      "layer": "sensor_edge_cloud",
+      "live_attack_type": "edge3_path_pressure",
+      "name": "Increase pressure on sen6 Edge 3 path",
+      "path": [
+        "sen6",
+        "edge3_gw",
+        "edge3_vm_s6",
+        "cloud_db"
+      ],
+      "preconditions": [
+        "sen6 Edge 3 path plausible",
+        "edge3_gw reachable"
+      ],
+      "regulatory_beta": 0.2,
+      "scenario_id": "sen6_edge3_clouddb",
+      "target_asset": "cloud_db",
+      "target_criticality": 0.82,
+      "vulnerability_id": "LLMMTD-DB-EXFIL-2026"
+    },
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "dual_homed_alternative": true,
+        "max_path_stage": 3,
+        "min_path_stage": 0
+      },
+      "attack_class": "recon",
+      "attack_cost": {
+        "detectability": 0.24,
+        "knowledge": 0.26,
+        "resource": 0.18,
+        "risk": 0.2,
+        "time": 0.22
+      },
+      "base_cost": 0.32,
+      "base_reward": 0.62,
+      "entry_node": "sen6",
+      "executor": {
+        "adversary_file": "attacker/adversaries/dual_homed_sensor_path.yml",
+        "adversary_yaml_id": "588894b1-aa2c-4e7a-ad72-f46e319417a8",
+        "env": {
+          "ATTACK_SENSOR_ID": "sen6",
+          "TARGET_GATEWAYS": "http://10.0.2.1:8000/telemetry"
+        },
+        "name": "dual_homed_sensor_path",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "gateway_seen",
+        "alternate_path_viable"
+      ],
+      "exploit_target": "edge2_vm_s6",
+      "id": "A8_sen6_alternate_edge2_probe",
+      "layer": "sensor_edge_cloud",
+      "live_attack_type": "dual_homed_alternate_path_probe",
+      "name": "Probe sen6 alternate Edge 2 path",
+      "path": [
+        "sen6",
+        "edge2_gw",
+        "edge2_vm_s6",
+        "cloud_db"
+      ],
+      "preconditions": [
+        "sen6 dual-homed alternative exists",
+        "edge2_gw reachable"
+      ],
+      "regulatory_beta": 0.16,
+      "scenario_id": "sen6_edge3_clouddb",
+      "target_asset": "cloud_db",
+      "target_criticality": 0.5,
+      "vulnerability_id": "CVE-2022-22965"
+    },
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "max_path_stage": 2,
+        "min_path_stage": 0
+      },
+      "attack_class": "recon",
+      "attack_cost": {
+        "detectability": 0.2,
+        "knowledge": 0.2,
+        "resource": 0.12,
+        "risk": 0.18,
+        "time": 0.18
+      },
+      "base_cost": 0.26,
+      "base_reward": 0.5,
+      "entry_node": "edge2_gw",
+      "executor": {
+        "adversary_file": "attacker/adversaries/edge_to_cloud.yml",
+        "adversary_yaml_id": "7a0bcb0f-1ad5-494a-847d-75a746377a47",
+        "name": "edge_to_cloud",
+        "phase_hint": "discovery",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "cloud_seen"
+      ],
+      "exploit_target": "cloud_db",
+      "id": "A4_edge2_gateway_cloud_probe",
+      "layer": "edge_cloud",
+      "live_attack_type": "edge_gateway_service_probe",
+      "name": "Probe cloud reachability from Edge 2 gateway path",
+      "path": [
+        "edge2_gw",
+        "edge2_vm_s4",
+        "cloud_db"
+      ],
+      "preconditions": [
+        "edge2 gateway-side agent alive",
+        "cloud_db reachable"
+      ],
+      "regulatory_beta": 0.14,
+      "scenario_id": "edge2_gateway_clouddb",
+      "target_asset": "cloud_db",
+      "target_criticality": 0.45,
+      "vulnerability_id": "LLMMTD-DB-EXFIL-2026"
+    },
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "max_path_stage": 3,
+        "min_path_stage": 0
+      },
+      "attack_class": "exploit",
+      "attack_cost": {
+        "detectability": 0.38,
+        "knowledge": 0.36,
+        "resource": 0.3,
+        "risk": 0.32,
+        "time": 0.35
+      },
+      "base_cost": 0.55,
+      "base_reward": 0.78,
+      "entry_node": "edge2_gw",
+      "executor": {
+        "adversary_file": "attacker/adversaries/edge_to_cloud.yml",
+        "adversary_yaml_id": "7a0bcb0f-1ad5-494a-847d-75a746377a47",
+        "name": "edge_to_cloud",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "worker_seen",
+        "cloud_seen",
+        "attack_effect_success"
+      ],
+      "exploit_target": "edge2_vm_s4",
+      "id": "A5_edge2_gateway_service_abuse",
+      "layer": "edge_cloud",
+      "live_attack_type": "edge_gateway_service_abuse",
+      "name": "Abuse Edge 2 gateway service toward cloud",
+      "path": [
+        "edge2_gw",
+        "edge2_vm_s4",
+        "cloud_db"
+      ],
+      "preconditions": [
+        "edge2 gateway-side foothold",
+        "edge2_vm_s4 reachable",
+        "cloud_db reachable"
+      ],
+      "regulatory_beta": 0.22,
+      "scenario_id": "edge2_gateway_clouddb",
+      "target_asset": "cloud_db",
+      "target_criticality": 0.82,
+      "vulnerability_id": "CVE-2021-44228"
+    },
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "requires_mulval_path": true
+      },
+      "attack_class": "traffic_pressure",
+      "attack_cost": {
+        "detectability": 0.3,
+        "knowledge": 0.3,
+        "resource": 0.24,
+        "risk": 0.26,
+        "time": 0.28
+      },
+      "base_cost": 0.38,
+      "base_reward": 0.66,
+      "entry_node": "edge2_gw",
+      "executor": {
+        "adversary_file": "attacker/adversaries/edge_to_cloud.yml",
+        "adversary_yaml_id": "7a0bcb0f-1ad5-494a-847d-75a746377a47",
+        "name": "edge_to_cloud",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "worker_seen",
+        "worker_requests_increase"
+      ],
+      "exploit_target": "cloud_db",
+      "id": "A9_edge2_worker_request_pressure",
+      "layer": "edge",
+      "live_attack_type": "worker_request_pressure",
+      "name": "Increase worker requests on edge2_vm_s4",
+      "path": [
+        "edge2_gw",
+        "edge2_vm_s4",
+        "cloud_db"
+      ],
+      "preconditions": [
+        "edge2_gw foothold",
+        "edge2_vm_s4 reachable"
+      ],
+      "regulatory_beta": 0.18,
+      "scenario_id": "edge2_gateway_clouddb",
+      "target_asset": "cloud_db",
+      "target_criticality": 0.55,
+      "vulnerability_id": "LLMMTD-DB-EXFIL-2026"
+    },
+    {
+      "activation": {
+        "blocked_flags": [
+          "counters_stopped"
+        ],
+        "max_path_stage": 3,
+        "min_path_stage": 0
+      },
+      "attack_class": "recon",
+      "attack_cost": {
+        "detectability": 0.3,
+        "knowledge": 0.24,
+        "resource": 0.18,
+        "risk": 0.22,
+        "time": 0.3
+      },
+      "base_cost": 0.22,
+      "base_reward": 0.34,
+      "entry_node": "sen4",
+      "executor": {
+        "adversary_file": "attacker/adversaries/rescan_and_abuse.yml",
+        "adversary_yaml_id": "5f2b7c8d-9e1a-4b3c-8d7e-6a5f4c3b2a19",
+        "env": {
+          "RESCAN_MATCH": "edge-gateway",
+          "RESCAN_PATH": "/health",
+          "RESCAN_PORT": "8000",
+          "RESCAN_PROBE_RATE": "20",
+          "RESCAN_SUBNET_PREFIX": "10.0.2"
+        },
+        "name": "rescan_and_abuse",
+        "phase_hint": "discovery",
+        "type": "caldera_adversary"
+      },
+      "expected_effects": [
+        "entry_node_present",
+        "gateway_seen"
+      ],
+      "exploit_target": "edge2_gw",
+      "id": "A10_subnet_rescan_edge2",
+      "layer": "sensor_edge",
+      "live_attack_type": "subnet_rescan",
+      "name": "Rescan Edge 2 subnet for a rotated service",
+      "path": [
+        "sen4",
+        "edge2_gw"
+      ],
+      "preconditions": [
+        "sen4 agent alive",
+        "edge2_gw address rotated"
+      ],
+      "regulatory_beta": 0.14,
+      "scenario_id": "sen4_edge2_clouddb",
+      "target_asset": "edge2_gw",
+      "target_criticality": 0.45,
+      "vulnerability_id": null
+    }
+  ],
+  "defender_strategies": [
+    {
+      "action": "observe",
+      "action_payload": {
+        "action": "observe"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0
+      },
+      "base_cost": 0.02,
+      "base_reward": 0.05,
+      "defense_cost": {
+        "attack_identification": 0.08,
+        "attack_surface_shifting": 0.0,
+        "negative_service_impact": 0.0
+      },
+      "executor": {
+        "type": "cloud_policy"
+      },
+      "expected_effects": [
+        "strategy_context_recorded"
+      ],
+      "id": "D0_observe",
+      "incentive_reward": 0.04,
+      "layer": "controller_policy",
+      "name": "Observe and log current strategy context",
+      "preconditions": [
+        "always available"
+      ],
+      "scenario_id": "*",
+      "target": ""
+    },
+    {
+      "action": "quarantine_sensor",
+      "action_payload": {
+        "action": "quarantine_sensor",
+        "target": "sen4"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 2,
+        "required_any_flags": [
+          "attack_active",
+          "path_progress_observed"
+        ],
+        "requires_controller": true,
+        "target_in_path": true
+      },
+      "base_cost": 0.2,
+      "base_reward": 0.75,
+      "defense_cost": {
+        "attack_identification": 0.18,
+        "attack_surface_shifting": 0.3,
+        "negative_service_impact": 0.32
+      },
+      "escalation_tier": "containment_stage2",
+      "executor": {
+        "type": "ryu_rest"
+      },
+      "expected_effects": [
+        "drop_rules_active",
+        "counters_stopped"
+      ],
+      "id": "D1_quarantine_sen4",
+      "incentive_reward": 0.06,
+      "layer": "sensor_edge",
+      "name": "Quarantine sen4",
+      "preconditions": [
+        "sen4 seen in attack path",
+        "Ryu controller reachable"
+      ],
+      "scenario_id": "sen4_edge2_clouddb",
+      "target": "sen4"
+    },
+    {
+      "action": "rate_limit",
+      "action_payload": {
+        "action": "rate_limit",
+        "kbps": 128,
+        "target": "sen4"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "required_any_flags": [
+          "attack_active",
+          "path_evidence.gateway_seen",
+          "active_attacker_available"
+        ],
+        "requires_controller": true,
+        "target_in_path": true
+      },
+      "base_cost": 0.13,
+      "base_reward": 0.55,
+      "defense_cost": {
+        "attack_identification": 0.18,
+        "attack_surface_shifting": 0.12,
+        "negative_service_impact": 0.18
+      },
+      "executor": {
+        "type": "ryu_rest"
+      },
+      "expected_effects": [
+        "throttled_traffic",
+        "lower_gateway_queue"
+      ],
+      "id": "D2_rate_limit_sen4",
+      "incentive_reward": 0.04,
+      "layer": "sensor_edge",
+      "name": "Rate-limit sen4",
+      "preconditions": [
+        "sen4 traffic observed",
+        "Ryu controller reachable"
+      ],
+      "scenario_id": "sen4_edge2_clouddb",
+      "target": "sen4"
+    },
+    {
+      "action": "isolate_sensor",
+      "action_payload": {
+        "action": "isolate_sensor",
+        "target": "edge2_gw"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 2,
+        "requires_controller": true,
+        "target_in_path": true
+      },
+      "base_cost": 0.42,
+      "base_reward": 0.82,
+      "defense_cost": {
+        "attack_identification": 0.24,
+        "attack_surface_shifting": 0.46,
+        "negative_service_impact": 0.64
+      },
+      "executor": {
+        "type": "ryu_rest"
+      },
+      "expected_effects": [
+        "gateway_blocked",
+        "path_broken"
+      ],
+      "id": "D3_isolate_edge2_gw_for_sen4",
+      "incentive_reward": 0.05,
+      "layer": "edge",
+      "name": "Isolate Edge 2 gateway for sen4 path",
+      "preconditions": [
+        "edge2_gw is in active path",
+        "Ryu controller reachable"
+      ],
+      "scenario_id": "sen4_edge2_clouddb",
+      "target": "edge2_gw"
+    },
+    {
+      "action": "isolate_sensor",
+      "action_payload": {
+        "action": "isolate_sensor",
+        "target": "edge2_vm_s4"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 2,
+        "requires_controller": true,
+        "target_in_path": true
+      },
+      "base_cost": 0.32,
+      "base_reward": 0.74,
+      "defense_cost": {
+        "attack_identification": 0.28,
+        "attack_surface_shifting": 0.34,
+        "negative_service_impact": 0.42
+      },
+      "executor": {
+        "type": "ryu_rest"
+      },
+      "expected_effects": [
+        "worker_blocked",
+        "cloud_progression_suppressed"
+      ],
+      "id": "D4_isolate_edge2_vm_s4",
+      "incentive_reward": 0.05,
+      "layer": "edge",
+      "name": "Isolate Edge 2 worker for sen4",
+      "preconditions": [
+        "edge2_vm_s4 is in active path",
+        "Ryu controller reachable"
+      ],
+      "scenario_id": "sen4_edge2_clouddb",
+      "target": "edge2_vm_s4"
+    },
+    {
+      "action": "quarantine_sensor",
+      "action_payload": {
+        "action": "quarantine_sensor",
+        "target": "sen6"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 2,
+        "requires_controller": true,
+        "target_in_path": true
+      },
+      "base_cost": 0.28,
+      "base_reward": 0.78,
+      "defense_cost": {
+        "attack_identification": 0.2,
+        "attack_surface_shifting": 0.38,
+        "negative_service_impact": 0.46
+      },
+      "escalation_tier": "containment_stage2",
+      "executor": {
+        "type": "ryu_rest"
+      },
+      "expected_effects": [
+        "drop_rules_active",
+        "counters_stopped"
+      ],
+      "id": "D5_quarantine_sen6",
+      "incentive_reward": 0.06,
+      "layer": "sensor_edge",
+      "name": "Quarantine dual-homed sen6",
+      "preconditions": [
+        "sen6 seen in attack path",
+        "Ryu controller reachable"
+      ],
+      "scenario_id": "sen6_edge3_clouddb",
+      "target": "sen6"
+    },
+    {
+      "action": "reroute_traffic",
+      "action_payload": {
+        "action": "reroute_traffic",
+        "target": "sen6",
+        "via": "s_edge2"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "requires_controller": true,
+        "target_in_path": true
+      },
+      "base_cost": 0.24,
+      "base_reward": 0.7,
+      "defense_cost": {
+        "attack_identification": 0.24,
+        "attack_surface_shifting": 0.32,
+        "negative_service_impact": 0.22
+      },
+      "executor": {
+        "type": "ryu_rest"
+      },
+      "expected_effects": [
+        "edge3_path_blocked",
+        "traffic_prefers_edge2"
+      ],
+      "id": "D6_reroute_sen6_to_edge2",
+      "incentive_reward": 0.06,
+      "layer": "sensor_edge",
+      "name": "Reroute sen6 away from Edge 3",
+      "preconditions": [
+        "sen6 is dual-homed",
+        "Ryu controller reachable"
+      ],
+      "scenario_id": "sen6_edge3_clouddb",
+      "target": "sen6"
+    },
+    {
+      "action": "rate_limit",
+      "action_payload": {
+        "action": "rate_limit",
+        "kbps": 128,
+        "target": "sen6"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "requires_controller": true,
+        "target_in_path": true
+      },
+      "base_cost": 0.15,
+      "base_reward": 0.56,
+      "defense_cost": {
+        "attack_identification": 0.18,
+        "attack_surface_shifting": 0.14,
+        "negative_service_impact": 0.2
+      },
+      "executor": {
+        "type": "ryu_rest"
+      },
+      "expected_effects": [
+        "throttled_traffic",
+        "lower_gateway_queue"
+      ],
+      "id": "D7_rate_limit_sen6",
+      "incentive_reward": 0.04,
+      "layer": "sensor_edge",
+      "name": "Rate-limit sen6",
+      "preconditions": [
+        "sen6 traffic observed",
+        "Ryu controller reachable"
+      ],
+      "scenario_id": "sen6_edge3_clouddb",
+      "target": "sen6"
+    },
+    {
+      "action": "rate_limit",
+      "action_payload": {
+        "action": "rate_limit",
+        "kbps": 256,
+        "target": "edge2_gw"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "requires_controller": true,
+        "target_in_path": true
+      },
+      "base_cost": 0.25,
+      "base_reward": 0.58,
+      "defense_cost": {
+        "attack_identification": 0.22,
+        "attack_surface_shifting": 0.2,
+        "negative_service_impact": 0.34
+      },
+      "executor": {
+        "type": "ryu_rest"
+      },
+      "expected_effects": [
+        "throttled_gateway_traffic"
+      ],
+      "id": "D8_rate_limit_edge2_gw",
+      "incentive_reward": 0.04,
+      "layer": "edge",
+      "name": "Rate-limit Edge 2 gateway",
+      "preconditions": [
+        "edge2_gw traffic observed",
+        "Ryu controller reachable"
+      ],
+      "scenario_id": "edge2_gateway_clouddb",
+      "target": "edge2_gw"
+    },
+    {
+      "action": "isolate_sensor",
+      "action_payload": {
+        "action": "isolate_sensor",
+        "target": "edge2_gw"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 2,
+        "requires_controller": true,
+        "target_in_path": true
+      },
+      "base_cost": 0.45,
+      "base_reward": 0.8,
+      "defense_cost": {
+        "attack_identification": 0.26,
+        "attack_surface_shifting": 0.48,
+        "negative_service_impact": 0.66
+      },
+      "escalation_tier": "containment_stage2",
+      "executor": {
+        "type": "ryu_rest"
+      },
+      "expected_effects": [
+        "gateway_blocked",
+        "path_broken"
+      ],
+      "id": "D9_isolate_edge2_gw",
+      "incentive_reward": 0.05,
+      "layer": "edge",
+      "name": "Isolate Edge 2 gateway",
+      "preconditions": [
+        "edge2_gw is active attack foothold",
+        "Ryu controller reachable"
+      ],
+      "scenario_id": "edge2_gateway_clouddb",
+      "target": "edge2_gw"
+    },
+    {
+      "action": "rate_limit",
+      "action_payload": {
+        "action": "rate_limit",
+        "kbps": 256,
+        "target": "sen4"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "scenario_ids": [
+          "sen4_edge2_clouddb"
+        ]
+      },
+      "base_cost": 0.1,
+      "base_reward": 0.5,
+      "defense_cost": {
+        "attack_identification": 0.18,
+        "attack_surface_shifting": 0.1,
+        "negative_service_impact": 0.1
+      },
+      "executor": {
+        "type": "cloud_policy"
+      },
+      "expected_effects": [
+        "throttled_traffic"
+      ],
+      "id": "D2A_rate_limit_sen4_mild",
+      "incentive_reward": 0.05,
+      "layer": "controller_policy",
+      "name": "Rate-limit sen4 (mild, 256 kbps)",
+      "preconditions": [
+        "controller reachable"
+      ],
+      "scenario_id": "*",
+      "target": "sen4"
+    },
+    {
+      "action": "rate_limit",
+      "action_payload": {
+        "action": "rate_limit",
+        "kbps": 64,
+        "target": "sen4"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "scenario_ids": [
+          "sen4_edge2_clouddb"
+        ]
+      },
+      "base_cost": 0.15,
+      "base_reward": 0.58,
+      "defense_cost": {
+        "attack_identification": 0.18,
+        "attack_surface_shifting": 0.14,
+        "negative_service_impact": 0.24
+      },
+      "executor": {
+        "type": "cloud_policy"
+      },
+      "expected_effects": [
+        "throttled_traffic"
+      ],
+      "id": "D2B_rate_limit_sen4_hard",
+      "incentive_reward": 0.05,
+      "layer": "controller_policy",
+      "name": "Rate-limit sen4 (hard, 64 kbps)",
+      "preconditions": [
+        "controller reachable"
+      ],
+      "scenario_id": "*",
+      "target": "sen4"
+    },
+    {
+      "action": "rate_limit",
+      "action_payload": {
+        "action": "rate_limit",
+        "kbps": 16,
+        "target": "sen4"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 1,
+        "scenario_ids": [
+          "sen4_edge2_clouddb"
+        ]
+      },
+      "base_cost": 0.2,
+      "base_reward": 0.62,
+      "defense_cost": {
+        "attack_identification": 0.18,
+        "attack_surface_shifting": 0.18,
+        "negative_service_impact": 0.4
+      },
+      "executor": {
+        "type": "cloud_policy"
+      },
+      "expected_effects": [
+        "throttled_traffic"
+      ],
+      "id": "D2C_rate_limit_sen4_near_block",
+      "incentive_reward": 0.05,
+      "layer": "controller_policy",
+      "name": "Rate-limit sen4 (near-block, 16 kbps)",
+      "preconditions": [
+        "controller reachable"
+      ],
+      "scenario_id": "*",
+      "target": "sen4"
+    },
+    {
+      "action": "rotate_address",
+      "action_payload": {
+        "action": "rotate_address",
+        "pool": "10.0.2.0/24",
+        "target": "edge2_gw",
+        "ttl_seconds": 30
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "scenario_ids": [
+          "sen4_edge2_clouddb"
+        ]
+      },
+      "base_cost": 0.18,
+      "base_reward": 0.74,
+      "defense_cost": {
+        "attack_identification": 0.3,
+        "attack_surface_shifting": 0.55,
+        "negative_service_impact": 0.08
+      },
+      "escalation_tier": "preferred_stage0",
+      "executor": {
+        "type": "cloud_policy"
+      },
+      "expected_effects": [
+        "address_rotated",
+        "stale_probe_observed"
+      ],
+      "id": "D10_rotate_edge2_gw_address",
+      "incentive_reward": 0.06,
+      "layer": "controller_policy",
+      "name": "Rotate edge2_gw virtual IP (T=30s)",
+      "preconditions": [
+        "controller reachable",
+        "address pool has free space"
+      ],
+      "scenario_id": "*",
+      "target": "edge2_gw"
+    },
+    {
+      "action": "rotate_address",
+      "action_payload": {
+        "action": "rotate_address",
+        "pool": "10.0.2.0/24",
+        "target": "edge2_vm_s4",
+        "ttl_seconds": 30
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 1,
+        "scenario_ids": [
+          "sen4_edge2_clouddb"
+        ]
+      },
+      "base_cost": 0.18,
+      "base_reward": 0.72,
+      "defense_cost": {
+        "attack_identification": 0.3,
+        "attack_surface_shifting": 0.55,
+        "negative_service_impact": 0.1
+      },
+      "executor": {
+        "type": "cloud_policy"
+      },
+      "expected_effects": [
+        "address_rotated",
+        "stale_probe_observed"
+      ],
+      "id": "D11_rotate_edge2_vm_s4_address",
+      "incentive_reward": 0.06,
+      "layer": "controller_policy",
+      "name": "Rotate edge2_vm_s4 virtual IP (T=30s)",
+      "preconditions": [
+        "controller reachable",
+        "address pool has free space"
+      ],
+      "scenario_id": "*",
+      "target": "edge2_vm_s4"
+    },
+    {
+      "action": "rotate_address",
+      "action_payload": {
+        "action": "rotate_address",
+        "pool": "10.0.2.0/24",
+        "target": "edge2_gw",
+        "ttl_seconds": 10
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "scenario_ids": [
+          "sen4_edge2_clouddb"
+        ]
+      },
+      "base_cost": 0.24,
+      "base_reward": 0.74,
+      "defense_cost": {
+        "attack_identification": 0.3,
+        "attack_surface_shifting": 0.62,
+        "negative_service_impact": 0.12
+      },
+      "executor": {
+        "type": "cloud_policy"
+      },
+      "expected_effects": [
+        "address_rotated",
+        "stale_probe_observed"
+      ],
+      "id": "D12_rotate_edge2_gw_address_fast",
+      "incentive_reward": 0.06,
+      "layer": "controller_policy",
+      "name": "Rotate edge2_gw virtual IP (fast, T=10s)",
+      "preconditions": [
+        "controller reachable",
+        "address pool has free space"
+      ],
+      "scenario_id": "*",
+      "target": "edge2_gw"
+    },
+    {
+      "action": "rotate_address",
+      "action_payload": {
+        "action": "rotate_address",
+        "pool": "10.0.2.0/24",
+        "target": "edge2_gw",
+        "ttl_seconds": 120
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "scenario_ids": [
+          "sen4_edge2_clouddb"
+        ]
+      },
+      "base_cost": 0.14,
+      "base_reward": 0.68,
+      "defense_cost": {
+        "attack_identification": 0.3,
+        "attack_surface_shifting": 0.45,
+        "negative_service_impact": 0.06
+      },
+      "escalation_tier": "preferred_stage0",
+      "executor": {
+        "type": "cloud_policy"
+      },
+      "expected_effects": [
+        "address_rotated"
+      ],
+      "id": "D13_rotate_edge2_gw_address_slow",
+      "incentive_reward": 0.06,
+      "layer": "controller_policy",
+      "name": "Rotate edge2_gw virtual IP (slow, T=120s)",
+      "preconditions": [
+        "controller reachable",
+        "address pool has free space"
+      ],
+      "scenario_id": "*",
+      "target": "edge2_gw"
+    },
+    {
+      "action": "harden_node",
+      "action_payload": {
+        "action": "harden_node",
+        "attack_cost_multiplier": 3.0,
+        "target": "edge2_vm_s4",
+        "vulnerability_id": "CVE-2021-44228"
+      },
+      "activation": {
+        "max_path_stage": 3,
+        "min_path_stage": 0,
+        "scenario_ids": [
+          "sen4_edge2_clouddb"
+        ]
+      },
+      "base_cost": 0.16,
+      "base_reward": 0.66,
+      "defense_cost": {
+        "attack_identification": 0.1,
+        "attack_surface_shifting": 0.2,
+        "negative_service_impact": 0.05
+      },
+      "executor": {
+        "type": "cloud_policy"
+      },
+      "expected_effects": [
+        "attack_cost_raised"
+      ],
+      "id": "D14_harden_edge2_vm_s4",
+      "incentive_reward": 0.06,
+      "layer": "service_hardening",
+      "name": "Harden edge2_vm_s4 (patch / relocate service)",
+      "preconditions": [
+        "controller reachable"
+      ],
+      "scenario_id": "*",
+      "target": "edge2_vm_s4"
+    }
+  ],
+  "description": "Game-ready attacker and defender strategy registry for the LLM_MTD_emo lab, extended with IP-shuffling (rotate_address), graded rate limits, node hardening, and a subnet-rescan counter-move. Journal variant: mission-aware defender utility (omega_mission) for the 2026-11 journal campaign. | mitigation profile calibrated on the testbed (seeds 1-10 of run 20261126T011721Z), evaluated on seeds 11-20.",
+  "game_parameters": {
+    "eta_attacker": 0.18,
+    "eta_defender": 0.22,
+    "mission_compromised_discount": 0.5,
+    "mitigation_profile": "calibrated_v3_emu",
+    "omega_ac": 0.65,
+    "omega_dc": 0.4,
+    "omega_gp": 0.25,
+    "omega_mission": 0.06,
+    "omega_r": 0.25,
+    "population_floor": 0.01,
+    "regulatory_beta": 0.18,
+    "selection_mode": "dominant"
+  },
+  "schema_version": "llm-mtd-strategy-space-v2"
+}

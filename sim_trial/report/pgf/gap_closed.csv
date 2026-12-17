@@ -1,0 +1,13 @@
+condition,gap_closed
+no_defense,-3.447391888665939
+rule,-0.06292827130696453
+bandit,-0.4645413594702272
+game_only,0.0
+game_placebo_belief,-0.08214937004640355
+game_keyword_belief,0.8342670927130975
+game_classifier_belief,0.7635541472676225
+llm_only,0.582557284215252
+game_plus_llm,0.5960508336148914
+game_llm_belief,0.7339572497849352
+game_llm_belief_pool,0.07077970637143459
+game_oracle_belief,1.0

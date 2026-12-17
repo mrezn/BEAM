@@ -1,0 +1,9 @@
+condition,suricata,syslog
+EGT + classifier belief,0.792,0.792
+EGT + keyword belief,0.767,0.746
+LLM-MTD (EGT + LLM belief),0.729,0.775
+LLM-MTD + pool mgmt,0.717,0.738
+Oracle belief (diagnostic),1.0,1.0
+EGT + placebo belief,0.233,0.229
+EGT + LLM selector,0.738,0.749
+LLM only,0.745,0.771

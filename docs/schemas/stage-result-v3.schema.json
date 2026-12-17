@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "llm-mtd-stage-result-v3",
+  "type": "object",
+  "required": [
+    "schema_version", "run_id", "experiment_run_id", "recorded_at",
+    "experimental_identity", "condition_id", "trial_id", "episode_id",
+    "stage_id", "model_mode", "strategy_space_checksum",
+    "strategy_space_binding", "execution", "stage_validation"
+  ],
+  "properties": {
+    "schema_version": {"const": "llm-mtd-stage-result-v3"},
+    "condition_id": {"type": "string", "minLength": 1},
+    "trial_id": {"type": "string", "minLength": 1},
+    "episode_id": {"type": "string", "minLength": 1},
+    "stage_id": {"type": "integer", "minimum": 1},
+    "strategy_space_checksum": {"type": "string", "minLength": 16, "maxLength": 16},
+    "strategy_space_binding": {
+      "type": "object",
+      "required": ["matches", "current_sha256", "expected_sha256", "snapshot_sha256", "reference_source"],
+      "properties": {
+        "matches": {"const": true},
+        "current_sha256": {"type": "string", "minLength": 64, "maxLength": 64},
+        "expected_sha256": {"type": "string", "minLength": 64, "maxLength": 64},
+        "snapshot_sha256": {"type": "string", "minLength": 64, "maxLength": 64},
+        "reference_source": {"const": "current_run_manifest"}
+      }
+    },
+    "experimental_identity": {
+      "type": "object",
+      "required": ["condition_id", "trial_id", "episode_id", "schedule_id", "stage_id", "memory_identity"]
+    },
+    "stage_validation": {
+      "type": "object",
+      "required": ["eligibility", "invalidity_reasons"]
+    }
+  },
+  "additionalProperties": true
+}

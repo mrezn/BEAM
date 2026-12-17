@@ -1,0 +1,7 @@
+Condition,Episodes,E[AC],E[SAL],P95(SAL)
+EGT (game only),1--10,0.268 $\pm$ 0.143,0.306 $\pm$ 0.159,0.574
+EGT (game only),30--40,0.247 $\pm$ 0.123,0.380 $\pm$ 0.171,0.647
+EGT (game only),51--60,0.244 $\pm$ 0.151,0.336 $\pm$ 0.204,0.634
+LLM-MTD (EGT + LLM belief),1--10,0.270 $\pm$ 0.143,0.299 $\pm$ 0.152,0.599
+LLM-MTD (EGT + LLM belief),30--40,0.251 $\pm$ 0.130,0.224 $\pm$ 0.111,0.395
+LLM-MTD (EGT + LLM belief),51--60,0.233 $\pm$ 0.148,0.233 $\pm$ 0.152,0.455

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "llm-mtd-trial-schedule-v1",
+  "type": "object",
+  "required": ["schema_version", "study_id", "schedule_hash", "independent_unit", "method_information_matrix", "rows"],
+  "properties": {
+    "schema_version": {"const": "llm-mtd-trial-schedule-v1"},
+    "study_id": {"type": "string", "minLength": 1},
+    "schedule_hash": {"type": "string", "minLength": 64, "maxLength": 64},
+    "independent_unit": {"const": "trial/episode"},
+    "oracle_in_primary_comparison": {"const": false},
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "condition_id", "trial_id", "episode_id", "scenario_id", "seed",
+          "stage_index", "condition_order", "workload_config_hash",
+          "attacker_policy_config_hash", "initial_state_hash",
+          "initial_population_hash", "memory_identity", "information_mode",
+          "oracle_extra_information"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://llm-mtd.local/schemas/node-vulnerabilities-v2.json",
+  "title": "LLM-MTD node vulnerability registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_version", "nodes"],
+  "properties": {
+    "schema_version": {"const": "llm-mtd-node-vulnerabilities-v2"},
+    "registry_version": {"type": "string", "minLength": 1},
+    "notes": {"type": "string"},
+    "normalisation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_attack_cost": {"type": "number", "exclusiveMinimum": 0},
+        "max_risk_reward": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/node"}
+    }
+  },
+  "$defs": {
+    "missionValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confidentiality", "integrity", "availability"],
+      "properties": {
+        "confidentiality": {"type": "number", "minimum": 0, "maximum": 1},
+        "integrity": {"type": "number", "minimum": 0, "maximum": 1},
+        "availability": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "vulnerability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vulnerability_id", "service", "protocol", "port", "risk_reward",
+        "attack_cost", "return_on_attack", "exploit_class", "required_privilege",
+        "source_status"
+      ],
+      "properties": {
+        "vulnerability_id": {"type": "string", "minLength": 1},
+        "service": {"type": "string", "minLength": 1},
+        "protocol": {"enum": ["tcp", "udp", "local", "none"]},
+        "port": {"type": ["integer", "null"], "minimum": 1, "maximum": 65535},
+        "risk_reward": {"type": "number", "minimum": 0},
+        "attack_cost": {"type": "number", "exclusiveMinimum": 0},
+        "return_on_attack": {"type": "number", "minimum": 0},
+        "exploit_class": {"type": "string", "minLength": 1},
+        "required_privilege": {"type": "string", "minLength": 1},
+        "source_status": {"enum": ["verified", "requires_reference_validation", "lab_estimate_requires_reference_validation", "excluded_from_publication"]},
+        "rationale": {"type": "string"}
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id", "layer", "role_software", "profile_status", "topology_status",
+        "vulnerabilities", "mission_value"
+      ],
+      "properties": {
+        "node_id": {"type": "string", "minLength": 1},
+        "layer": {"enum": ["sensor", "edge_gateway", "edge_vm", "control_plane_decoy", "cloud"]},
+        "role_software": {"type": "string", "minLength": 1},
+        "profile_status": {"enum": ["vulnerable", "not_exploitable_transit"]},
+        "topology_status": {"enum": ["present", "planned_phase_1"]},
+        "not_exploitable_reason": {"type": "string"},
+        "vulnerabilities": {"type": "array", "items": {"$ref": "#/$defs/vulnerability"}},
+        "mission_value": {"$ref": "#/$defs/missionValue"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"profile_status": {"const": "not_exploitable_transit"}}},
+          "then": {"required": ["not_exploitable_reason"], "properties": {"vulnerabilities": {"maxItems": 0}}}
+        },
+        {
+          "if": {"properties": {"profile_status": {"const": "vulnerable"}}},
+          "then": {"properties": {"vulnerabilities": {"minItems": 1}}}
+        }
+      ]
+    }
+  }
+}

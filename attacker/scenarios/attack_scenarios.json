@@ -1,0 +1,41 @@
+{
+  "schema_version": "llm-mtd-scenario-v2",
+  "scenarios": [
+    {
+      "schema_version": "llm-mtd-scenario-v2",
+      "scenario_id": "sen4_to_host3",
+      "entry_nodes": ["sen4"],
+      "initial_compromised_nodes": ["sen4"],
+      "target_node": "host3",
+      "objective": "confirm_authorized_target_access",
+      "allowed_path_ids": ["P_main", "P_ctrl", "P_shortcut", "P_lat_edge", "P_ctrl_direct", "P_edge3"],
+      "mission_flow_profile": "patient_telemetry_to_host3",
+      "strict_mulval": true,
+      "max_attack_steps": 20,
+      "post_dispatch_observation_seconds": 3.0,
+      "outage_policy": {
+        "reject_total_outage": true,
+        "max_unreachable_critical_flows": 0,
+        "break_glass_allowed": false
+      }
+    },
+    {
+      "schema_version": "llm-mtd-scenario-v2",
+      "scenario_id": "sen1_to_host3",
+      "entry_nodes": ["sen1"],
+      "initial_compromised_nodes": ["sen1"],
+      "target_node": "host3",
+      "objective": "confirm_authorized_target_access",
+      "allowed_path_ids": ["P_edge1"],
+      "mission_flow_profile": "patient_telemetry_to_host3",
+      "strict_mulval": true,
+      "max_attack_steps": 20,
+      "post_dispatch_observation_seconds": 3.0,
+      "outage_policy": {
+        "reject_total_outage": true,
+        "max_unreachable_critical_flows": 0,
+        "break_glass_allowed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,3006 @@
+% Modified for NDSS 2024 by MS on 2024/07/01
+
+%% bare_conf.tex
+%% V1.4b
+%% 2015/08/26
+%% by Michael Shell
+%% See:
+%% http://www.michaelshell.org/
+%% for current contact information.
+%%
+%% This is a skeleton file demonstrating the use of IEEEtran.cls
+%% (requires IEEEtran.cls version 1.8b or later) with an IEEE
+%% conference paper.
+%%
+%% Support sites:
+%% http://www.michaelshell.org/tex/ieeetran/
+%% http://www.ctan.org/pkg/ieeetran
+%% and
+%% http://www.ieee.org/
+
+%%*************************************************************************
+%% Legal Notice:
+%% This code is offered as-is without any warranty either expressed or
+%% implied; without even the implied warranty of MERCHANTABILITY or
+%% FITNESS FOR A PARTICULAR PURPOSE! 
+%% User assumes all risk.
+%% In no event shall the IEEE or any contributor to this code be liable for
+%% any damages or losses, including, but not limited to, incidental,
+%% consequential, or any other damages, resulting from the use or misuse
+%% of any information contained here.
+%%
+%% All comments are the opinions of their respective authors and are not
+%% necessarily endorsed by the IEEE.
+%%
+%% This work is distributed under the LaTeX Project Public License (LPPL)
+%% ( http://www.latex-project.org/ ) version 1.3, and may be freely used,
+%% distributed and modified. A copy of the LPPL, version 1.3, is included
+%% in the base LaTeX documentation of all distributions of LaTeX released
+%% 2003/12/01 or later.
+%% Retain all contribution notices and credits.
+%% ** Modified files should be clearly indicated as such, including  **
+%% ** renaming them and changing author support contact information. **
+%%*************************************************************************
+
+
+% *** Authors should verify (and, if needed, correct) their LaTeX system  ***
+% *** with the testflow diagnostic prior to trusting their LaTeX platform ***
+% *** with production work. The IEEE's font choices and paper sizes can   ***
+% *** trigger bugs that do not appear when using other class files.       ***                          ***
+% The testflow support page is at:
+% http://www.michaelshell.org/tex/testflow/
+
+
+
+\documentclass[conference]{IEEEtran}
+
+
+% Some Computer Society conferences also require the compsoc mode option,
+% but others use the standard conference format.
+%
+% If IEEEtran.cls has not been installed into the LaTeX system files,
+% manually specify the path to it like:
+% \documentclass[conference]{../sty/IEEEtran}
+
+
+
+
+
+% Some very useful LaTeX packages include:
+% (uncomment the ones you want to load)
+
+
+% *** MISC UTILITY PACKAGES ***
+%
+%\usepackage{ifpdf}
+% Heiko Oberdiek's ifpdf.sty is very useful if you need conditional
+% compilation based on whether the output is pdf or dvi.
+% usage:
+% \ifpdf
+%   % pdf code
+% \else
+%   % dvi code
+% \fi
+% The latest version of ifpdf.sty can be obtained from:
+% http://www.ctan.org/pkg/ifpdf
+% Also, note that IEEEtran.cls V1.7 and later provides a builtin
+% \ifCLASSINFOpdf conditional that works the same way.
+% When switching from latex to pdflatex and vice-versa, the compiler may
+% have to be run twice to clear warning/error messages.
+
+
+
+% \usepackage{usenix}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+% to be able to draw some self-contained figs
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{pdftexcmds}
+
+% \usepackage{pgfplots}
+% \usepackage{pgfplotstable}
+% \usepgfplotslibrary{statistics}
+% \pgfplotsset{compat=1.18}
+
+% inlined bib file
+\usepackage{filecontents}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage{hyperref}
+\usepackage{pgfplots, pgfplotstable}
+\usepgfplotslibrary{statistics} % This is the missing witness!
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween} % only needed for std-shading bands
+\usepackage{tabularx}
+
+
+% *** CITATION PACKAGES ***
+%
+%\usepackage{cite}
+% cite.sty was written by Donald Arseneau
+% V1.6 and later of IEEEtran pre-defines the format of the cite.sty package
+% \cite{} output to follow that of the IEEE. Loading the cite package will
+% result in citation numbers being automatically sorted and properly
+% "compressed/ranged". e.g., [1], [9], [2], [7], [5], [6] without using
+% cite.sty will become [1], [2], [5]--[7], [9] using cite.sty. cite.sty's
+% \cite will automatically add leading space, if needed. Use cite.sty's
+% noadjust option (cite.sty V3.8 and later) if you want to turn this off
+% such as if a citation ever needs to be enclosed in parenthesis.
+% cite.sty is already installed on most LaTeX systems. Be sure and use
+% version 5.0 (2009-03-20) and later if using hyperref.sty.
+% The latest version can be obtained at:
+% http://www.ctan.org/pkg/cite
+% The documentation is contained in the cite.sty file itself.
+
+
+
+
+
+
+% *** GRAPHICS RELATED PACKAGES ***
+%
+\ifCLASSINFOpdf
+  % \usepackage[pdftex]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../pdf/}{../jpeg/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.pdf,.jpeg,.png}
+\else
+  % or other class option (dvipsone, dvipdf, if not using dvips). graphicx
+  % will default to the driver specified in the system graphics.cfg if no
+  % driver is specified.
+  % \usepackage[dvips]{graphicx}
+  % declare the path(s) where your graphic files are
+  % \graphicspath{{../eps/}}
+  % and their extensions so you won't have to specify these with
+  % every instance of \includegraphics
+  % \DeclareGraphicsExtensions{.eps}
+\fi
+% graphicx was written by David Carlisle and Sebastian Rahtz. It is
+% required if you want graphics, photos, etc. graphicx.sty is already
+% installed on most LaTeX systems. The latest version and documentation
+% can be obtained at: 
+% http://www.ctan.org/pkg/graphicx
+% Another good source of documentation is "Using Imported Graphics in
+% LaTeX2e" by Keith Reckdahl which can be found at:
+% http://www.ctan.org/pkg/epslatex
+%
+% latex, and pdflatex in dvi mode, support graphics in encapsulated
+% postscript (.eps) format. pdflatex in pdf mode supports graphics
+% in .pdf, .jpeg, .png and .mps (metapost) formats. Users should ensure
+% that all non-photo figures use a vector format (.eps, .pdf, .mps) and
+% not a bitmapped formats (.jpeg, .png). The IEEE frowns on bitmapped formats
+% which can result in "jaggedy"/blurry rendering of lines and letters as
+% well as large increases in file sizes.
+%
+% You can find documentation about the pdfTeX application at:
+% http://www.tug.org/applications/pdftex
+
+
+ \pagestyle{plain}
+% To add page number
+
+% *** MATH PACKAGES ***
+%
+%\usepackage{amsmath}
+% A popular package from the American Mathematical Society that provides
+% many useful and powerful commands for dealing with mathematics.
+%
+% Note that the amsmath package sets \interdisplaylinepenalty to 10000
+% thus preventing page breaks from occurring within multiline equations. Use:
+%\interdisplaylinepenalty=2500
+% after loading amsmath to restore such page breaks as IEEEtran.cls normally
+% does. amsmath.sty is already installed on most LaTeX systems. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/amsmath
+
+
+
+
+
+% *** SPECIALIZED LIST PACKAGES ***
+%
+%\usepackage{algorithmic}
+% algorithmic.sty was written by Peter Williams and Rogerio Brito.
+% This package provides an algorithmic environment fo describing algorithms.
+% You can use the algorithmic environment in-text or within a figure
+% environment to provide for a floating algorithm. Do NOT use the algorithm
+% floating environment provided by algorithm.sty (by the same authors) or
+% algorithm2e.sty (by Christophe Fiorio) as the IEEE does not use dedicated
+% algorithm float types and packages that provide these will not provide
+% correct IEEE style captions. The latest version and documentation of
+% algorithmic.sty can be obtained at:
+% http://www.ctan.org/pkg/algorithms
+% Also of interest may be the (relatively newer and more customizable)
+% algorithmicx.sty package by Szasz Janos:
+% http://www.ctan.org/pkg/algorithmicx
+
+
+
+
+% *** ALIGNMENT PACKAGES ***
+%
+%\usepackage{array}
+% Frank Mittelbach's and David Carlisle's array.sty patches and improves
+% the standard LaTeX2e array and tabular environments to provide better
+% appearance and additional user controls. As the default LaTeX2e table
+% generation code is lacking to the point of almost being broken with
+% respect to the quality of the end results, all users are strongly
+% advised to use an enhanced (at the very least that provided by array.sty)
+% set of table tools. array.sty is already installed on most systems. The
+% latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/array
+
+
+% IEEEtran contains the IEEEeqnarray family of commands that can be used to
+% generate multiline equations as well as matrices, tables, etc., of high
+% quality.
+
+
+
+
+% *** SUBFIGURE PACKAGES ***
+%\ifCLASSOPTIONcompsoc
+%  \usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+%\else
+%  \usepackage[caption=false,font=footnotesize]{subfig}
+%\fi
+% subfig.sty, written by Steven Douglas Cochran, is the modern replacement
+% for subfigure.sty, the latter of which is no longer maintained and is
+% incompatible with some LaTeX packages including fixltx2e. However,
+% subfig.sty requires and automatically loads Axel Sommerfeldt's caption.sty
+% which will override IEEEtran.cls' handling of captions and this will result
+% in non-IEEE style figure/table captions. To prevent this problem, be sure
+% and invoke subfig.sty's "caption=false" package option (available since
+% subfig.sty version 1.3, 2005/06/28) as this is will preserve IEEEtran.cls
+% handling of captions.
+% Note that the Computer Society format requires a larger sans serif font
+% than the serif footnote size font used in traditional IEEE formatting
+% and thus the need to invoke different subfig.sty package options depending
+% on whether compsoc mode has been enabled.
+%
+% The latest version and documentation of subfig.sty can be obtained at:
+% http://www.ctan.org/pkg/subfig
+
+
+
+
+% *** FLOAT PACKAGES ***
+%
+%\usepackage{fixltx2e}
+% fixltx2e, the successor to the earlier fix2col.sty, was written by
+% Frank Mittelbach and David Carlisle. This package corrects a few problems
+% in the LaTeX2e kernel, the most notable of which is that in current
+% LaTeX2e releases, the ordering of single and double column floats is not
+% guaranteed to be preserved. Thus, an unpatched LaTeX2e can allow a
+% single column figure to be placed prior to an earlier double column
+% figure.
+% Be aware that LaTeX2e kernels dated 2015 and later have fixltx2e.sty's
+% corrections already built into the system in which case a warning will
+% be issued if an attempt is made to load fixltx2e.sty as it is no longer
+% needed.
+% The latest version and documentation can be found at:
+% http://www.ctan.org/pkg/fixltx2e
+
+
+%\usepackage{stfloats}
+% stfloats.sty was written by Sigitas Tolusis. This package gives LaTeX2e
+% the ability to do double column floats at the bottom of the page as well
+% as the top. (e.g., "\begin{figure*}[!b]" is not normally possible in
+% LaTeX2e). It also provides a command:
+%\fnbelowfloat
+% to enable the placement of footnotes below bottom floats (the standard
+% LaTeX2e kernel puts them above bottom floats). This is an invasive package
+% which rewrites many portions of the LaTeX2e float routines. It may not work
+% with other packages that modify the LaTeX2e float routines. The latest
+% version and documentation can be obtained at:
+% http://www.ctan.org/pkg/stfloats
+% Do not use the stfloats baselinefloat ability as the IEEE does not allow
+% \baselineskip to stretch. Authors submitting work to the IEEE should note
+% that the IEEE rarely uses double column equations and that authors should try
+% to avoid such use. Do not be tempted to use the cuted.sty or midfloat.sty
+% packages (also by Sigitas Tolusis) as the IEEE does not format its papers in
+% such ways.
+% Do not attempt to use stfloats with fixltx2e as they are incompatible.
+% Instead, use Morten Hogholm'a dblfloatfix which combines the features
+% of both fixltx2e and stfloats:
+%
+% \usepackage{dblfloatfix}
+% The latest version can be found at:
+% http://www.ctan.org/pkg/dblfloatfix
+
+
+
+
+% *** PDF, URL AND HYPERLINK PACKAGES ***
+%
+%\usepackage{url}
+% url.sty was written by Donald Arseneau. It provides better support for
+% handling and breaking URLs. url.sty is already installed on most LaTeX
+% systems. The latest version and documentation can be obtained at:
+% http://www.ctan.org/pkg/url
+% Basically, \url{my_url_here}.
+
+
+
+
+% *** Do not adjust lengths that control margins, column widths, etc. ***
+% *** Do not use packages that alter fonts (such as pslatex).         ***
+% There should be no need to do such things with IEEEtran.cls V1.6 and later.
+% (Unless specifically asked to do so by the journal or conference you plan
+% to submit to, of course. )
+
+
+% correct bad hyphenation here
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+
+\begin{document}
+
+\title{LLM-MTD: LLM-Driven Evolutionary Moving Target
+Defense for Edge-cloud}
+
+
+
+
+\IEEEoverridecommandlockouts
+\makeatletter\def\@IEEEpubidpullup{6.5\baselineskip}\makeatother
+\IEEEpubid{\parbox{\columnwidth}{
+		Network and Distributed System Security (NDSS) Symposium 2026\\
+		23 - 27 February 2026 , San Diego, CA, USA\\
+		ISBN 979-8-9919276-8-0\\  
+		https://dx.doi.org/10.14722/ndss.2026.[23$|$24]xxxx\\
+		www.ndss-symposium.org
+}
+\hspace{\columnsep}\makebox[\columnwidth]{}}
+
+
+\maketitle
+
+
+\begin{abstract}
+Edge–cloud deployments are increasingly targeted by multistage adversaries that exploit the heterogeneity, intermittent connectivity, and vast configurability of edge infrastructures. While Moving Target Defense (MTD) can invalidate attacker's reconnaissance and disrupt lateral movement, real deployments face critical challenges such as large defender's configuration space, time-varying, safety limits, and reconfiguration budgets. As a result, static policies often fail to track evolving threats without incurring unacceptable operational cost. In this work, we introduce LLM-MTD, a novel framework that integrates evolutionary game theoretic learning with LLM driven strategy control to continuously adapt MTD in edge–cloud systems. LLM-MTD treats the LLM not as a separate player, but as a high-level controller that provides macro guidance by shaping the defender's mixed strategy, actively manages a large strategy space of defense under bounded controllability. Moreover, we develop a live edge-cloud emulation testbed which evaluates a executable version of LLM-MTD, where attacker actions are mapped to live adversary workflows and defender actions are translated into MTD commands. 
+\end{abstract}
+% \begin{IEEEkeywords}Moving Target Defense, Large Language Models, Edge-Cloud, Evolutionary Game Theory\end{IEEEkeywords}
+
+
+\IEEEpeerreviewmaketitle
+
+
+
+\section{Introduction}
+\label{sec:introduction}
+
+Multi-access edge–cloud infrastructures are continuously used to support latency sensitive and safety critical services such as smart healthcare, transportation, and energy, where heterogeneous sensor nodes, containerized microservices at the edge, and continuously exposed to a wide spectrum of cyber threats. Securing edge-cloud system models requires not only detecting ongoing attacks, but also predicting targets and adversarial strategies along the system. In heterogeneous edge IoT networks, where device roles, connectivity, and workloads fluctuate, this specialization is especially challenging. \cite{berger2021survey,wang2023iot}.  
+
+Classical mechanisms such as firewalls, IDSs, and IPSs help monitor traffic and protect assets, but at the edge, their continuous operation drives up management and maintenance cost while still leaving defenders in a fundamentally asymmetric position. Moving Target Defense (MTD) promises to break this asymmetry by dynamically reconfiguring edge layer addresses \cite{cho2020toward, zhuang2014towards}, routes, segments, and services, making the attack surface elastic and unpredictable \cite{10.1155/2018/3759626,alavizadeh2022}.
+However, in practice, the defender must choose among many conflicting reconfiguration options under uncertainty about the attacker's behavior, system load, and resource budgets. Recent advances in Machine Learning (ML), Large Language Models (LLMs), and Software Defined Networking (SDN) have significantly increased the potential effectiveness of Automated Cyber Defense (ACD) solutions in networks connected to untrusted infrastructure \cite{loevenich2024design}, \cite{velazquez2023toward}. For instance, supervised and unsupervised ML have been applied to anomaly detection, spam and malware classification, and phishing \cite{shaukat2020survey}, \cite{sahani2023machine}, \cite{saka2022context}, while deep generative and attention-based models such as Variational Autoencoders and recurrent architectures have been explored to detect malicious patterns in Industrial IoT environments \cite{kumar2022p2tif}, \cite{al2020deep}. Moreover, Deep reinforcement Learning (DRL) has been proposed to adapt to new attack patterns and manage traffic in dynamic environments such as \cite{uprety2020reinforcement}, \cite{yu2023reinforcement}, \cite{wang2023iot}, \cite{banik2023automated}. However, Markov Decision Processes (MDP) for cyber operations still face difficulties in modeling complex adversarial movements, capturing topology-aware payoffs, and maintaining interpretability for human operators \cite{maiti2023targeted}, \cite{ozkan2024comprehensive}. 
+In parallel, LLMs are rapidly becoming pivotal tools in the cybersecurity landscape. Their ability to interpret and generate code, reason over complex inputs, and operate through natural-language interfaces has opened new possibilities for both attackers and defenders. offensive and defensive (Red and blue) teaming practices are a prominent area where this impact is already visible. In red–blue exercises, red-teams emulate real-world attackers by simulating strategies, techniques, and procedures (TTPs) \cite{kovavcevic2020red}, \cite{kong2025vulnbot}, while blue-teams defend infrastructure, monitor systems, analyze threats, and implement mitigation and recovery. With the rapid progress of LLMs, researchers have increasingly investigated their potential to support security experts in the blue-team and red-team spectrum. 
+
+These developments in ACD and LLMs based agents motivate a new class of defense models that fuse mathematically grounded security metrics with the semantic reasoning and knowledge integration capabilities of LLMs. In particular, critical edge–cloud systems require defenses that can reason not only about static vulnerabilities and protocol correctness, but also about dynamic attack paths, lateral movement, and the interplay between security attributes, defense costs, and regulatory incentives. 
+Meanwhile, As it is demonstrated in Table~\ref{tab:relatedwork_gap}, recent LLM-based blue-team systems largely treat the LLM as a text processor over static artifacts rather than embedding it as a controller that can safely manage and evolve MTD strategies in a closed-loop, live environment. Therefore, the open problem is to design a defender that can continuously adapt MTD policies in an system under attacker heterogeneity with real operational constraints.
+Moreover, most existing MTD models (Table \ref{tab:relatedwork_gap}) assume fixed defender action sets and purely rational players and do not capture how a defender might expand its MTD strategy space over time or how semantic knowledge drawn from  Cyber Threat Intelligence (CTI), system logs, and protocol specifications could be integrated into strategic decision-making. Also, AI-enhanced MTD techniques~\cite{ahmed2022ares}, \cite{celdran2024rl}, \cite{song2021deepmtd}, yet they typically rely on static strategy sets and do not explicitly reason about when to expand the defender's action space in response to evolving adversary behavior.
+
+To address these challenges, we introduce LLM-MTD framework by combining an Evolutionary Game Theory (EGT) model with an LLM-driven defender that operates at the edge-cloud control plane. Unlike prior LLM based defense applications that focus on static CTI parsing, threat modeling, or one-shot forensic reporting \cite{an2024nissist}, \cite{cheng2025ctinexus}, \cite{elsharef2024facilitating}, \cite{liu2024generating}, we embed the LLM directly inside a mathematically grounded MTD game defined over an evolving edge-cloud system. At the same time, we borrow architectural ideas from red-team frameworks such as \cite{deng2024pentestgpt}, \cite{singer2025feasibility}, \cite{meng2024large}, but invert their objective. Rather than modeling the LLM as an additional player, we embed it as a bounded high-level controller and instead of maximizing exploitation success, our LLM controlled defender seeks to control Security Attribute Loss (SAL) under cost and performance constraints by expanding and reshaping defender MTD strategy space over time. In our proposed framework, LLM shapes the defender’s mixed strategy via a macro policy blended with the evolutionary distribution, and also it manages the active pool strategy library by promoting or demoting candidate MTD configurations to cope with a vast configuration space.
+Crucially, LLM is constrained by bounded controllability which ensures that any LLM suggested changes remain deployable under reconfiguration budgets and service quality. 
+This enabling systematic robustness evaluation across heterogeneous attacker classes and comparative evaluation across different LLM models within the MTD system model.
+
+
+
+
+\begin{table*}[h]
+\centering
+\caption{Positioning of LLM-MTD against recent LLM-based cyber systems and MTD controllers. 
+We highlight whether a method operates in adapts the defense policy online, and whether it supports strategy-space management. Note that S.S.M stands for Strategy Space Management and B.C stands for Bounded Controllability.}
+\label{tab:relatedwork_gap}
+\renewcommand{\arraystretch}{1.05}
+% \resizebox{\textwidth}{!}{
+\scalebox{0.8}{\begin{tabular}{p{2.8cm} p{4.7cm} p{1.35cm} p{1.35cm} p{1.35cm} p{1.1cm} p{3cm} p{1.6cm} p{1.6cm}}% p{3.9cm}}
+\hline
+Work & System model  & LLM & Blue & Red & MTD & Online adaptation & S.S.M & B.C \\
+\hline
+
+
+
+\cite{wang2025digital}
+& Offline evaluation of 12 LLMs across 345 knowledge points 
+& \checkmark & \checkmark & -- & -- 
+& -- & -- & -- \\
+
+
+\cite{cheng2025ctinexus,wang2025towards,kramer2025integrating}
+ & Static CTI reports & \checkmark
+& \checkmark & -- & -- 
+& -- & -- & -- \\
+
+\cite{bui2024systematic,de2025cfa}
+& Packet logs and reporting 
+& \checkmark & \checkmark & -- & -- 
+& \checkmark (diagnosis) & -- & -- \\
+
+
+\cite{nong2025appatch,kim2025logs,yu2025patchagent}
+& Post compromise patching
+& \checkmark & \checkmark & -- & -- 
+& \checkmark (task-level) & -- & -- \\
+
+
+\cite{deng2024pentestgpt,singer2025feasibility}
+& Multi-step offensive workflow 
+& \checkmark & -- & \checkmark & -- 
+& \checkmark & -- & -- \\
+
+
+\cite{bandi2021fastmove}
+& Network hardening and periodic or schedule-based
+& --  & \checkmark & -- & \checkmark 
+& -- & -- & -- \\
+
+
+\cite{zhou2021toward}
+& Constrained optimization for DDoS 
+& --  & \checkmark & -- & \checkmark 
+& \checkmark (model-based) & -- & \checkmark (implicit)\\
+
+
+\cite{zhang2023disturb}, \cite{zhang2024mttegdm}, \cite{kim2022divergence}
+& DRL-based MTD controllers  
+& --  & \checkmark & -- & \checkmark 
+& \checkmark & -- & -- \\
+
+
+\hline
+\textbf{LLM-MTD }
+& Edge-cloud attack paths, dynamic strategy space 
+& \checkmark & \checkmark & -- & \checkmark 
+& \checkmark & \checkmark & \checkmark \\
+
+\hline
+
+\end{tabular}}
+\end{table*}
+
+ 
+
+In this way, our model goes beyond traditional AI approaches~\cite{shaukat2020survey}, \cite{sahani2023machine}, \cite{kumar2022p2tif} and static MTD schemes~\cite{zhang2023moving}, \cite{song2021deepmtd}. Thus, our proposed LLM model can provide the  defender with an adaptive agent that can both anticipate likely attack trajectories along the edge-cloud path and strategically reshape the configuration landscape to control expected loss under specific constraints.
+The main contributions of this work are as follows:
+\begin{itemize}
+  \item We propose LLM-MTD, a hybrid MTD framework that couples an EGT model with an LLM driven defender operating at the edge-cloud control plane. 
+  Our LLM is embedded directly inside a mathematically grounded MTD game on an evolving edge-cloud system. 
+  
+  \item  We develop a live edge-cloud emulation testbed to evaluate the practical feasibility of LLM-MTD beyond numerical simulation. In this emulation, attacker strategies are mapped to executable adversary workflows and defender strategies are translated into controller MTD actions, allowing us to measure live defense execution, controller confirmation, QoS impact, and defense-effect confirmation.
+
+  \item We introduce a two defender strategy space, an active pool of currently deployable MTD actions and a library pool of candidate strategies. At each game stage, the LLM acts as a macro decision-maker. This mechanism enables the defender to adapt its effective strategy set rather than relying on a fixed set of MTD strategy.
+
+
+  
+\end{itemize}
+
+
+
+
+
+\section{Preliminaries}
+\label{sec:preliminaries}
+
+This section outlines our methodological foundations underpinning our approach. We provide a concise overview of the concepts and notations we further use throughout the paper. This can help to understand how EGT captures population level strategy adaptation among bounded-rational agents. In the following of this subsection, we formalize the security metrics and utility function for both the defender and the attacker agents \cite{zhang2024mttegdm}.
+
+\subsection{Security Metrics and Utility Functions}
+Security metrics metrics enable quantitative evaluation of each opponent's performance and the system level effects of their strategic choices.
+Because edge networks are highly heterogeneous, intermittently connected, and resource-limited, identical attack patterns can produce markedly different explosion impact depending on where they land.
+To compare various threats and defenses, we use SAL, a unified metric for the expected loss over confidentiality, integrity, and availability (C/I/A). SAL explicitly captures two specific factors, lateral propagation along east–west paths which can amplify damage through sidecars and shared back planes, and the second is the probability of attack success under MTD at the edge. We consider a network of $Z$ nodes indexed by $i,j,k,l\in\{1,\dots,Z\}$. The binary activity of node $i$ at time $t$ is $b_i(t)$ in Eq.\eqref{eq:bi-unified} indicates that node $i$ is ON or not.
+
+\begin{equation}
+b_i(t)=
+\begin{cases}
+1,&\text{$i$ is ON at time $t$},\\[0.1em]
+0,&\text{otherwise},
+\end{cases}
+\label{eq:bi-unified}
+\end{equation}
+The instantaneous communication topology is encoded by an adjacency matrix $R_e(t)=[r_{ij}(t)]_{Z\times Z}$ with $r_{ij}(t)\in\{0,1\}$ and $r_{ii}(t)=0$. The relevant communication to the lateral-spread exists between the nodes $i$ and $j$ precisely when the link is present and both nodes are active. This is represented by Eq.\eqref{eq:cij-unified} which equals one when infection is possible along the edge $(i,j)$ at time $t$. Furthermore, to capture multi–hop propagation, let $\gamma\in(0,1)$ be an attenuation factor that discounts the marginal contribution of each additional hop. For a sampling instant $\tau$, the one–hop infection coefficient for node $i$ is proposed in Eq.\eqref{eq:xi1-unified} which increases with the number of active neighbors of $i$. Eq.\eqref{eq:xim-unified}  proposed the general $z$–hop coefficient with different intermediates $j_1,\dots,j_z$.
+\begin{equation}
+c_{ij}(t)=r_{ij}(t)\,b_i(t)\,b_j(t),
+\label{eq:cij-unified}
+\end{equation}
+\begin{equation}
+\xi_{1}(\tau)=\sum_{j=1}^{Z}\gamma\,c_{ij}(\tau),
+\label{eq:xi1-unified}
+\end{equation}
+\begin{align}
+\xi_{z}(\tau)
+&=\gamma^{z}
+\sum_{j_1=1}^{Z}
+\sum_{\substack{j_2=1\\ j_2\neq i}}^{Z}\cdots
+\sum_{\substack{j_z=1\\ j_z\notin\{i,j_1,\dots,j_{z-1}\}}}^{Z}
+\prod_{r=0}^{z-1} c_{v_r v_{r+1}}(\tau), \nonumber\\
+&\qquad v_0=i,\ v_1=j_1,\dots,v_z=j_z.
+\label{eq:xim-unified}
+\end{align}
+Equation~\eqref{eq:xim-unified} aggregates all simple paths of length $z$ emanating from $i$ and weights them by $\gamma^z$. Since $\gamma^z$ decays geometrically, paths with $z\ge 4$ have negligible contribution under typical parameter choices, which constrains the effective lateral–spread horizon.
+
+For an attacker strategy $G_{Ai}$ and a defender strategy $G_{Dj}$, the MTD configuration influences the probability of defense success , the probability of attack success through Eq.\eqref{eq:beta-unified} and Eq.\eqref{eq:theta-unified}. Let $c^{*}\!\ge 0$ denote the maximum number of resources that can be reconfigured concurrently under $G_{Dj}$, $a_r\!\ge 0$ the reconfiguration rate, and $\pi_i\!\ge 0$ the capability exerted by $G_{Ai}$.
+\begin{equation}
+\beta_y(c^{*},a_r,\pi_i)
+=
+\frac{1-\exp(-c^{*}a_r\,\pi_i)}{1+\exp(-c^{*}a_r\,\pi_i)}
+\in[0,1),
+\label{eq:beta-unified}
+\end{equation}
+The value of $\beta_y$ increases with agility $(c^{*},a_r)$ and decreases with attacker ability $\pi_i$. For attribute $x\in\{c,i,a\}$, let $\lambda_x\in[0,1]$ be the detection performance per attribute. The attack success probability on attribute $x$ under defense mode $y$ is formulated in Eq.\eqref{eq:theta-unified} that improved defense or detection reduces $\theta_{xy}$.
+\begin{equation}
+\theta_{xy}
+=
+1-\lambda_x\,\beta_y,
+\label{eq:theta-unified}
+\end{equation}
+
+Each attacker strategy focuses on attributes with different weights. Let $W_{G_{Ai}}(C_x)\in[0,1]$ denote the weight that strategy $G_{Ai}$ places on attribute $x$, with $\sum_x W_{G_{Ai}}(C_x)=1$. Let $R(C_x)\ge 0$ be the mission value per unit loss of attribute $x$. The expected attribute damage is $E_{G_{Ai}}(C_x) = \theta_{xy}\,W_{G_{Ai}}(C_x)\,R(C_x)$ 
+
+that rises with the attack success probability, the degree of focus on $x$, and the importance of $x$.
+
+Aggregating across attributes and scaling by the resource significance $C_r>0$ and the lateral–spread amplification $1+\xi_z$, the SAL is formulated in  Eq.\eqref{eq:SAL-unified}. Moreover, this equation quantifies the expected loss under the joint configuration and depends on topology via $\xi_z$ in \eqref{eq:xim-unified}.
+\begin{equation}
+SAL_{G_{Ai},G_{Dj}}
+=
+(1+\xi_z)\,C_r
+\sum_{x\in\{c,i,a\}}E_{G_{Ai}}(C_x),
+\label{eq:SAL-unified}
+\end{equation}
+
+
+
+
+The attack cost $AC(G_{Ai})$ is calculated through Eq.\eqref{eq:AC} that aggregates time $T_c$, resource cost $H_c$, knowledge cost $K_c$, risk cost $R_c$, and detection costs $D_c$. We model $K_c$ as the weighted sum of the information an attacker must obtain to carry out $G_{Ai}$ successfully in the current state $S_k$ and $R_c$ captures the expected downside from being detected or attributed while executing $G_{Ai}$, including response escalation and regulatory exposure. We model $R_c(G_{Ai},S_k) =
+\rho_{\text{det}} \, P_{\text{det}}(G_{Ai},S_k)
++
+\rho_{\text{attr}} \, P_{\text{attr}}(G_{Ai},S_k)
++
+\rho_{\text{reg}} \, \theta_{xy}(S_k)$ where $P_{\text{det}}$ is the probability of detection, $P_{\text{attr}}$ is the probability of attribution, and $\theta_{xy}$ is the attack success probability from Eq.~\eqref{eq:theta-unified}.
+With feature functions $\phi_r(G_{Ai})\ge 0$ and design weights $\omega_r\ge 0$. 
+\begin{align}
+AC(G_{Ai})
+&=\sum_{r=1}^{5} \omega_r \,\phi_r(G_{Ai}) \nonumber\\
+&=\omega_1 T_c(G_{Ai}) + \omega_2 H_c(G_{Ai}) + \omega_3 K_c(G_{Ai})\nonumber\\
+&\quad {}+ \omega_4 R_c(G_{Ai}) + \omega_5 D_c(G_{Ai}),
+\label{eq:AC}
+\end{align}
+
+We also calculate the regulatory penalty that captures enforcement and deterrence. With factor $\beta_{\text{reg}}>0$, Eq.\eqref{eq:G} calculates this expected penalty which grows with attack success probability.
+\begin{equation}
+G_p = \beta_{\text{reg}}\,\theta_{xy},
+\label{eq:G}
+\end{equation}
+
+On the defender side, SAP measures the preserved mission value which When the defense succeeds with probability $1-\theta_{xy}$, the benefit on attribute $x$ is $E_{G_{Dj}}(C_x)\big|_{\text{succ.}} = (1-\theta_{xy})\,(1-W_{G_{Ai}}(C_x))\,R(C_x)$,
+
+and when it fails with probability $\theta_{xy}$, a discounted benefit with factor $\mu_y\in[0,1]$ remains $E_{G_{Dj}}(C_x)\big|_{\text{fail.}} =
+\mu_y\,\theta_{xy}\,(1-W_{G_{Ai}}(C_x))\,R(C_x)$.
+
+The SAP value is computed through Eq.\eqref{eq:SAP} which combines both cases, and the factor $(1-\xi_z)$ discounts the benefit when the lateral-spread is severe.
+\begin{align}
+\mathrm{SAP}_{G_{Ai},G_{Dj}}
+&=
+(1-\xi_z)\,C_r
+\sum_{x\in\{c,i,a\}}
+\big[\mu_y \theta_{xy} + (1-\theta_{xy})\big] \nonumber\\
+&\quad\times
+\big(1-W_{G_{Ai}}(C_x)\big)\,R(C_x),
+\label{eq:SAP}
+\end{align}
+%%%%%%%%%%%%%
+
+Defense Cost $DC(G_{Dj})$ is formulated in Eq.\eqref{eq:DC} which it consists of Attack Surface Shifting Cost ($ASSC_{G_{Dj}}$), Negative Impact Cost ($NC_{G_{Dj}}$), and Attack Identification Cost($AIC(G_{Dj})$) components. $ASSC_{G_{Dj}}$ represents the direct overhead of changing the configuration and it is a function of reconfiguration rate ($a_{r,j}$).
+
+\begin{equation}
+DC(G_{Dj})
+=
+ASSC_{G_{Dj}}
++
+NC_{G_{Dj}}
++
+AIC(G_{Dj}).
+\label{eq:DC}
+\end{equation}
+
+Moreover, the term $NC_{G_{Dj}}$ is modeled by a logistic function of the reconfiguration rate $a_r$ through Eq.\eqref{eq:NC} where $\mathrm{SQ}$ is the nominal quality of service and $k_s$ is a shape parameter. Faster reconfiguration thus increases $NC_{G_{Dj}}$.  $AIC(G_{Dj})$ captures additional monitoring cost like telemetry, and IDS rule tuning. 
+
+\begin{equation}
+NC_{G_{Dj}}
+=
+\mathrm{SQ}\left(1-\frac{1}{1+e^{-(a_r-k_s)}}\right),
+\label{eq:NC}
+\end{equation}
+
+Third-party rewards promote proactive defense, information sharing, and ecosystem resilience. incentive is modeled as Eq.\eqref{eq:R} where $I\ge 0$ is the amount of security-relevant information publicly shared and $\alpha\ge 0$ quantifies the social benefit per unit disclosure. 
+
+
+\begin{equation}
+R_{\alpha} = \alpha I,
+\label{eq:R}
+\end{equation}
+
+Given a state and strategy pair $(G_{Ai},G_{Dj})$, the stage utilities for attacker $U_A$ and defender $U_D$ are defined in Eq.\eqref{eq:UaUd}. This equation couples the SAL and SAP pipeline with cost and regulatory terms and forms the basis of the game theoretic payoff structure.
+\begin{align}
+U_A
+=
+SAL_{G_{Ai},G_{Dj}} - AC(G_{Ai}) - G_p,
+\notag \\ \qquad
+U_D
+=
+\mathrm{SAP}_{G_{Ai},G_{Dj}} - DC(G_{Dj}) - R_{\alpha}.
+\label{eq:UaUd}
+\end{align}
+
+
+\begin{figure*}[t] 
+  \centering
+  \includegraphics[width=0.75\linewidth]{ pics/LLM_MTD.PDF}
+  \caption{A large view of the framework. LLM sits on top as a high-level controller, ingesting history and outputting (i) macro defense policies, (ii) strategy-pool expansion choices, and (iii) semantic mutation matrices. }
+  %\Description{default_state0_payoff_A}
+    \label{pic:overview}
+\end{figure*}
+
+\subsection{Evolutionary Game Formulation}
+
+EGT extends classical game theory to populations whose strategy frequencies evolve according to success measures \cite{weibull1997evolutionary}. In the two population setting considered here, the attacker and defender draw actions from finite strategy sets $G_A=\{G_{A1},\dots,G_{Am}\}, G_D=\{G_{D1},\dots,G_{Dn}\}$, with cardinalates $|G_A|=m$ and $|G_D|=n$. Stage payoffs are given by $U_A,\,U_D:\; G_A\times G_D \to \mathbb{R}$,
+and, in matrix form, can be represented by payoff matrices $a,b\in\mathbb{R}^{m\times n}$ as follows:
+\[
+\begin{bmatrix}
+(a_{11},b_{11}) & (a_{12},b_{12}) & \cdots & (a_{1n},b_{1n})\\
+(a_{21},b_{21}) & (a_{22},b_{22}) & \cdots & (a_{2n},b_{2n})\\
+\vdots & \vdots & \ddots & \vdots\\
+(a_{m1},b_{m1}) & (a_{m2},b_{m2}) & \cdots & (a_{mn},b_{mn})
+\end{bmatrix}.
+\]
+That $a_{ij}=U_A(G_{Ai},G_{Dj})$ and $b_{ij}=U_D(G_{Ai},G_{Dj})$. For a general $N$-player, the joint strategy space $G = G_1\times\cdots\times G_N$ and payoff functions $U_i:G\to\mathbb{R}$, a Nash equilibrium is a profile \(g^\star=(g_1^\star,\dots,g_N^\star)\in G\). Equation~\eqref{eq:NE} is a static optimality condition, whereas EGT emphasizes the dynamic approach to steady states.
+%\qquad \notag \\
+\begin{align}
+U_i(g_i^\star,g_{-i}^\star)\ \ge\ U_i(g_i,\,g_{-i}^\star),
+ \forall\, g_i\in G_i,\ \forall\, i\in\{1,\dots,N\}.
+\label{eq:NE}
+\end{align}
+Let $p_{Ai}$ and $p_{D_j}$ be the attacker and defender proportion of strategy $G_{Ai},G_{Dj}$, Eq.\eqref{eq:exp-payoffs} is the expected pure–strategy payoffs against the mixed opponent.
+\begin{equation}
+f_{G_{Ai}}(p_A,p_D)=\sum_{j=1}^{n} p_{Dj}\,a_{ij},
+\qquad
+f_{G_{Dj}}(p_A,p_D)=\sum_{i=1}^{m} p_{Ai}\,b_{ij}.
+\label{eq:exp-payoffs}
+\end{equation}
+Moreover, the population average for the attacker is $\bar f_{G_A}(p_A,p_D)=\sum_i p_{Ai} f_{G_{Ai}}$  and for the defender is $\bar f_{G_A}(p_A,p_D) = \sum_j p_{Dj} f_{G_{Dj}}$. The deterministic replicator dynamics are calculated based on Eq.\eqref{eq:replicator_pre}.
+\begin{equation}
+\dot p_{Ai}  = p_{Ai}\big(f_{G_{Ai}}-\bar f_{G_{A}}\big),\qquad
+\dot p_{Dj}  = p_{Dj}\big(f_{G_{Dj}}-\bar f_{G_{D}}\big),
+\label{eq:replicator_pre}
+\end{equation}
+
+
+% EGT treats strategy choice as a population process driven by measured performance rather than perfect foresight, naturally accommodating incomplete information and adaptivity (through Eq.\eqref{eq:replicator_pre}), which is suitable for edge systems that are intrinsically dynamic and partially observed. The evolutionary dynamics track how effective strategies diffuse through attacker and defender populations over time, yielding stable mixes that are robust to noise and the continual changes in properties that align with the operational realities of edge networks.
+
+To encode bounded rationality, we utilize $\omega_A,\omega_D\in[0,1]$ that are introduced in \cite{tan2022wf} and are defining each player's sensitivity to payoff information, $\omega=1$ indicates fully rational, payoff-maximizing behavior, and $\omega=0$ indicates payoff insensitivity. Expected payoffs are then mapped to fitness according to Eq.\eqref{eq:fitness}.
+\begin{equation}
+F_{G_{Ai}}=(1-\omega_A)+\omega_A\,f_{G_{Ai}},\qquad
+F_{G_{Dj}}=(1-\omega_D)+\omega_D\,f_{G_{Dj}}.
+\label{eq:fitness}
+\end{equation}
+
+
+\section{Methodology}
+In this section, we present the system model and the attack entries on which our approach is evaluated. A
+% lso, we specify the proposed model's parameters and experimental settings. 
+Next, we introduce the LLM-MTD framework. 
+Fig.\ref{pic:overview} illustrates the overview of our proposed LLM-MTD with four layers system model. The attacker executes multistage tactics against these layers, and in the defender side, an MTD engine deploys reconfiguration strategies to change the attack surface. 
+% The LLM has high-level controller role, which utilities the interaction history $\mathcal{H}_k$, a compact state summary $\zeta_k$, and a prompt $x_k$ to control the defender’s evolutionary update. 
+% Within this scope, we can classify LLM function into three control roles, macro-decision policy, mutation control, and expansion control. Each of these roles will be explained in the following subsections.
+
+
+\subsection{System Model}
+\label{sec:systemmodel}
+We consider a multi-access edge-cloud analytics service used by an innovative campus healthcare facility, composed of four layers, as shown in Fig.\ref{pic:systemmodel}. The sensor layer includes resource constrained devices that collect data from environment without any processing. The edge layer hosts containerized microservices and a processing unit that collects the data for the sensor layer to pre-process it. The control layer enforces MTD policies, orchestrates reconfigurations, and coordinates with detection and policy engines. The cloud layer provides durable storage and model training. Connectivity between nodes is time-varying due to maintenance, mobility, and fluctuating load in sensor layer and edge layer, lateral movement opportunities depend on which nodes are online and how they are interconnected at any moment.
+In our system model, we have two actors, an attacker and a defender. The attacker employs various strategies, including destructive data operations and reconnaissance with lateral movement across layers and services. The defender selects MTD primitives such as IP hopping, coordinated IP-and-protocol hopping, and time-randomized reconfiguration schedules. These choices are constrained by operational budgets and detection capabilities.
+
+
+\begin{figure}[t] 
+  \centering
+  \includegraphics[width=0.77\linewidth]{ pics/system_model.pdf}
+  \caption{Edge-cloud system model which consist of four layer}
+  %\Description{default_state0_payoff_A}
+    \label{pic:systemmodel}
+\end{figure}
+
+\subsubsection{Attack Model}
+The attacker's objective is to compromise confidentiality, integrity, and availability along one of the configured attack paths. We model three concrete strategies,
+$G_A = \{G_{A1},G_{A2},G_{A3}\}$, which are instantiated differently at each state:
+\begin{itemize}
+  \item $G_{A1}$ (\emph{Overflow}): API abuse or buffer overflows on exposed interfaces, raising $W_{G_{Ai}}(C_x)$ for availability and integrity at affected nodes.
+  \item $G_{A2}$ (\emph{DestroyData}): destructive data operations such as mass deletion or encryption, primarily targeting integrity and availability in edge and cloud data stores.
+  \item $G_{A3}$ (\emph{Recon+Lateral}): scanning and east–west movement to discover additional targets, increasing the set of reachable nodes in $R_e(t)$ and hence the lateral-spread coefficient $\xi_z$.
+\end{itemize}
+Each action induces specific changes in the adjacency matrix $R_e(t)$, attack capability parameters $\pi_i$, and attribute weights $W_{G_{Ai}}(C_x)$, which in turn feed into the SAL calculation in Eq.~\eqref{eq:SAL-unified}. 
+
+\subsubsection{Defender Model}
+The defender's objective is to minimize mission-level Security Attribute Loss while containing attacker propagation along the configured attack paths, subject to latency, resource, and operational constraints. We model a family of MTD strategies
+$G_D = \{G_{D1},\dots,G_{D8}\}$,
+which are instantiated differently at each state and parameterized by $\theta_{Dj}$ in Eq.~\eqref{eq:theta-D}. Intuitively, each $G_{Dj}$ reconfigures some subset of network addresses, routes, access policies, or services that reshaping the adjacency matrix $R_e(t)$, lateral–spread coefficients $\xi_z$, attack success probabilities $\theta_{xy}$, and defense cost components in Eqs.~\eqref{eq:SAL-unified}–\eqref{eq:DC}. 
+\begin{itemize}
+  \item $G_{D1}$ (\emph{IPHop}): rotates virtual IPs and front-door endpoints on selected segments. 
+  \item $G_{D2}$ (\emph{IP+ProtoHop}): performs coordinated IP and protocol hopping, simultaneously changing addressing and transport bindings. 
+  \item $G_{D3}$ (\emph{TimeRand}): introduces stochasticity into reconfiguration schedules and randomizing when address and policy changes occur. 
+  \item $G_{D4}$ (\emph{MicroSeg}): applies dynamic micro segmentation to directly alters $R_e(t)$, shrinking the set of admissible lateral edges and hence reducing multi-hop coefficients $\xi_z$ in Eq.~\eqref{eq:xim-unified}.
+  \item $G_{D5}$ (\emph{Decoy}): deploys decoy microservices, honeypot containers, and dummy data stores, controlled by the decoy density parameter $\delta^{\text{decoy}}_j$. 
+  \item $G_{D6}$ (\emph{RateLimit}): enforces adaptive rate limiting and request shaping on suspicious flows.
+  \item $G_{D7}$ (\emph{CredRotate}): performs aggressive credential and token rotation with shortened session lifetimes. 
+  \item $G_{D8}$ (\emph{EdgeFailover}): executes controlled fail over and service relocation for edge workloads, temporarily moving or shedding load away from threatened nodes. This reduces $C_r$ for exposed resources in SAL and SAP, but increases the negative impact term and service-quality cost in $DC(G_{Dj})$.
+
+\end{itemize}
+At stage $k$, the defender can only deploy strategies from its active pool, initially $\{G_{D1},G_{D2},G_{D3}\}$, the remaining strategies constitute a library pool from which the LLM–driven macro policy and mutation mechanics promote or swap strategies over time. The choice of $G_{Dj}$ at state $S_k$ determines both the immediate utilities $U_A^k,U_D^k$ via SAL or SAP and costs, and the subsequent evolution of the attack surface and vulnerability landscape through their effect on $R_e(t)$, $\xi_z$, and the dynamic CVSS-like scores of individual nodes.
+
+
+\subsection{LLM-MTD}
+In the LLM-MTD framework, LLM is embedded as a high-level controller on the defender side. The LLM does not act as a separate game player. It shapes the defender's behavior and improves its effectiveness in the dynamic edge environment.
+This section formalizes each role and integrates them into the evolutionary update. We express our proposed models on a representative edge–cloud deployment and examine how attacker and defender strategies evolve along concrete attack paths. 
+% We analyze two attack entry paths as depicted in Fig.\ref{pic:attack_path} and explained in the following.
+
+% \paragraph{Sensor-layer entry (Attack Path~1)}
+% Initial foothold on a vulnerable sensor using weak credentials or outdated firmware, lateral move to the edge layer and privilege escalation, then pivot to the target host container. It contains two states, $S_1$ and $S_2$. In $S_1$, the adversary targets weak devices at the sensor layer.
+
+% \paragraph{Cloud-layer entry (Attack Path~2)}
+% Credential harvesting via phishing to log in to the cloud layer service and escalate inside the target service to reach critical data. This one also contains two states, where in $S_1$ the adversary obtains credentials, such as phishing or a rogue AP, and probes control services using $G_{A3}$, with opportunistic API abuse $G_{A1}$. 
+
+
+%   \begin{figure}[h] 
+%   \centering
+%   \includegraphics[width=0.72\linewidth]{ pics/system_model_attack_path.pdf}
+%   \caption{Attacker Entry points and system model attack path.}
+%     \label{pic:attack_path}
+% \end{figure}
+
+The proposed LLM-MTD model defender maintains a strategies, $ G_D=\{G_{D1},\dots,G_{D L}\}$, 
+each represented by a parameter vector as it is represented in Eq.\eqref{eq:theta-D}. As we explained in preliminaries section $c^{*}_j$ and $a_{r,j}$ control reconfiguration capacity and rate, $h_j$ encodes hop scope and affected subnets, $\ell_j$ indicates the layers to which the strategy is applied, $\kappa_j$ captures timing and scheduling parameters, $\sigma_j$ is micro segmentation strictness, $\delta^{\text{decoy}}_j$ is decoy density, and $\varphi_j$ parameterized throttling and rate limiting. Substituting $\theta_{Dj}$ into the SAL or SAP pipeline \eqref{eq:beta-unified}–\eqref{eq:SAP} determines $SAL_{G_{Ai},G_{Dj}}$ and $\mathrm{SAP}_{G_{Ai},G_{Dj}}$, and hence utilities $a_{ij}$ and $b_{ij}$. 
+
+\begin{equation}
+\theta_{Dj}
+=
+\big(
+c^{*}_j,\,
+a_{r,j},\,
+h_j,\,
+\ell_j,\,
+\kappa_j,\,
+\sigma_j,\,
+\delta^{\text{decoy}}_j,\,
+\varphi_j
+\big).
+\label{eq:theta-D}
+\end{equation}
+
+
+The $G_D$ strategies set is partitioned into an active set and a pool set. At evolutionary step $k$ the active set is $G_D^{\mathrm{act}}(k)=\{G_{Dj}\,:\,j\in\mathcal{A}_k\}$, which contains strategies that currently available for selection in the replicator dynamics, while the pool is $G_D^{\mathrm{pool}}(k)=\{G_{Dj}\,:\,j\in\mathcal{P}_k\}$ that contains dormant strategies that can be activated later. At the initial phase, only three strategies belong to $\mathcal{A}_k$ and the rest form $\mathcal{P}_k$. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+At stage $k$, the defender's evolutionary configuration is represented by a probability vector $q(k) = (q_j(k))_{j\in\mathcal{I}_k}$ over the currently active strategy indices $\mathcal{I}_k$, while the attacker maintains a distribution $p(k) = (p_i(k))_{i=1}^{m}$ on the fixed strategy set $G_A = {G_{A1},\dots,G_{Am}}$. In our proposed LLM–MTD framework as it has been demonstrated in Fig.\ref{pic:overview}, the LLM  has three complementary roles that render the evolution of the defender's strategy space as mentioned bellow:
+
+\begin{enumerate}
+\item \textbf{Macro decision making:} given the accumulated history and a defender prompt, the LLM produces a probability distribution over the active indices $\mathcal{I}_k$. This distribution is then blended with $q(k)$ to yield an effective mixed strategy, which is subsequently used for action selection and fitness evaluation.
+\item \textbf{Expansion from the library pool:} the LLM selects a candidate strategy $G_{D\ell}\in G_D^{\text{pool}}(k)$ from the defender's library pool to be promoted into the active set. This promotion enlarges the index set $\mathcal{I}_k$ and extends $q(k)$ by assigning a small initial probability value to the activated strategy.
+\item \textbf{Mutation design:} using a semantic embedding of the current situation, the LLM parameterized a state-dependent mutation matrix $M_k^{(S_k)}$, which governs how probability value is redistributed among active strategies.
+\end{enumerate}
+
+At stage $k$, the environment resides in a security state $S_k$ along one of the attack paths. Simulator constructs a summary vector as represented in Eq.~\eqref{eq:zeta-k}. In this representation, $p(k)$ and $q(k)$ are the current population shares, 
+$\Xi_k$ collects topological and lateral–spread features such as $\xi_z$ from \eqref{eq:xim-unified}
+
+The component $\mathcal{C}_k$ encodes cyber–physical context such as recent detection alerts and anomaly scores, while 
+$\mathcal{U}_k$ collects the robust payoff structure for the current state:
+\begin{equation}
+\begin{split}
+\mathcal{U}_k = \big( a_{ij}(S_k),  b_{ij}(S_k),
+SAL_{ij}(S_k), SAP_{ij}(S_k),
+AC(G_{Ai}),\\DC(G_{Dj})
+\big)_{i,j}
+\end{split}
+\end{equation}
+$\mathcal{C}_k$ links the underlying SAL and SAP metrics and cost terms to the robust game-theoretic utilities used in the evolutionary and LLM-driven updates.
+\begin{equation}
+\zeta_k
+=
+\Big(
+S_k,\;
+p(k),\;
+q(k),\;
+\Xi_k,\;
+\mathcal{U}_k,\;
+\mathcal{C}_k
+\Big).
+\label{eq:zeta-k}
+\end{equation}
+
+
+
+LLM operates over an increasingly rich interaction history $
+\mathcal{H}_k = ((\zeta_1,G_A^1,G_D^1),\dots,(\zeta_k,G_A^k,G_D^k)),$
+where $(G_A^r,G_D^r)$ denote the attacker and defender strategies actually selected at stage $r$. The defender communicates with the LLM via a textual prompt space $\mathcal{X}_D$. At each stage $k$, a prompt $x_k \in \mathcal{X}_D$ is instantiated from the current game and system context and supplied to the LLM together with $\mathcal{H}_k$, enabling history-aware, context-sensitive guidance of the defender's decisions.
+
+
+
+
+\subsection{LLM Macro Decision Maker}
+
+Given the history $\mathcal{H}_k$ and the current defender prompt $x_k$, the LLM implements a stochastic macro level policy as defined in Eq.~\eqref{eq:llm-map}. In this mapping, $L_k \in \mathbb{R}^{d_L}$ is a semantic embedding that summarizes the high level context at stage $k$, while $\sigma_D^{\mathrm{LLM}}$ denotes an LLM probability distribution over defender strategies, formalized in Eq.~\eqref{eq:llm-macro}. The term 
+$M_k^{(S_k)}$ is a mutation matrix, discussed in the following subsection, that governs how strategies can transition into one another.
+
+\begin{equation}
+\Pi^{\mathrm{LLM}}:
+(\mathcal{H}_k,x_k)
+\longmapsto
+\big(
+L_k,\,
+\sigma_D^{\mathrm{LLM}}(\cdot\mid\mathcal{H}_k,x_k),\,
+% G_D^{\mathrm{new}}(k),\,
+M_k^{(S_k)}
+\big),
+\label{eq:llm-map}
+\end{equation}
+
+\begin{equation}
+\sigma_D^{\mathrm{LLM}}(j\mid\mathcal{H}_k,x_k)
+=
+\Pr\big(G_{Dj}\ \text{suggested at stage }k
+\mid
+\mathcal{H}_k,x_k\big),
+\label{eq:llm-macro}
+\end{equation}
+
+
+
+As we discussed in previous sections, LLM is not modeled as an additional game theoretic player, its outputs shape the defender's strategy selection. The evolutionary defender distribution $q(k)$ and the LLM macro policy are combined into an effective defender distribution over the active set, as defined in Eq.~\eqref{eq:qbar}. The parameter $\lambda$ controls the strength of LLM influence which for $\lambda = 0$ the defender follows purely evolutionary dynamics and for $\lambda = 1$ corresponds to a fully LLM–driven defender.
+
+\begin{equation}
+\bar q_j(k)
+=
+(1-\lambda)\,q_j(k)
++
+\lambda\,\sigma_D^{\mathrm{LLM}}(j\mid\mathcal{H}_k,x_k),
+\qquad
+\lambda\in[0,1],
+\label{eq:qbar}
+\end{equation}
+
+The mixed payoffs and fitness values are then re–evaluated using $\bar q(k)$ in place of $q(k)$, as shown in Eqs.~\eqref{eq:fA-llm}–\eqref{eq:fD-llm}, where $a_{ij}(S_k)$ and $b_{ij}(S_k)$ denote robust utilities that may incorporate uncertainty in both payoff and transition parameters. Moreover, Eqs.~\eqref{eq:fA-llm} and~\eqref{eq:fD-llm} into the fitness definition in Eq.~\eqref{eq:fitness} yields LLM augmented fitness values and, in turn, modified replicator dynamics for the attacker and defender.
+
+\begin{align}
+f_{G_{Ai}}(p,\bar q;S_k)
+&=
+\sum_{j\in\mathcal{A}_k} \bar q_j(k)\, a_{ij}(S_k),
+\label{eq:fA-llm}\\
+f_{G_{Dj}}(p,\bar q;S_k)
+&=
+\sum_{i=1}^{m} p_i(k)\, b_{ij}(S_k).
+\label{eq:fD-llm}
+\end{align}
+
+
+
+
+
+
+\subsection{LLM Mutation and Active-Pool Control}
+
+In addition to influencing macro level strategy selection via Eq.~\eqref{eq:qbar}, the LLM also regulates library management and steers mutation among currently active defender strategies. In this context, discussed in previous sections, in the evolutionary step $k$, the defender strategy library $G_D$ is partitioned into an active set $G_D^{\mathrm{act}}(k)=\{G_{Dj}: j\in\mathcal{A}_k\}$, which contains strategies currently eligible for selection and evolutionary update, and a pool set $G_D^{\mathrm{pool}}(k)=\{G_{Dj}: j\in\mathcal{P}_k\}$, which contains dormant strategies that are not selectable at step $k$ but can be activated later. 
+
+Given the current state $S_k$, we first compute the standard replicator selection step on the active set using the LLM modulated mixture $\bar q(k)$. Let $f_{G_{Dj}}(S_k)$ denote the defender fitness of strategy $G_{Dj}$ under $S_k$. The post-selection distribution $\tilde q(k)$ is computed through Eq.\eqref{eq:q-postsel} that $\tilde q(k)$ is defined only over active indices $\mathcal{A}_k$ and gives higher value to strategies with higher fitness under the current attacker mixture and system conditions.
+\begin{equation}
+\tilde q_s(k)
+=
+\frac{\bar q_s(k)\,f_{G_{Ds}}(S_k)}
+{\sum_{r\in\mathcal{A}_k} \bar q_r(k)\,F_{G_{Dr}}(S_k)},
+\qquad s\in\mathcal{A}_k,
+\label{eq:q-postsel}
+\end{equation}
+Note that the controller which will be discussed in the next section enforces a bounded strategy budget by triggering promotion and demotion, means that LLM promotes a candidate from $\mathcal{P}_k$ to $\mathcal{A}_k$ when exploration is needed, and demotions low probability or high cost active strategies from $\mathcal{A}_k$ back to $\mathcal{P}_k$.
+
+
+Once the active set $\mathcal{I}_k$ is determined for stage $k$ and the semantic context embedding $L_k$ has been obtained, the LLM returns a mutation matrix $M_k^{(S_k)}$ where each row defines a probability distribution as specified in Eq.~\eqref{eq:mutation-rowstochastic}.
+\[
+M_k^{(S_k)}
+= \big[ M_{sj}^{(S_k)}(L_k) \big]_{s,j\in\mathcal{I}_k},
+\]
+
+
+\begin{equation}
+M_{sj}^{(S_k)}(L_k) \ge 0,
+\qquad
+\sum_{j\in\mathcal{I}_k} M_{sj}^{(S_k)}(L_k) = 1,
+\qquad s\in\mathcal{I}_k.
+\label{eq:mutation-rowstochastic}
+\end{equation}
+The entry $M_{sj}^{(S_k)}(L_k)$ represents the probability that a defender individual currently using strategy $G_{Ds}$ switches to strategy $G_{Dj}$ in the next evolutionary update, given the current state $S_k$ and context $L_k$.
+Applying the mutation operator to the selection distribution $\tilde q(k)$ yields the mutated distribution in Eq.~\eqref{eq:q-mut}. The final defender distribution is then updated using a learning rate $\eta$ as proposed in Eq.~\eqref{eq:q-update}. When $M_k^{(S_k)}$ is the identity matrix and $\lambda = 0$, this update reduces to the standard replicator dynamics.
+
+\begin{equation}
+q_j^{\mathrm{mut}}(k)
+=
+\sum_{s\in\mathcal{A}_k}
+\tilde q_s(k)\,M^{(S_k)}_{sj}(L_k),
+\label{eq:q-mut}
+\end{equation}
+
+\begin{equation}
+q_j(k+1)
+=
+(1-\eta)\,q_j(k)
++
+\eta\,q_j^{\mathrm{mut}}(k).
+\label{eq:q-update}
+\end{equation}
+
+
+\subsection{Bounded Controllability}
+\label{subsec:bounded-controllability}
+
+A practical requirement for LLM driven strategy generation is bounded controllability that prevents the LLM from causing abrupt probability shifts in the defender's mixed strategy, and growing the active strategy set without bound because LLM may expand, and mutate defender strategies, but any resulting policy update must remain implementable under operational budgets, and service quality constraints.
+
+% At state $S_k$, each defender strategy is parameterized by $\theta=(c^{*},a_r,h,\ell,\kappa,\sigma,\delta^{\text{decoy}},\varphi)$.
+% We proposed a state dependent feasible set $\Omega(S_k)$ that encodes both component wise parameter limits and system level budget constraints through Eq.\eqref{eq:Omega} that $\underline{\theta}$ and $\overline{\theta}$ impose per parameter limits, while $\overline{DC}$ and $\overline{NC}$ bound total defense overhead and negative service impact. This ensures that any strategy deployed by the controller respects the physical and administrative constraints of the edge-cloud system.
+% \begin{align}
+% \Omega(S_k)
+% =
+% \Big\{
+% \theta:
+% \underline{\theta}\le \theta \le \overline{\theta},\;
+% DC(\theta;S_k)\le \overline{DC}, \notag\\
+% NC(\theta;S_k)\le \overline{NC},\;
+% a_r(\theta)\le \overline{a}_r,\;
+% c^{*}(\theta)\le \overline{c}^{*}
+% \Big\}.
+% \label{eq:Omega}
+% \end{align}
+
+Since LLM proposes a macro policy $\sigma_D^{\mathrm{LLM}}(\cdot\mid\mathcal{H}_k,x_k)$ which is blended with the evolutionary distribution $q(k)$ (Eq.~\eqref{eq:qbar}) to avoid abrupt, and potentially unstable jumps due to noisy LLM outputs, we bound the size of the LLM induced change on the active simplex. We enforce the trust region constraint through Eq.\eqref{eq:trust-q} that $\Delta q^{\mathrm{LLM}}(k)=\sigma_D^{\mathrm{LLM}}(\cdot\mid\mathcal{H}_k,x_k)-q(k)$, for a small $\epsilon_q>0$, which limits the probability value that can be reassigned in a single step.
+
+\begin{equation}
+\big\|\Delta q^{\mathrm{LLM}}(k)\big\|_{1}\le \epsilon_q,
+\label{eq:trust-q}
+\end{equation}
+
+% \paragraph{Explicit meaning of promotion and demotion under an active-set budget.}
+In addition, to prevent uncontrolled growth of the active library, we impose a hard budget $B_{\mathrm{act}}$ where $\big|\mathcal{I}_k\big|\le B_{\mathrm{act}}$. In implementation, $\mathcal{T}_{\mathcal{I}}$ promotes at most one strategy per trigger and demotes at most one per trigger, so that library changes remain audit-able and do not destabilize the evolutionary update.
+By having this budget, we define promotion as moving one strategy from the pool into the active set, and and demotion as moving one low utility strategy from the active set back to the pool.
+
+
+% Collecting the above constraints, we represent the defender update as a constrained operator. At stage $k$, the LLM produces $\Pi^{\mathrm{LLM}}(\mathcal{H}_k,x_k)=\big(L_k,\sigma_D^{\mathrm{LLM}}(\cdot\mid\mathcal{H}_k,x_k), M_k^{(S_k)}\big)$,
+% but its influence is applied only through a bounded transformation $\mathcal{T}$ that is represented in Eq.\eqref{eq:controllable-operator} to preserve feasibility, enforce the active set budget, and stabilizes probability updates. In this equation, $\mathcal{T}_q$ applies the replicator mutator update under the feasible constraint, and also $\mathcal{T}_{\mathcal{I}}$ applies promotion or demotion decisions while enforcing $|\mathcal{I}_{k+1}|\le B_{\mathrm{act}}$.
+
+% \begin{equation}
+% (q(k+1),\mathcal{I}_{k+1})
+% =
+% \mathcal{T}
+% \Big(q(k),\mathcal{I}_k,\Pi^{\mathrm{LLM}}(\mathcal{H}_k,x_k)\Big)
+% :=
+% \Big(\mathcal{T}_q(\cdot),\ \mathcal{T}_{\mathcal{I}}(\cdot)\Big).
+% \label{eq:controllable-operator}
+% \end{equation} 
+
+\section{Evaluation}
+\label{analysys-edgecloud}
+
+This section evaluates the proposed LLM-MTD model from two complementary perspectives. First, we evaluate the full analytical LLM-MTD simulator on the edge-cloud system model described in Section~\ref{sec:systemmodel}. The simulation has active and pool defender strategy library, and evolutionary updates over long training episodes. Second, we evaluate a live edge-cloud emulation built on Mininet topology \cite{FINISTRELLA2025102312}, Open vSwitch, Ryu \cite{ryu_sdn_framework}, MulVAL \cite{Risksense}, and Caldera \cite{mitre_caldera}. The emulation has a more constrained attacker and defender action space because only strategies that can be executed through the current controller and scenario registry are allowed. Together, these two evaluations allow us to study both the theoretical behavior of LLM-MTD and its practical behavior under executable network-control constraints.
+
+\subsection{Implementation Details}
+\label{sec:implementation}
+
+\subsubsection{Analytical LLM-MTD Simulation Implementation}
+\label{subsec:simulation_implementation}
+
+First, we describe how the analytical LLM-MTD model is implemented and how the LLM integration is used by LLM-MTD. As mentioned in Section~\ref{sec:systemmodel}, the analytical deployment has four layers, a sensor layer including CCTV, general sensors, and medical sensors, an edge layer with interconnected sub services, a control layer with an SDN controller that enforces MTD policies, and a cloud layer for storage and data processing.
+
+The simulator represents the deployment as a graph with $Z$ nodes and an adjacency matrix $R_e(t)\in\{0,1\}^{Z\times Z}$ (Eq.~\eqref{eq:cij-unified}), which represent the connectivity and reachability. Node availability is modeled by $b_i(t)\in\{0,1\}$ (Eq.~\eqref{eq:bi-unified}), so lateral movement is only feasible along active edges $c_{ij}(t)=r_{ij}(t)b_i(t)b_j(t)$ (Eq.~\eqref{eq:cij-unified}). We analyze two attack entry paths, first one is \texttt{Sensor\_layer} entry (Attack Path~1) which attacker initials its foothold on a vulnerable sensor using weak credentials or outdated firmware, lateral move to the edge layer and privilege escalation, then pivot to the target host container. Second entry path is \texttt{cloud\_layer} entry (Attack Path~2) that attacker gets credential harvesting via phishing to log in to the cloud layer service and escalate inside the target service to reach critical data. 
+% This one also contains two states, where in $S_1$ the adversary obtains credentials, such as phishing or a rogue AP, and probes control services using $G_{A3}$, with opportunistic API abuse $G_{A1}$. 
+% Each entry path is decomposed into two security states $(S_1,S_2)$ and 
+% as described in the methodology (Fig.\ref{pic:attack_path}). 
+% Multi-hop propagation pressure is quantified by the attenuated path-sum coefficients $\xi_z$ (Eq.~\eqref{eq:xim-unified}) with horizon $z_{\max}=3$ and attenuation $\gamma=0.6$. 
+We use horizon $z_{\max}=3$ and attenuation coefficients $\gamma=0.6$  to compute a scalar lateral spread indicator that aggregates up to $z_{\max}$ as denoted in Eq.~\eqref{eq:xi-total-impl}, which enters the SAL and SAP pipeline as the discount factor in Eqs.~\eqref{eq:SAL-unified}--\eqref{eq:SAP}. 
+% A larger value of $\xi_{\text{total}}$ means that the currently active topology and node availability enable stronger infection pathways.
+
+\begin{equation}
+\xi_{\text{total}}(S_k)
+=
+\sum_{z=1}^{z_{\max}}\xi_z(S_k),
+\qquad z_{\max}=3,\ \gamma=0.6.
+\label{eq:xi-total-impl}
+\end{equation}
+
+The defender strategy space library $G_D=\{G_{D1},\dots,G_{D8}\}$, where each strategy is parameterized by Eq.~\eqref{eq:theta-D}. Defense success drives by $\beta_y$ (Eq.~\eqref{eq:beta-unified}), the attack success probability $\theta_{xy}$ (Eq.~\eqref{eq:theta-unified}), and the cost components $ASSC,NC,AIC$ (Eqs.~\eqref{eq:DC}--\eqref{eq:NC}). Training begins with three active strategies $\{G_{D1},G_{D2},G_{D3}\}$ and the remaining strategies in the dormant pool. SAL is the expected CIA loss scaled by resource criticality and lateral-spread (Eq.~\eqref{eq:SAL-unified}). 
+% The $R(C_x)$ and the resource significance $C_r$ are assigned per layer, so that compromise of the VM produces the largest contribution to SAL.
+
+At each step $k$, for each pair $(G_{Ai},G_{Dj})$, we compute the defense success $\beta_y(c^*,a_r,\pi)$, per-attribute attack success $\theta_{xy}=1-\lambda_x\beta_y$, expected loss SAL (Eq.~\eqref{eq:SAL-unified}), preserved value SAP (Eq.~\eqref{eq:SAP}), attacker cost $AC(G_{Ai})$ (Eq.~\eqref{eq:AC}) with weights $(w_T,w_H,w_K,w_R,w_D)$, defender cost $DC(G_{Dj})=ASSC+NC+AIC$ (Eq.~\eqref{eq:DC}), regulatory penalty $G_p=\beta_{\text{reg}}\theta_{xy}$ (Eq.~\eqref{eq:G}), incentive term $R_\alpha=\alpha_I I$ (Eq.~\eqref{eq:R}), and stage utilities through Eq.~\eqref{eq:UaUd}.
+We implement bounded rationality by mapping expected payoffs to fitness using Eq.~\eqref{eq:fitness} with $\omega_A=0.7$ and $\omega_D=0.8$. The evolutionary learning rate is $\eta=0.25$ for the defender update, and the attacker has its own update rates. In addition, to prevent uncontrolled growth of the active defender strategy set, we enforce a hard budget $max_{active}=5$ and trigger pool promotion every $promote_{every}=6$ episodes. 
+% When a dormant strategy is promoted into the active set, it is injected with a small initial value $q_{new_{init}}=0.01$ to avoid destabilizing the simplex dynamics.
+
+\begin{table}[t]
+\centering
+\caption{Attacker classes used for robustness evaluation (A1--A4).}
+\label{tab:attacker-classes}
+\scalebox{0.92}{\begin{tabular}{lccccc}
+\hline
+Class & $\pi$ & $\omega_A$ & $\rho_A$ & $\tau^{A}_{\mathrm{BR}}$ & $C_{\mathrm{switch}}$ \\
+\hline
+A1 & 0.80 & 0.70 & 0.20 & 3.0 & 1.0 \\
+A2 & 0.70 & 0.60 & 0.10 & 4.0 & 1.5 \\
+A3 & 0.90 & 0.90 & 0.40 & 2.5 & 0.5 \\
+A4 & 0.85 & 0.80 & 0.50 & 2.0 & 0.8 \\
+\hline
+\end{tabular}}
+\end{table}
+
+We mark a strategy for demotion if its probability value stays below $demote_{q_{min}}=0.05$ 
+% for $demote_{patience}=4$ consecutive episodes, 
+or if defender cost exceeds $DC_{\max}=9.0$. These conditions implement a practical bounded-controllability constraint. We evaluate the same defender against multiple attacker classes.
+% , each representing a distinct adversary regime under the same strategy set. 
+Each class $A_i$ is parameterized by $\Theta_{A_i}=(\pi,\omega_A,\rho_A,\tau^{A}_{\mathrm{BR}},C_{\mathrm{switch}})$ (Table~\ref{tab:attacker-classes}). The capability $\pi$ directly affects $\beta_y$ (Eq.~\eqref{eq:beta-unified}), changing the probability success $\theta_{xy}$ and the expected loss $SAL$. Bounded rationality $\omega_A$ controls how strongly the attacker reacts to payoffs (Eq.~\eqref{eq:fitness}). 
+% The inverse temperature $\tau^{A}_{\mathrm{BR}}$ controls how concentrated the attacker is on high-utility strategies, and $C_{\mathrm{switch}}$ is an explicit penalty added to attacker cost when changing strategies or attack paths, modeling operational friction.
+
+The integrated LLM model is queried through an Ollama endpoint~\cite{Lin2025JOSS}. The primary experimental results reported in this paper use Llama3.2 for macro decisions. To assess the sensitivity of LLM model, we additionally run the same pipeline with GPT~\cite{gpt4o} by swapping the macro model while keeping the simulator and all non-LLM hyperparameters fixed. All of our implementation code is available in this link \href{https://anonymous.4open.science/r/LLM\_MTD-8B5A/README.md}{https://anonymous.4open.science/r/LLM\_MTD-8B5A/README.md}.
+
+\subsubsection{Live Edge-Cloud Emulation Implementation}
+\label{subsec:emulation_implementation}
+
+In addition to the analytical simulator, we implemented a live emulation to examine whether the proposed LLM-MTD decision logic can be connected to an executable edge-cloud system. emulation  integrates MulVAL for attack-path context and Caldera for dispatching selected attack workflows. This emulation is intentionally more constrained than the analytical simulator. The analytical simulator can evaluate a larger defender library and a broader game space, whereas the emulation only exposes attacker and defender actions that can be implemented through the available scenario registry, Caldera bridge, cloud-policy endpoint, and Ryu controller.
+
+As presented in Table~\ref{tab:env_summary_new}, the emulated deployment consists of six resource groups, $10$ sensor nodes, $3$ edge gateways, $11$ edge worker VMs, $3$ standard cloud services, $2$ heavier cloud services, and a Ryu controller. This configuration captures the heterogeneity of edge-cloud infrastructures. Sensor nodes are resource-constrained telemetry sources, gateways serve as first-hop forwarding and policy-enforcement points, and edge nodes perform service-side processing. Moreover, the emulated system utilizes different resource profiles. Sensor nodes are allocated $0.2$ CPU and $128$\,MB memory, edge gateways $1.0$ CPU and $512$\,MB, edge workers $0.5$ CPU and $256$\,MB, standard cloud services $1.0$ CPU and $512$\,MB, and the heavier cloud services (cloud\_db and cloud\_policy) $2.0$ CPU and $1$\,GB.
+
+\begin{table*}[t]
+\centering
+\caption{Condensed summary of the emulated environment.}
+\label{tab:env_summary_new}
+\begin{tabular}{p{3.0cm}p{1.4cm}p{7.0cm}}
+\toprule
+Component & Count & Role \\
+\midrule
+Sensor nodes & 10 & Constrained telemetry sources and initial attacker footholds \\
+Edge gateways & 3 & First-hop forwarding, queueing, and policy enforcement \\
+Edge workers & 11 & Service-side processing and attack progression before cloud reachability \\
+Standard cloud services & 3 & Metrics, logging, and object workflow services \\
+Heavy cloud services & 2 & cloud\_db and cloud\_policy \\
+Ryu controller & 1 & Host-resident MTD control plane and REST action endpoint \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We defined three attack scenarios, the main scenario used in the reported emulation comparison is \texttt{sen4\_edge2\_clouddb}, whose attack path is sensor layer $\rightarrow$ edge gateway $\rightarrow$ edge VM $\rightarrow$ cloud database (\texttt{cloud\_db}). The scenario models the path
+\[
+\texttt{sen4}\rightarrow \texttt{edge2\_gw}\rightarrow \texttt{edge2\_vm\_s4}\rightarrow \texttt{cloud\_db}.
+\]
+The \texttt{sen6\_edge3\_clouddb} scenario models a dual-homed sensor path toward the same protected cloud asset, and the \texttt{edge2\_gateway\_clouddb} scenario models gateway-originating service abuse on the path to \texttt{cloud\_db}.
+
+MulVAL derives the attacker path structure based on the attack scenario, while Caldera dispatches the selected attacker workflow. Under the emulated LLM-MTD setting, the attacker side remains unchanged from the evolutionary game loop, whereas the defender side is selected by the LLM from the strategy set. In the current emulation, the active attacker space is limited to the scenario compatible attacker strategies. Similarly, the active defender set is limited to executable actions such as \texttt{D0\_observe}, \texttt{D1\_quarantine\_sen4}, \texttt{D2\_rate\_limit\_sen4}, \texttt{D3\_isolate\_edge2\_gw\_for\_sen4}, and \texttt{D4\_isolate\_edge2\_vm\_s4}. These actions are narrower than the analytical defender library, but they are directly executable through the Ryu controller and therefore provide a practical deployment oriented validation of the LLM-MTD decision path. The LLM-MTD evaluation layer sits above the emulator. At each stage, it reads the live system state, controller state, attack context, MTD status, and scenario metadata. It then builds a compact defender selection prompt, asks the LLM to rank the currently active defender candidates, validates the returned strategy identifier, applies safety constraints, and translates the final accepted defender action into a Ryu-compatible control intent. Moreover, since the defeder strategy space is limited in the emulation, the LLM does not perform the full macro-distribution generation, library-pool expansion, or mutation-matrix design used in the analytical simulator. These three roles require a larger abstract defender library, repeated long-horizon evolutionary updates, and safe promotion of non-active strategies, whereas the current emulation exposes only a small set of already implemented and controller-safe actions. 
+% The selected defense is then sent to the control plane, and the post stage state is collected after an observation delay. This design ensures that the LLM does not directly manipulate the network. 
+% Instead, the LLM acts as a candidate-ranking and strategy-selection reasoner, while the actual enforcement remains under the cloud-policy/Ryu execution path.
+
+% In the live emulation, the strategy space is intentionally narrower than the analytical simulator because only actions that can be mapped to Caldera workflows and Ryu-enforceable controller commands are executable. The attacker strategy space is limited to scenario-compatible attack workflows, including \texttt{A2\_sensor\_http\_abuse\_sen4}, which emulates sensor-originated HTTP abuse from \texttt{sen4}, and \texttt{A6\_sen4\_edge\_to\_cloud\_probe}, which probes the progression path from the sensor through the edge layer toward the cloud asset. The defender strategy space is limited to executable MTD actions, including \texttt{D0\_observe}, \texttt{D1\_quarantine\_sen4}, \texttt{D2\_rate\_limit\_sen4}, \texttt{D3\_isolate\_edge2\_gw\_for\_sen4}, and \texttt{D4\_isolate\_edge2\_vm\_s4}. 
+% Instead, the LLM is used as an executable candidate-ranking defender: it reads the live state, ranks the currently active defender actions, selects one valid strategy identifier, and the evaluation layer translates the selected action into a Ryu-compatible mitigation command. This design preserves safety and deployability in the live testbed while still validating the practical role of the LLM as a context-aware defender decision-maker.
+
+\subsection{Simulation Results}
+\label{sec:results}
+
+In this section, we first visualize the LLM-MTD bounded-controllability controller, whose purpose is to prevent unbounded growth of the defender active strategy set that can destabilize evolutionary updates and inflate the action space over time. Fig.\ref{fig:active_pool_size_short} shows that the active library remains bounded through training and highlights that the active set may expand during the initial episodes as the controller admits a small number of promoted strategies, but it does not diverge into a narrow band. Our experimental results indicate that the active size stays close to its initial budget and increases only around promotion events, while the pool size drops, which indicating a interaction between the active and pool libraries. As it is demonstrated in Fig.\ref{fig:active_pool_size_short} the values can appear non-integer because we report the effective active or pool sizes rather than the raw set cardinalities, which means when strategies have fractional evolutionary weights $q_j(k)$, the effective size can be computed as a continuous measure.
+% , which yields a continuous trajectory even though the underlying active/pool sets are discrete.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=0.45\linewidth,
+    % title={Active and pool size},
+    xlabel={episode},
+    ylabel={size},
+    grid=both,
+    grid style=dashed,
+    legend style={at={(0.98,0.2)}, anchor=south east},
+    xmin=1, xmax=100,
+    ymin=2.9, ymax=5.05,
+]
+    % active
+    \addplot+[thick, mark=none]
+        table[col sep=comma, x=episode_k, y=active_size]
+        {pics/data_active_pool_size.csv};
+    \addlegendentry{active}
+
+    % pool
+    \addplot+[thick, mark=none]
+        table[col sep=comma, x=episode_k, y=pool_size]
+        {pics/data_active_pool_size.csv};
+    \addlegendentry{pool}
+\end{axis}
+\end{tikzpicture}
+\vskip -1\baselineskip
+
+\caption{Evolution of defender active-set size and pool size over episodes.}
+\label{fig:active_pool_size_short}
+\end{figure}
+
+
+Next, we analyze the defender evolving strategy mixture through Fig.\ref{fig:defender_barq_trends}, which reports $\bar q(k)$, indicating the effective mixture after blending evolutionary shares with the LLM macro policy. This plot shows a consistent ranking among the initially active strategies in which $G_{D2}$ increases and becomes dominant, $G_{D1}$ remains competitive, and $G_{D3}$ gradually decreases but retains a nontrivial probability value. The observed dominance of $G_{D2}$ is consistent with the security pipeline, where coordinated IP and protocol hopping most strongly reduces attack success probability by increasing defense success $\beta_y(c^{*},a_r,\pi_i)$, which then reduces $\theta_{xy}$ and suppresses SAL. However, because $G_{D2}$ has higher $NC$ than $G_{D1}$, the equilibrium remains mixed rather than pure. 
+% The defender maintains a stable blend where $G_{D1}$ and $G_{D3}$ hedge service quality and timing unpredictability against different attacker conditions.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=0.45\linewidth,
+    xlabel={episode},
+    ylabel={$\bar q$},
+    xmin=1, xmax=100,
+    ymin=0, ymax=0.40,
+    grid=both,
+    grid style=dashed,
+    legend style={at={(0.98,0.02)}, anchor=south east, font=\small},
+    legend columns=2,
+    legend cell align=left
+]
+\addplot[
+	color=red!100!black, thick]
+	table  [x=episode_k, y=GD1, col sep=comma] {pics/data_defender_barq_trends.csv};
+    
+\addplot[ color=green!100!black, thick]
+	table [x=episode_k, y=GD2, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+\addplot[ color=black!80!black, thick]
+	table [x=episode_k, y=GD3, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+\addplot[ color=purple!80!black, thick]
+	table [x=episode_k, y=GD4, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+\addplot[ color=orange!80!black, thick]
+	table [x=episode_k, y=GD5, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+\addplot[ color=brown!80!black, thick] 
+	table [x=episode_k, y=GD6, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+\addplot[ color=blue!80!black, thick]
+	table [x=episode_k, y=GD7, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+\legend{GD1,GD2,GD3,GD4,GD5,GD6,GD7}
+\end{axis}
+\end{tikzpicture}
+\vskip -1\baselineskip
+
+\caption{LLM-modulated defender mixture $\bar q$ over active strategies across episodes.}
+\label{fig:defender_barq_trends}
+\end{figure}
+
+In real world scenarios, attacker is not static and it should adapt both strategies and entry paths. Fig.\ref{fig:attacker_strategy_trends} shows that the attacker distribution changes substantially over training. The $G_{A1}$ probability increases from an initially uniform state to become dominant, while $G_{A2}$ and $G_{A3}$ decay. Moreover, the attack entry path mixture changes, and $P_2$ becomes slightly larger than $P_1$, consistent with a rational shift away from heavily reconfigured edge points.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=0.45\linewidth,
+    xlabel={episode},
+    ylabel={probability},
+    xmin=1, xmax=100,
+    ymin=0, ymax=0.9,
+    grid=both,
+    grid style=dashed,
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\small},
+    legend cell align=left
+]
+\addplot[
+	color=red!100!black, thick] table [x=episode_k, y=p_GA1, col sep=comma] {pics/data_attacker_strategy_trends.csv};
+\addplot[
+	color=black!100!black, thick] table [x=episode_k, y=p_GA2, col sep=comma] {pics/data_attacker_strategy_trends.csv};
+\addplot[
+	color=blue!100!black, thick] table [x=episode_k, y=p_GA3, col sep=comma] {pics/data_attacker_strategy_trends.csv};
+\addplot[
+	color=green!100!black, thick] table [x=episode_k, y=s_P1,  col sep=comma] {pics/data_attacker_strategy_trends.csv};
+\addplot[
+	color=yellow!100!black, thick] table [x=episode_k, y=s_P2,  col sep=comma] {pics/data_attacker_strategy_trends.csv};
+
+\legend{$p_{GA1}$,$p_{GA2}$,$p_{GA3}$,${P1}$,${P2}$}
+\end{axis}
+\end{tikzpicture}
+\vskip -1\baselineskip
+
+\caption{Attacker mixed-strategy probabilities and attack-path selection trends over training episodes.}
+\label{fig:attacker_strategy_trends}
+\end{figure}
+% Keep your existing Fig.\ref{fig:attacker_strategy_trends} block here unchanged.
+% \vspace{-5pt}
+Fig.\ref{fig:security_payoffs_main_SAL} reports SAL and SAP, and Fig.\ref{fig:security_payoffs_main_UD} reports the corresponding utilities $U_A$ and $U_D$. Across these two figures, SAL remains bounded and defender utility is stable. The attacker utility, although negative under the plotted normalization, tends upward, reflecting the attacker's adaptation toward lower-cost strategies. The defender maintains relatively stable performance despite attacker adaptation, indicating that the LLM-guided controller does not overfit to early attacker behaviors.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=0.45\linewidth,
+    xlabel={episode},
+    ylabel={value},
+    xmin=1, xmax=100,
+    grid style=dashed,
+    grid=both,
+    legend style={at={(0.98,0.02)}, anchor=south east, font=\small},
+    legend columns=2,
+    legend cell align=left
+]
+\addplot [
+	color=orange!100!black, thick] table[x=episode_k, y=SAL_mean, col sep=comma]{pics/data_security_payoff.csv};
+\addplot [
+	color=blue!100!black, thick] table[x=episode_k, y=SAP_mean, col sep=comma]{pics/data_security_payoff.csv};
+\legend{SAL,SAP}
+\end{axis}
+\end{tikzpicture}
+\vskip -1\baselineskip
+
+\caption{SAL and SAP traces across training.}
+\label{fig:security_payoffs_main_SAL}
+\end{figure}
+% \vspace{-}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=0.45\linewidth,
+    xlabel={episode},
+    ylabel={value},
+    xmin=1, xmax=100,
+    grid style=dashed,
+    grid=both,
+    legend style={at={(0.98,0.02)}, anchor=south east, font=\small},
+    legend columns=2,
+    legend cell align=left
+]
+
+
+\addplot [
+	color=green!100!black, thick] table[x=episode_k, y=UA_mean, col sep=comma]{pics/data_security_payoff.csv};
+
+
+\addplot [
+	color=red!100!black, thick] table[x=episode_k, y=UD_mean, col sep=comma]{pics/data_security_payoff.csv};
+
+\legend{$U_A$,$U_D$}
+\end{axis}
+\end{tikzpicture}
+\vskip -1\baselineskip
+
+\caption{Attacker utility $U_A$, and defender utility $U_D$ traces across training.}
+\label{fig:security_payoffs_main_UD}
+\end{figure}
+% Keep your existing Fig.\ref{fig:security_payoffs_main_UD} block here unchanged.
+Moreover, Fig.\ref{fig:security_xi_payoffs} reports $\xi_{\text{total}}$ alongside the mean attacker and defender payoffs, which are calculated through Eq.~\eqref{eq:EA-mean} and Eq.~\eqref{eq:ED-mean}.
+\begin{align}
+EA_{\text{mean}}(k)
+&=
+\mathbb{E}_{i\sim p(k),\, j\sim \bar q(k)}
+\big[U_A(G_{Ai},G_{Dj};S_k)\big]
+= \notag \\ &\sum_{i=1}^{m}\sum_{j\in\mathcal{A}_k}
+p_i(k)\,\bar q_j(k)\,a_{ij}(S_k),
+\label{eq:EA-mean}\\
+ED_{\text{mean}}(k)
+&= \mathbb{E}_{i\sim p(k),\, j\sim \bar q(k)}
+\big[U_D(G_{Ai},G_{Dj};S_k)\big]
+= \notag \\ &
+\sum_{i=1}^{m}\sum_{j\in\mathcal{A}_k}
+p_i(k)\,\bar q_j(k)\,b_{ij}(S_k).
+\label{eq:ED-mean}
+\end{align}
+Thus, $EA_{\text{mean}}$ and $ED_{\text{mean}}$ are the episode mean payoffs obtained by averaging the stage utilities over the attacker distribution and the effective defender distribution, providing a scalar of how favorable the current strategic mixture is for each side. The observation represents that $\xi_{\text{total}}$ remains mostly low with occasional spikes. These spikes correspond to transient periods where the attacker's entry path choice temporarily increases lateral opportunities, but the system rapidly returns to baseline, consistent with an effective MTD reconfiguration process.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=0.45\linewidth,
+    grid=both,
+    xlabel={episode},
+    ylabel={value},
+    % title={Security and payoffs},
+    xmin=1, xmax=500,
+    ymin=-17, ymax=8,
+    legend style={at={(0.02,0.98)}, anchor=north west, 
+    font=\small},
+    legend cell align=left
+    % draw=none, fill=none},
+]
+\addplot [
+	color=red!100!black, thick] table[x=episode, y=xi_total, col sep=comma]{pics/data_fig_security_payoff.csv};
+\addlegendentry{$\xi_{\text{total}}$}
+\addplot [
+	color=blue!100!black, thick] table[x=episode, y=EA_payoff_mean, col sep=comma]{pics/data_fig_security_payoff.csv};
+\addlegendentry{$EA_{\text{mean}}$}
+\addplot [
+	color=green!100!black, thick] table[x=episode, y=ED_payoff_mean, col sep=comma]{pics/data_fig_security_payoff.csv};
+\addlegendentry{$ED_{\text{mean}}$}
+\end{axis}
+\end{tikzpicture}
+\vskip -1\baselineskip
+
+\caption{Lateral-spread indicator $\xi_{\text{total}}$ and mean attacker/defender payoffs over training.}
+\label{fig:security_xi_payoffs}
+\end{figure}
+
+% Keep your existing Fig.\ref{fig:security_xi_payoffs} block here unchanged.
+
+From the attacker perspective, the costs are plotted in Fig.\ref{fig:costs_combined}. The attacker cost exhibits higher variance and periodic peaks. This reflects that as the defender activates more disruptive configurations, the attacker's effort components increase temporarily, even if the evolutionary best response remains $G_{A1}$.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=0.45\linewidth,
+    grid=both,
+    xlabel={episode},
+    ylabel={cost},
+    % title={Costs},
+    xmin=1, xmax=500,
+    ymin=0, ymax=19,
+    legend style={at={(0.98,0.98)}, anchor=north east, 
+    font=\small},
+    legend cell align=left
+    % draw=none, fill=none},
+]
+\addplot[
+	color=orange!100!black, thick] table[x=episode, y=DC_ASSC, col sep=comma]{pics/data_fig_costs.csv};
+\addlegendentry{$ASSC$}
+\addplot[
+	color=black!100!black, thick] table[x=episode, y=DC_NC, col sep=comma]{pics/data_fig_costs.csv};
+\addlegendentry{$NC$}
+\addplot[
+	color=green!100!black, thick] table[x=episode, y=DC_AIC, col sep=comma]{pics/data_fig_costs.csv};
+\addlegendentry{$AIC$}
+\addplot[
+	color=red!100!black, thick] table[x=episode, y=AC_total, col sep=comma]{pics/data_fig_costs.csv};
+\addlegendentry{$AC$}
+% \legend{$ASSC$,$NC$,$AIC$,$AC$}
+\end{axis}
+\end{tikzpicture}
+\vskip -1\baselineskip
+
+\caption{Defender cost components and attacker cost across training.}
+\label{fig:costs_combined}
+\end{figure}
+% Keep your existing Fig.\ref{fig:costs_combined} block here unchanged.
+\begin{table}[t]
+\centering
+\caption{Compare $AC$ and $SAL$ over training episodes.}
+\label{tab:ac_sal_numeric}
+\scalebox{0.92}{\begin{tabular}{lccc}
+\hline
+Episodes & $\mathbb{E}[AC]$ & $\mathbb{E}[SAL]$ & $\mathrm{P95}(SAL)$ \\
+\hline
+ 1--10   & 13.68$\pm$0.27 & 1.395$\pm$0.090 & 1.520 \\
+ 50--60  & 12.16$\pm$0.14 & 1.507$\pm$0.069 & 1.607 \\
+ 91--100 & 11.96$\pm$0.16 & 1.506$\pm$0.135 & 1.660 \\
+\hline
+\end{tabular}}
+\end{table}
+We evaluate the defender against multiple attacker classes and summarize the resulting impact using the cumulative loss metric $SAL_{\mathrm{cum}}$ (Fig.\ref{fig:robustness_boxplots}). We use $SAL_{\mathrm{cum}}=\sum_t SAL_t$, where $SAL_t$ represents the per-episode SAL. This robustness metric measures the defender's total loss for a given attacker setup and can reveal rare spikes that average values may hide. Fig.\ref{fig:robustness_boxplots} shows that the defender maintains broadly similar SAL ranges across attacker classes, with medians clustered in a relatively narrow band and limited spread. The green dashed line indicates the aggregate worst case level across attacker classes. While some classes induce heavier tails, the bulk of the distribution remains controlled and supports the claim that LLM-MTD learns a robust mixed defense. 
+% These results indicate that LLM-MTD maintains bounded cumulative risk across heterogeneous attacker capabilities rather than overfitting to a single attacker model.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=0.45\linewidth,
+    grid=both,
+    ylabel={$SAL_{cum}$},
+    xlabel={Attacker Class},
+    boxplot/draw direction=y,
+    xtick={1,2,3,4},
+    xticklabels={A1, A2, A3, A4},
+    % grid=major,
+    ymin=45, ymax=90,
+    % title={Robustness Analysis},
+]
+
+    % Attacker A1
+    \addplot+[
+        boxplot prepared={
+            draw position=1,
+            lower whisker=55.20, lower quartile=60.36,
+            median=63.58, upper quartile=65.54,
+            upper whisker=73.28,
+        },
+    ] coordinates {};
+
+    % Attacker A2
+    \addplot+[
+        boxplot prepared={
+            draw position=2,
+            lower whisker=52.87, lower quartile=57.15,
+            median=64.62, upper quartile=68.36,
+            upper whisker=77.27,
+        },
+    ] coordinates {};
+
+    % Attacker A3
+    \addplot+[
+        boxplot prepared={
+            draw position=3,
+            lower whisker=54.89, lower quartile=57.48,
+            median=60.18, upper quartile=63.07,
+            upper whisker=70.85,
+        },
+    ] coordinates {};
+
+    % Attacker A4
+    \addplot+[
+        boxplot prepared={
+            draw position=4,
+            lower whisker=53.23, lower quartile=59.23,
+            median=62.68, upper quartile=68.35,
+            upper whisker=74.49,
+        },
+    ] coordinates {};
+
+    \addplot[green, dashed, thick, domain=0.5:4.5] {71.80};
+
+\end{axis}
+\end{tikzpicture}
+\vskip -1\baselineskip
+
+\caption{Defender cost components and attacker cost across training. The green dashed line indicates the  worst case level across attacker classes.}
+  \label{fig:robustness_boxplots} %12,9
+\end{figure}
+% Keep your existing Fig.\ref{fig:robustness_boxplots} block here unchanged.
+Our experimental results indicate that the attacker's composite operational cost $AC(G_{Ai})$ decreases substantially during training, while realized SAL remains bounded rather than collapsing to zero. To keep the discussion compact and interpretable, we discuss three episode ranges, $1$--$10$ (initial adaptation), $50$--$60$ (mid-training), and $91$--$100$ (near convergence). The omitted middle episodes follow a smooth transition between these regimes and do not change the main conclusions. As shown numerically in Table~\ref{tab:ac_sal_numeric}, the mean attacker cost drops from $13.68\pm0.27$ in episodes $1$--$10$ to $11.96\pm0.16$ in episodes $91$--$100$, consistent with the attacker shifting probability value toward cheaper strategies under the evolving LLM-MTD configuration. Moreover, $\mathbb{E}[SAL]$ stays within a narrow band, from $1.395\pm0.090$ to $1.506\pm0.135$, and the high-end tail measured by $\mathrm{P95}(SAL)$ remains bounded. These results show that the attacker reduces effort as it adapts, but the defender prevents runaway increases in realized mission loss.
+
+% Also, Fig.\ref{fig:plot_attacker_cost_vs_sal_scatter} provides an episode chart of SAL versus AC, with a fitted linear trend line whose slope is negative. This figure indicates an inverse relationship: higher attacker cost tends to correspond to lower SAL, whereas lower-cost episodes tend to achieve higher SAL. In the context of attacker utility $U_A$, such a relationship implies that the attacker is not simply spending more to win. Instead, the adaptation pressure is steering it toward strategies that deliver comparatively higher impact at lower operational burden. From a defender perspective, this plot indicates two hypotheses: one is that the attacker is getting cheaper because the defense is strong, and the second is that the attacker is getting cheaper because it found a more efficient strategy under MTD.
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     xlabel={AC},
+%     ylabel={$SAL$},
+%     grid=both,
+%     legend style={at={(0.98,0.98)}, anchor=north east, font=\small},
+%     legend cell align=left, % <--- THE MISSING COMMA WAS HERE  
+%     scatter/use mapped color={draw=blue, fill=blue!50},
+% ]
+%     % Scatter plot of the raw data points
+%     \addplot[
+%         only marks,
+%         mark=*,
+%         mark size=1pt,
+%         opacity=0.5,
+%         blue
+%     ] table[x=AC, y=SAL, col sep=comma]{pics/attacker_cost_vs_sal_data.csv};
+%     \addlegendentry{Data points}
+
+%     % Linear regression line
+%     \addplot[
+%         color=red,
+%         thick,
+%         no marks
+%     ] table[
+%         x=AC, 
+%         y={create col/linear regression={y=SAL}}, 
+%         col sep=comma
+%     ]{pics/attacker_cost_vs_sal_data.csv};
+%     \addlegendentry{Linear fit}
+
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{Defender cost components and attacker cost across training.}
+% \label{fig:plot_attacker_cost_vs_sal_scatter}
+% \end{figure}
+% Keep your existing Fig.\ref{fig:plot_attacker_cost_vs_sal_scatter} block here unchanged.
+
+Furthermore, experimental analysis shows that in $32.25\%$ of episodes, $\bar q(k)=q(k)$, indicating no effective macro-level change from the LLM. When the LLM does contribute, the estimated blend weight is $\hat{\lambda}=0.2581\pm0.0640$. This means the LLM contributes about one-fourth of the average probability mass in $\bar q(k)$.
+
+Moreover, Table~\ref{tab:override_effect} isolates episodes where the LLM materially changes the defender strategy. The expected loss decreases from $SAL=1.486\pm0.022$ to $1.351\pm0.216$, with a reduction of $\Delta SAL=-0.135$, meaning that defender performance improves in these override episodes. Also, SAP increases from $-0.264\pm0.017$ to $-0.209\pm0.163$, and defender utility increases from $U_D=-4.983\pm0.019$ to $-4.823\pm0.213$. Symmetrically, attacker utility becomes substantially worse, dropping from $U_A=-1.045\pm0.155$ to $-2.857\pm1.034$, while attacker cost increases from $AC=12.409\pm0.155$ to $14.079\pm0.820$ ($\Delta AC=+1.670$). Defender cost slightly decreases on override episodes, suggesting that the LLM corrective interventions can simultaneously improve mission outcomes and avoid unnecessary defensive burden in the subset of episodes where the evolutionary controller would otherwise choose a less suitable action.
+
+\begin{table}[t]
+\centering
+\caption{Impact when the LLM overrides the evolutionary. Lower SAL is better, higher SAP and $U_D$ are better, more negative $U_A$ is worse for the attacker. Ov means Overrides and N.Ov means No Overrides.}
+\label{tab:override_effect}
+\scalebox{0.9}{\begin{tabular}{l c c c}
+\hline
+Metric & N.Ov($n=5955$) & Ov ($n=45$)  & $\Delta$ \\
+\hline
+$SAL$ & 1.486$\pm$0.022 & 1.351$\pm$0.216 & -0.135 \\
+$SAP$ & -0.264$\pm$0.017 & -0.209$\pm$0.163 & +0.055 \\
+$U_D$ & -4.983$\pm$0.019 & -4.823$\pm$0.213 & +0.160 \\
+$U_A$ & -1.045$\pm$0.155 & -2.857$\pm$1.034 & -1.812 \\
+$AC$ & 12.409$\pm$0.155 & 14.079$\pm$0.820 & +1.670 \\
+$DC$ & 4.721$\pm$0.014 & 4.608$\pm$0.152 & -0.113 \\
+\hline
+\end{tabular}}
+\end{table}
+
+\subsubsection{LLM Models Comparison}
+\label{sec:llm_backend_compare}
+
+To assess whether the proposed LLM-MTD controller is sensitive to the choice of LLM model, we repeated the configuration with GPT and compared it with the Llama model. Table~\ref{tab:llm_backend_compare} shows that both models converge to essentially the same security level and game outcomes. The steady-state SAL remains tightly matched (Llama: $1.558 \pm 0.917$ vs GPT: $1.558 \pm 0.915$), with identical tail behavior (P95 $\approx 3.330$). Similarly, the utility and costs of the defender are nearly unchanged, and the attacker's cost and utility are statistically indistinguishable. This indicates that swapping the LLM does not degrade operational outcomes.
+The most visible difference is runtime overhead. This table reports that GPT has higher macro-decision latency on average (Llama: $1.513$s vs GPT: $1.582$s; $\approx +4.6\%$), with a slightly heavier tail (P95: $3.449$s vs $3.510$s).
+
+\begin{table*}[t]
+\centering
+\footnotesize 
+\caption{LLM models comparison. Statistics are computed over the final 20 episodes aggregated across 3 scenarios, 4 attacker classes, and 5 stochastic trials. Lower is better ($\downarrow$) for SAL, $U_A$, $DC$, $\xi_z$, $\theta_{xy}$, higher is better ($\uparrow$) for $U_D$, $AC$, and $\beta_y$.}
+\label{tab:llm_backend_compare}
+\scalebox{1}{\begin{tabular}{lcccccc}
+\hline
+Metric & Llama3.2 (mean$\pm$std) & GPT (mean$\pm$std) & $\Delta$ & $\Delta(\%)$ & P95 Llama & P95 GPT\\
+\hline
+SAL ($\downarrow$) & 1.558 $\pm$ 0.917 & 1.558 $\pm$ 0.915 & -0.000 & -0.02\% & 3.330 & 3.330\\
+SAP ($\uparrow$) & -0.312 $\pm$ 0.745 & -0.311 $\pm$ 0.743 & +0.001 & -0.19\% & 0.453 & 0.453\\
+$U_D$ ($\uparrow$) & -5.033 $\pm$ 0.795 & -5.031 $\pm$ 0.795 & +0.002 & -0.04\% & -4.026 & -4.029\\
+$U_A$ ($\downarrow$) & -10.889 $\pm$ 1.598 & -10.889 $\pm$ 1.597 & -0.000 & +0.00\% & -8.554 & -8.554\\
+$DC$ ($\downarrow$) & 4.721 $\pm$ 0.327 & 4.720 $\pm$ 0.325 & -0.001 & -0.03\% & 5.078 & 5.078\\
+$AC$ ($\uparrow$) & 12.035 $\pm$ 1.290 & 12.035 $\pm$ 1.290 & +0.000 & +0.00\% & 14.950 & 14.950\\
+$\xi_z$ ($\downarrow$) & 1.566 $\pm$ 1.309 & 1.566 $\pm$ 1.306 & -0.001 & -0.04\% & 4.101 & 4.101\\
+$\theta_{xy}$ ($\downarrow$) & 0.823 $\pm$ 0.019 & 0.823 $\pm$ 0.019 & +0.000 & +0.00\% & 0.850 & 0.850\\
+$\beta_{y}$ ($\uparrow$) & 0.387 $\pm$ 0.011 & 0.387 $\pm$ 0.011 & +0.000 & +0.00\% & 0.413 & 0.413\\
+\hline
+\end{tabular}}
+\end{table*}
+
+% \begin{table}[t]
+% \centering
+% \caption{Empirical defender action mix (chosen $G_D$) in the final 20 episodes, aggregated across scenarios, attacker classes, and trials.}
+% \label{tab:defender_mix_llm_backends}
+% \scalebox{0.9}{\begin{tabular}{lccc}
+% \hline
+% Strategy & Llama3.2 (\%) & GPT (\%) & $\Delta$ (pp)\\
+% \hline
+% GD1 & 41.67 & 41.67 & +0.00\\
+% GD2 & 29.83 & 30.00 & +0.17\\
+% GD3 & 28.50 & 28.25 & -0.25\\
+% GD5 & 0.00 & 0.08 & +0.08\\
+% \hline
+% \end{tabular}}
+% \end{table}
+
+% At the end, Table~\ref{tab:defender_mix_llm_backends} summarizes the empirical defender action mix. Both models primarily select the same small subset of MTD strategies, with close frequencies for the dominant strategies. GPT exhibits a very small amount of additional exploration, but the magnitude is negligible ($0.08\%$ of actions), and it does not translate into measurable improvements in SAL, SAP, or utilities. These results indicate that the proposed LLM-MTD implementation is robust to LLM model replacement.
+
+\subsection{Live Emulation Results}
+\label{sec:emulation_results}
+
+The live emulation results complement the analytical simulation by testing whether the LLM-MTD decision path can be executed against a concrete emulated edge-cloud network. Unlike the analytical simulator, which uses a large defender strategy space and a larger attack-defense payoff space, the emulation is limited to the active strategies that can be mapped to Caldera attacker workflows and Ryu controller actions. Therefore, the emulation should not be interpreted as a replacement for the full simulator. Instead, it validates whether the proposed LLM-guided defender can read a live system state, rank available executable actions, and issue a concrete MTD command through the control plane.
+
+For the \texttt{sen4\_edge2\_clouddb} scenario, the evolutionary-game defender achieves an attack-success rate of $23.08\%$, a defense executed rate of $30.77\%$, and a defense-success rate of $15.38\%$, but no defense-effects-confirmed stages are recorded. In contrast, the LLM defender produces substantially more live defensive interventions, with a defense executed rate of $71.43\%$, a defense-confirmed rate of $71.43\%$, and a defense-effects-confirmed rate of $28.57\%$. The aggregate LLM quality metrics indicate that the LLM request-success rate and parse success rate both reach $100\%$, while the fallback rate is $0\%$. This means that, in the retained comparable stages, the LLM reliably produces executable structured decisions.
+
+\begin{table*}[t]
+\centering
+\caption{Main comparison derived from the chart-ready aggregate CSV summaries.}
+\label{tab:main_compare_chart}
+\begin{tabular}{lcccccc}
+\toprule
+Method & Attack success & Defense success & Defense confirmed & Flow rules & Apply time (ms) & Mean edge--cloud $\Delta$ latency (ms) \\
+\midrule
+Evolutionary game & 0.2308 & 0.1538 & 0.0000 & 5.0000 & 0.5848 & 0.6635 \\
+LLM defender  & 0.9231 & 0.0000 & 0.6154 & 12.3077 & 4.8679 & 1.0662 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The experimental results for comparison between evolutionary game defender and the LLM driven defender represent that evolutionary game achieves an attack-effect-success rate of $23.08\%$, a defense-success rate of $15.38\%$, and a defense-confirmed rate of $0\%$. In contrast, the LLM defender exhibits a substantially higher attack effect success rate of $92.31\%$, a defense success rate of $0\%$, and a defense-confirmed rate of $61.54\%$. These results show that the current LLM-driven policy produces more controller-confirmed interventions, but these interventions do not yet translate into stronger end-to-end containment. 
+% In other words, the LLM path is operationally active, but not yet strategically superior in terms of final attack suppression.
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=8pt,
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     % width=\columnwidth,
+%     % height=6cm,
+%     ymin=0, ymax=1,
+%     ylabel={Rate},
+%     symbolic x coords={Baseline game,LLM defender},
+%     xtick=data,
+%     xticklabel style={rotate=0, align=center},
+%     legend style={at={(0.5,1.02)}, anchor=south, legend columns=3},
+%     enlarge x limits=0.25,
+% ]
+% \addplot+[fill=gray!30] table[x=method_label,y=attack_effect_success,col sep=comma] {attack_defense_outcomes_by_method.csv};
+% \addplot+[fill=blue!20] table[x=method_label,y=defense_success,col sep=comma] {attack_defense_outcomes_by_method.csv};
+% \addplot+[fill=green!25] table[x=method_label,y=defense_confirmed,col sep=comma] {attack_defense_outcomes_by_method.csv};
+% \legend{Attack effect success,Defense success,Defense confirmed}
+% \end{axis}
+% \end{tikzpicture}
+% \caption{Aggregate attack and defense outcomes by method. The LLM defender triggers substantially more confirmed interventions, but does not yet improve final defense success.}
+% \label{fig:attack_defense_outcomes}
+% \end{figure}
+% Fig.\ref{fig:controller_overhead} shows that the 
+Furthermore, LLM defender is more active at the control plane and based on the experimental result, it installs $12.31$ flow rules per stage, compared with $5.00$ for the evolutionary game driven defender. 
+% The evolutionary model also uses a small number of meters ($0.38$ on average), whereas the LLM configuration does not rely on meters in the current runs. 
+Most importantly, the mean controller apply time increases from $0.58$\,ms under the evolutionary game model to $4.87$\,ms under the LLM policy. This confirms that the LLM-driven path is not merely symbolic, it translates into concrete controller-side actions with measurable overhead.
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=8pt,
+%    width=\linewidth,
+%     height=0.55\linewidth,
+%     ylabel={Mean value},
+%     symbolic x coords={Baseline game,LLM defender},
+%     xtick=data,
+%     xticklabel style={rotate=0, align=center},
+%     legend style={at={(0.5,1.02)}, anchor=south, legend columns=3},
+%     enlarge x limits=0.25,
+% ]
+% \addplot+[fill=orange!30] table[x=method_label,y=flow_rules_installed,col sep=comma] {controller_overhead_by_method.csv};
+% \addplot+[fill=purple!25] table[x=method_label,y=meters_added,col sep=comma] {controller_overhead_by_method.csv};
+% \addplot+[fill=red!20] table[x=method_label,y=controller_apply_ms,col sep=comma] {controller_overhead_by_method.csv};
+% \legend{Flow rules installed,Meters added,Controller apply time (ms)}
+% \end{axis}
+% \end{tikzpicture}
+% \caption{Controller-side overhead by method. The LLM defender installs more rules and incurs higher controller apply time than the baseline.}
+% \label{fig:controller_overhead}
+% \end{figure}
+% Keep your existing Fig.\ref{fig:controller_overhead} block here unchanged.
+% The QoS trade-off is shown in Fig.\ref{fig:qos_edge_cloud}. The baseline exhibits a mean edge-to-cloud latency delta of $0.66$\,ms, while the LLM defender increases this value to approximately $1.07$\,ms. The distribution also shows wider variation under the LLM defender, including both negative and positive shifts, indicating that the control actions produce non-trivial service-side disturbance. Taken together, Figures~\ref{fig:controller_overhead} and~\ref{fig:qos_edge_cloud} show that the current LLM policy incurs higher operational cost without yet delivering improved security outcome.
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     boxplot/draw direction=y,
+%     width=\columnwidth,
+%     height=6cm,
+%     ylabel={Edge-to-cloud latency delta (ms)},
+%     xtick={1,2},
+%     xticklabels={Baseline game,LLM defender},
+%     xticklabel style={align=center},
+% ]
+% \addplot+[
+%     boxplot,
+% ] table[
+%     y=metric_value,
+%     col sep=comma,
+%     row predicate/.code={
+%         \ifnum\pdfstrcmp{\thisrow{method}}{baseline_game}=0\relax
+%         \else\pgfplotstableuserowfalse\fi
+%     }
+% ] {qos_tradeoff_by_method_edge_to_cloud_latency_delta_ms.csv};
+
+% \addplot+[
+%     boxplot,
+% ] table[
+%     y=metric_value,
+%     col sep=comma,
+%     row predicate/.code={
+%         \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+%         \else\pgfplotstableuserowfalse\fi
+%     }
+% ] {qos_tradeoff_by_method_edge_to_cloud_latency_delta_ms.csv};
+% \end{axis}
+% \end{tikzpicture}
+% \caption{Distribution of edge-to-cloud latency deltas by method. The LLM defender shows a higher mean latency shift and a wider operational spread.}
+% \label{fig:qos_edge_cloud}
+% \end{figure}
+% Keep your existing Fig.\ref{fig:qos_edge_cloud} block here unchanged.
+% Fig.\ref{fig:defense_confirmation} shows that the baseline executes defenses in $30.77\%$ of the plotted stages, but records neither controller-confirmed defenses nor defense-effects-confirmed cases. By contrast, the LLM defender executes defenses in $61.54\%$ of stages, and the same fraction of stages are controller-confirmed. However, only $38.46\%$ of stages achieve defense-effects-confirmed status, and none are recorded as defense-successful in the plotted summary. This distinction is important: the LLM defender is clearly capable of selecting and applying real mitigation actions, but the resulting actions are often confirmed by the controller without successfully reducing the final attack effect.
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=8pt,
+%    width=\linewidth,
+%     height=0.55\linewidth,
+%     ymin=0, ymax=1,
+%     ylabel={Rate},
+%     symbolic x coords={Baseline game,LLM defender},
+%     xtick=data,
+%     xticklabel style={align=center},
+%     legend style={at={(0.5,1.02)}, anchor=south, legend columns=4},
+%     enlarge x limits=0.2,
+% ]
+% \addplot+[fill=gray!25] table[x=method_label,y=defense_executed,col sep=comma] {defense_effect_confirmation_breakdown.csv};
+% \addplot+[fill=blue!20] table[x=method_label,y=defense_confirmed,col sep=comma] {defense_effect_confirmation_breakdown.csv};
+% \addplot+[fill=green!20] table[x=method_label,y=defense_effects_confirmed,col sep=comma] {defense_effect_confirmation_breakdown.csv};
+% \addplot+[fill=red!20] table[x=method_label,y=defense_success,col sep=comma] {defense_effect_confirmation_breakdown.csv};
+% \legend{Defense executed,Defense confirmed,Effects confirmed,Defense success}
+% \end{axis}
+% \end{tikzpicture}
+% \caption{Breakdown of defense execution and effectiveness. The LLM defender executes and confirms more actions, but these do not yet translate into successful containment.}
+% \label{fig:defense_confirmation}
+% \end{figure}
+% % Keep your existing Fig.\ref{fig:defense_confirmation} block here unchanged.
+
+Table~\ref{tab:stage_validity_new} reports that, for the \texttt{sen4\_edge2\_clouddb} scenario, the LLM pipeline generated $13$ total stages, $3$ are fallback-only stages, and $1$ is timeout-failed. In addition, $6$ LLM stages are classified as defense applied but ineffective and $3$ show defense effect mismatch. These values indicate that the evaluation stack is richer and but still not fully stable across all recorded stages. In this view, the LLM defender still executes and confirms more defenses than the evolutionary baseline, with defense executed and defense confirmed rates both equal to $46.15\%$, and a defense-effects-confirmed rate of $23.08\%$. 
+% However, its overall defense-success rate remains $0\%$ across the full recorded-stage set. By contrast, the baseline scenario produces $34$ total stages, $13$ paper-valid stages, and a defense-success rate of $5.88\%$ across all recorded stages.
+
+\begin{table}[t]
+\centering
+\caption{Updated stage-validity summary across all recorded stages for \texttt{sen4\_edge2\_clouddb}.}
+\label{tab:stage_validity_new}
+\scalebox{0.9}{\begin{tabular}{lcc}
+\toprule
+Metric & Evolutionary game & LLM defender \\
+\midrule
+Total recorded stages & 34 & 13 \\
+Paper-valid stages & 13 & 8 \\
+Fallback-only stages & 0 & 3 \\
+Timeout-failed stages & 0 & 1 \\
+Defense-applied-but-ineffective stages & 0 & 6 \\
+Defense-effect-mismatch stages & 0 & 3 \\
+Defense executed rate & 0.2647 & 0.4615 \\
+Defense confirmed rate & 0.0000 & 0.4615 \\
+Defense effects confirmed rate & 0.0000 & 0.2308 \\
+Defense success rate & 0.0588 & 0.0000 \\
+Paper-valid stage rate & 0.3824 & 0.6154 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% Fig.\ref{fig:llm_alignment} provides evidence that the LLM has a specific and non-trivial role in defender decision-making. Across the logged LLM stages, $73.33\%$ of decisions follow the canonical baseline top strategy, while $26.67\%$ override it. The defense-success rate remains $0\%$ in both groups, which indicates that overriding the baseline has not yet improved end-to-end outcome. Nevertheless, the existence of non-trivial override behavior is important because it shows that the LLM is not simply reproducing the dominant baseline policy. Instead, it acts as a context-aware ranking mechanism over active candidates, capable of departing from the baseline when its security--cost trade-off assessment differs.
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=12pt,
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     ymin=0, ymax=1,
+%     ylabel={Stage share},
+%     symbolic x coords={followed,overrode},
+%     xtick=data,
+%     nodes near coords,
+%     every node near coord/.append style={font=\scriptsize},
+% ]
+% \addplot+[fill=teal!30] table[x=alignment,y=stage_share,col sep=comma] {llm_baseline_alignment.csv};
+% \end{axis}
+% \end{tikzpicture}
+% \caption{LLM alignment with the canonical baseline top defense. Most stages follow the baseline preference, but a meaningful subset override it.}
+% \label{fig:llm_alignment}
+% \end{figure}
+
+% Keep your existing Fig.\ref{fig:llm_alignment} block here unchanged.
+
+Table~\ref{tab:llm_ranking_new} demonstrate the example of the LLM-specific candidate ranking in the emulation. In this case, the LLM ranks ST1 strategy that stands for \texttt{D3\_isolate\_edge2\_gw\_for\_sen4} strategy first, followed by ST2, \texttt{D4\_isolate\_edge2\_vm\_s4}, and then ST3 that stands for the \texttt{D0\_observe} strategy. The first two strategies have a higher expected security gain ($0.7294$) than observation ($0.2610$), but they also impose higher QoS impact and controller cost. The ranking therefore shows that the LLM is not only selecting the lowest-cost. 
+% Instead, it evaluates the security--QoS--controller-cost trade-off and prioritizes gateway isolation when the path-stage urgency indicates that observation is insufficient.
+% This table is important because it shows the internal decision role of the LLM: it acts as a candidate-ranking defender reasoner that can prefer a more disruptive but more security-relevant action over a low-cost observe action.
+
+% \begin{table*}[h]
+% \centering
+% \caption{Compact illustration of LLM-specific candidate ranking from the uploaded case-study table.}
+% \label{tab:llm_ranking_new}
+% \begin{tabular}{lcccc}
+% \toprule
+% Candidate strategy & Rank & Security gain & QoS impact & Controller cost \\
+% \midrule
+% \texttt{D3\_isolate\_edge2\_gw\_for\_sen4} & 1 & 0.7294 & 0.3262 & 0.4548 \\
+% \texttt{D4\_isolate\_edge2\_vm\_s4} & 2 & 0.7294 & 0.3262 & 0.4548 \\
+% \texttt{D0\_observe} & 3 & 0.2610 & 0.0402 & 0.1428 \\
+% \bottomrule
+% \end{tabular}
+% \end{table*}
+
+\begin{table}[h]
+\centering
+\caption{Compact illustration of LLM-specific candidate ranking from the uploaded case-study table.}
+\label{tab:llm_ranking_new}
+\begin{tabular}{lcccc}
+\toprule
+Strategy & Rank & Security gain & QoS impact & Controller cost \\
+\midrule
+ST1 & 1 & 0.7294 & 0.3262 & 0.4548 \\
+ST2 & 2 & 0.7294 & 0.3262 & 0.4548 \\
+ST3 & 3 & 0.2610 & 0.0402 & 0.1428 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.\ref{fig:stage_trace} illustrates the stage-level evolution of the LLM defender on the main scenario. The trace shows that early stages are dominated by observation, after which the defender increasingly shifts toward \texttt{quarantine\_sensor} and later \texttt{isolate\_sensor}. However, from Stage~3 onward, the attack effect becomes active and remains active through the remainder of the trace, even when multiple controller-confirmed defenses are applied. Quarantine actions begin to appear from Stage~5 onward, and gateway isolation actions are introduced in later stages, yet the attack effect still persists. This case study shows that the LLM is selecting stronger and more disruptive defenses, but these decisions are often too late, or not sufficiently path-breaking, to reverse the final security outcome.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=0.45\linewidth,
+    xlabel={Stage ID},
+    ylabel={Trace value},
+    ymin=-0.1, ymax=3.3,
+    legend style={at={(0.5,1.08)}, anchor=south, legend columns=3},
+]
+% Path stage
+\addplot+[mark=*, thick] table[
+    x=stage_id,
+    y=path_stage,
+    col sep=comma,
+    row predicate/.code={
+        \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+        \else\pgfplotstableuserowfalse\fi
+    }
+] {stage_trace_case_study.csv};
+
+% Attack effect success: convert True/False -> 1/0 safely
+\addplot+[mark=square*, dashed] table[
+    x=stage_id,
+    y expr={\ifnum\pdfstrcmp{\thisrow{attack_effect_success}}{True}=0 1\else 0\fi},
+    col sep=comma,
+    row predicate/.code={
+        \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+        \else\pgfplotstableuserowfalse\fi
+    }
+] {stage_trace_case_study.csv};
+
+% Defense confirmed: convert True/False -> 1/0 safely
+\addplot+[mark=triangle*, dotted] table[
+    x=stage_id,
+    y expr={\ifnum\pdfstrcmp{\thisrow{defense_confirmed}}{True}=0 1\else 0\fi},
+    col sep=comma,
+    row predicate/.code={
+        \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+        \else\pgfplotstableuserowfalse\fi
+    }
+] {stage_trace_case_study.csv};
+
+\legend{Path ,Attack success,Defense confirmed}
+\end{axis}
+\end{tikzpicture}
+\caption{Stage-level case study for the LLM defender.}
+\label{fig:stage_trace}
+\end{figure}
+
+% Keep your existing Fig.\ref{fig:stage_trace} block here unchanged.
+
+\subsection{Discussion}
+\label{subsec:discussion}
+
+The simulation evaluates the full LLM-MTD model under a richer strategy space, longer training horizon, active and pool strategy control, and heterogeneous attacker classes. In this setting, the LLM-guided defender maintains bounded SAL, stabilizes defender utility, preserves a mixed strategy equilibrium, and improves outcomes in the subset of episodes where it overrides the evolutionary controller. In particular, Table~\ref{tab:override_effect} shows that LLM override episodes reduce SAL by $0.135$, increase SAP by $0.055$, increase defender utility by $0.160$, and increase attacker cost by $1.670$. 
+% These analytical results support the claim that the LLM can improve the evolutionary controller when it materially changes the defender distribution.
+The live edge-cloud system demonstrates that the LLM decision path can be connected to a concrete network substrate, read live system and attack context, rank executable defender candidates, and trigger real Ryu controller actions. 
+% This narrows the practical gap between the analytical model and a deployable defense architecture. 
+% The reported emulation charts quantify not only attack and defense outcomes, but also controller overhead, QoS degradation, defense confirmation, effect confirmation, and stage-level progression. This directly addresses the practical-evaluation concern by showing how the analytical LLM-MTD logic behaves under live emulation constraints.
+% The LLM defender executes and confirms more actions than the evolutionary baseline, but these interventions do not yet translate into stronger stage. In the comparable emulation subset, the LLM produces more confirmed actions, but the defense-success rate remains $0\%$ in the plotted aggregate summary. In the full recorded-stage view, the LLM also has $6$ defense-applied-but-ineffective stages. This means that the current bottleneck is no longer decision formatting or controller integration. Instead, the main challenge is decision timing and action effectiveness. Once the attack path has already progressed to the cloud stage, even semantically reasonable actions such as quarantine or isolation may not be sufficient to reverse the final attack effect.
+The analytical simulation shows that LLM-MTD can improve strategic adaptation in a richer game space, particularly when the LLM override is active. Live emulation shows that the LLM can be deployed as an audit-able candidate-ranking defender reasoner and can trigger executable MTD actions through the SDN control plane. At the same time, the emulation makes clear that the present live implementation still requires earlier intervention, stronger path-breaking defenses, and better use of stage memory so that previously ineffective actions are penalized more aggressively. 
+% In this sense, the current LLM-MTD framework has matured into a practically executable and auditable defender architecture, but further engineering is required before the live emulation can consistently match the stronger benefits observed in the analytical simulation.
+
+
+
+
+
+% \section{Evaluation}
+% \label{analysys-edgecloud}
+
+% This section evaluates the proposed LLM-MTD on the  edge-cloud system model described in Section~\ref{sec:systemmodel} and examine how attacker
+% and defender strategies evolve along concrete attack paths.
+
+
+% \subsection{Implementation Details}
+% \label{sec:implementation}
+
+% First we describe how LLM-MTD model is implemented and how the LLM integration used by LLM-MTD.
+% As it is mentioned in Section~\ref{sec:systemmodel}  the analytics deployment has four layes, sensor layer like CCTV, general sensors, and medical sensors, edge layer with interconnected sub servers, each hosting multiple VMs or microservices for preprocessing, control layer with an SDN controller that enforces MTD policies, and cloud layer for durable storage and high level analytics.
+% The simulator represents the deployment as a graph with $Z$ nodes and a adjacency matrix $R_e(t)\in\{0,1\}^{Z\times Z}$ (\ Eq.~\eqref{eq:cij-unified}), capturing both connectivity and reachability. Node availability is modeled by $b_i(t)\in\{0,1\}$ (Eq.~\eqref{eq:bi-unified}), so lateral movement is only feasible along active edges $c_{ij}(t)=r_{ij}(t)b_i(t)b_j(t)$ (Eq.~\eqref{eq:cij-unified}).
+% Each entry paths decomposed into two security states $(S_1,S_2)$ as described in the methodology (Fig.\ref{pic:attack_path}). Multi-hop propagation pressure is quantified by the attenuated path-sum coefficients $\xi_z$ (Eq.~\eqref{eq:xim-unified}) with horizon $z_{\max} =3$ and attenuation $\gamma=0.6$. We use these coefficients to compute a scalar lateral-spread indicator that aggregates the contributions up to $z_{\max}$ as denoted  in Eq.\eqref{eq:xi-total-impl} which enters the SAL and SAP pipeline as the discount factor in Eqs.~\eqref{eq:SAL-unified}--\eqref{eq:SAP}. The larger value of $\xi_{\text{total}}$ means that the currently active topology and node availability enable strong infection pathways.
+% \begin{equation}
+% \xi_{\text{total}}(S_k)
+% =
+% \sum_{z=1}^{z_{\max}}\xi_z(S_k),
+% \qquad z_{\max}=3,\ \gamma=0.6,
+% \label{eq:xi-total-impl}
+% \end{equation}
+
+
+% The defender maintains a library $G_D=\{G_{D1},\dots,G_{D8}\}$, where each strategy is parameterized by Eq.~\eqref{eq:theta-D}. These parameters determine how strongly the SDN controller can reconfigure. They drive the defense success factor $\beta_y$ (Eq.~\eqref{eq:beta-unified}), the attack success probability $\theta_{xy}$ (Eq.~\eqref{eq:theta-unified}), and the cost components $ASSC,NC,AIC$ (Eqs.~\eqref{eq:DC}--\eqref{eq:NC}). Training begins with three active strategies $\{G_{D1},G_{D2},G_{D3}\}$ and the remaining strategies in the dormant pool. We quantify mission risk using the same decision currency as the methodology. SAL, which is the expected CIA loss scaled by resource criticality and lateral-spread (Eq.~\eqref{eq:SAL-unified}).
+% The $R(C_x)$ and the resource significance $C_r$ are assigned per node class (sensor/edge/control/cloud), so that compromise of the VM or cloud store produces the largest contribution to SAL. Therefore, at each step $k$, for each pair $(G_{Ai},G_{Dj})$, we compute the defense success $\beta_y(c^*,a_r,\pi)$, per-attribute attack success $\theta_{xy}=1-\lambda_x\beta_y$, expected loss SAL (Eq.~\eqref{eq:SAL-unified}) and preserved value SAP (Eq.~\eqref{eq:SAP}), attacker cost $AC(G_{Ai})$ (Eq.~\eqref{eq:AC}) with weights $(w_T,w_H,w_K,w_R,w_D)$, defender cost $DC(G_{Dj})=ASSC+NC+AIC$ (Eq.~\eqref{eq:DC}), regulatory penalty $G_p=\beta_{\text{reg}}\theta_{xy}$ (Eq.~\eqref{eq:G}), $R_\alpha=\alpha_I I$ (Eq.~\eqref{eq:R}), and  stage utilities through Eq.\eqref{eq:UaUd}.
+
+% We implement bounded rationality by mapping expected payoffs to fitness using Eq.~\eqref{eq:fitness} with $\omega_A=0.7$ and $\omega_D=0.8$. The evolutionary learning rate is $\eta=0.25$ for the defender update, and the attacker has its own update rates.
+% In addition, to prevent uncontrolled growth of the active defender strategy set, we enforce a hard budget $max_{active}=5$ and trigger pool promotion every $promote_{every}=6$ episodes. Also, when a dormant strategy is promoted into the active set, it is injected with a small initial value $q_{new_{init}}=0.01$ to avoid destabilizing the simplex dynamics.
+% \begin{table}[t]
+% \centering
+% \caption{Attacker classes used for robustness evaluation (A1--A4).}
+% \label{tab:attacker-classes}
+% \scalebox{0.92}{\begin{tabular}{lccccc}
+% \hline
+% Class & $\pi$ & $\omega_A$ & $\rho_A$ & $\tau^{A}_{\mathrm{BR}}$ & $C_{\mathrm{switch}}$ \\
+% \hline
+% A1 & 0.80 & 0.70 & 0.20 & 3.0 & 1.0 \\
+% A2 & 0.70 & 0.60 & 0.10 & 4.0 & 1.5 \\
+% A3 & 0.90 & 0.90 & 0.40 & 2.5 & 0.5 \\
+% A4 & 0.85 & 0.80 & 0.50 & 2.0 & 0.8 \\
+% \hline
+% \end{tabular}}
+% \end{table}
+
+% We mark a strategy for demotion if its probability value stays below $demote_{q_{min}}=0.05$ for $demote_{patience}=4$ consecutive episodes, or if defender cost exceeds $DC_{\max}=9.0$. These conditions implement a practical bounded controllability constraint.
+% We evaluate the same defender against multiple attacker classes, each representing a distinct adversary regime under the same strategy set. Each class $A_i$ is parameterized by $\Theta_{A_i}=(\pi,\omega_A,\rho_A,\tau^{A}_{\mathrm{BR}},C_{\mathrm{switch}})$ (Table~\ref{tab:attacker-classes}). The capability $\pi$ directly affects $\beta_y$ (Eq.~\eqref{eq:beta-unified}), hence changing the success probability $\theta_{xy}$ and the expected loss $SAL$. The bounded rationality $\omega_A$ controls how strongly the attacker reacts to payoffs (Eq.~\eqref{eq:fitness}). The inverse temperature $\tau^{A}_{\mathrm{BR}}$ controls how concentrated the attacker is on high-utility strategies, and $C_{\mathrm{switch}}$ is an explicit penalty added to attacker cost when changing strategies or attack paths, modeling operational friction.
+% The integrated LLM model queried through an Ollama endpoint \cite{Lin2025JOSS}. The primary experimental results reported in this paper use llama3.2 for macro decisions. To assess LLM model sensitivity, we additionally run the same pipeline with GPT \cite{gpt4o} 
+% by swapping the macro model while keeping the simulator and all non-LLM hyperparameter fixed. All of our implementation code is available Open Science section \ref{app:openscience} in the Appendix.
+
+
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     % title={Active and pool size},
+%     xlabel={episode},
+%     ylabel={size},
+%     grid=both,
+%     grid style=dashed,
+%     legend style={at={(0.98,0.2)}, anchor=south east},
+%     xmin=1, xmax=100,
+%     ymin=2.9, ymax=5.05,
+% ]
+%     % active
+%     \addplot+[thick, mark=none]
+%         table[col sep=comma, x=episode_k, y=active_size]
+%         {pics/data_active_pool_size.csv};
+%     \addlegendentry{active}
+
+%     % pool
+%     \addplot+[thick, mark=none]
+%         table[col sep=comma, x=episode_k, y=pool_size]
+%         {pics/data_active_pool_size.csv};
+%     \addlegendentry{pool}
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{Evolution of defender active-set size and pool size over episodes.}
+% \label{fig:active_pool_size_short}
+% \end{figure}
+
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     xlabel={episode},
+%     ylabel={$\bar q$},
+%     xmin=1, xmax=100,
+%     ymin=0, ymax=0.40,
+%     grid=both,
+%     grid style=dashed,
+%     legend style={at={(0.98,0.02)}, anchor=south east, font=\small},
+%     legend columns=2,
+%     legend cell align=left
+% ]
+% \addplot[
+% 	color=red!100!black, thick]
+% 	table  [x=episode_k, y=GD1, col sep=comma] {pics/data_defender_barq_trends.csv};
+    
+% \addplot[ color=green!100!black, thick]
+% 	table [x=episode_k, y=GD2, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+% \addplot[ color=black!80!black, thick]
+% 	table [x=episode_k, y=GD3, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+% \addplot[ color=purple!80!black, thick]
+% 	table [x=episode_k, y=GD4, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+% \addplot[ color=orange!80!black, thick]
+% 	table [x=episode_k, y=GD5, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+% \addplot[ color=brown!80!black, thick] 
+% 	table [x=episode_k, y=GD6, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+% \addplot[ color=blue!80!black, thick]
+% 	table [x=episode_k, y=GD7, col sep=comma] {pics/data_defender_barq_trends.csv};
+
+% \legend{GD1,GD2,GD3,GD4,GD5,GD6,GD7}
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{LLM-modulated defender mixture $\bar q$ over active strategies across episodes.}
+% \label{fig:defender_barq_trends}
+% \end{figure}
+
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     xlabel={episode},
+%     ylabel={probability},
+%     xmin=1, xmax=100,
+%     ymin=0, ymax=0.9,
+%     grid=both,
+%     grid style=dashed,
+%     legend style={at={(0.02,0.98)}, anchor=north west, font=\small},
+%     legend cell align=left
+% ]
+% \addplot[
+% 	color=red!100!black, thick] table [x=episode_k, y=p_GA1, col sep=comma] {pics/data_attacker_strategy_trends.csv};
+% \addplot[
+% 	color=black!100!black, thick] table [x=episode_k, y=p_GA2, col sep=comma] {pics/data_attacker_strategy_trends.csv};
+% \addplot[
+% 	color=blue!100!black, thick] table [x=episode_k, y=p_GA3, col sep=comma] {pics/data_attacker_strategy_trends.csv};
+% \addplot[
+% 	color=green!100!black, thick] table [x=episode_k, y=s_P1,  col sep=comma] {pics/data_attacker_strategy_trends.csv};
+% \addplot[
+% 	color=yellow!100!black, thick] table [x=episode_k, y=s_P2,  col sep=comma] {pics/data_attacker_strategy_trends.csv};
+
+% \legend{$p_{GA1}$,$p_{GA2}$,$p_{GA3}$,${P1}$,${P2}$}
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{Attacker mixed-strategy probabilities and attack-path selection trends over training episodes.}
+% \label{fig:attacker_strategy_trends}
+% \end{figure}
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     xlabel={episode},
+%     ylabel={value},
+%     xmin=1, xmax=100,
+%     grid style=dashed,
+%     grid=both,
+%     legend style={at={(0.98,0.02)}, anchor=south east, font=\small},
+%     legend columns=2,
+%     legend cell align=left
+% ]
+
+% \addplot [
+% 	color=orange!100!black, thick] table[x=episode_k, y=SAL_mean, col sep=comma]{pics/data_security_payoff.csv};
+
+% \addplot [
+% 	color=blue!100!black, thick] table[x=episode_k, y=SAP_mean, col sep=comma]{pics/data_security_payoff.csv};
+
+
+
+% \legend{SAL,SAP}
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{SAL and SAP traces across training.}
+% \label{fig:security_payoffs_main_SAL}
+% \end{figure}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%UD
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     xlabel={episode},
+%     ylabel={value},
+%     xmin=1, xmax=100,
+%     grid style=dashed,
+%     grid=both,
+%     legend style={at={(0.98,0.02)}, anchor=south east, font=\small},
+%     legend columns=2,
+%     legend cell align=left
+% ]
+
+
+% \addplot [
+% 	color=green!100!black, thick] table[x=episode_k, y=UA_mean, col sep=comma]{pics/data_security_payoff.csv};
+
+
+% \addplot [
+% 	color=red!100!black, thick] table[x=episode_k, y=UD_mean, col sep=comma]{pics/data_security_payoff.csv};
+
+% \legend{$U_A$,$U_D$}
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{Attacker utility $U_A$, and defender utility $U_D$ traces across training.}
+% \label{fig:security_payoffs_main_UD}
+% \end{figure}
+
+
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     grid=both,
+%     xlabel={episode},
+%     ylabel={value},
+%     % title={Security and payoffs},
+%     xmin=1, xmax=500,
+%     ymin=-17, ymax=8,
+%     legend style={at={(0.02,0.98)}, anchor=north west, 
+%     font=\small},
+%     legend cell align=left
+%     % draw=none, fill=none},
+% ]
+% \addplot [
+% 	color=red!100!black, thick] table[x=episode, y=xi_total, col sep=comma]{pics/data_fig_security_payoff.csv};
+% \addlegendentry{$\xi_{\text{total}}$}
+% \addplot [
+% 	color=blue!100!black, thick] table[x=episode, y=EA_payoff_mean, col sep=comma]{pics/data_fig_security_payoff.csv};
+% \addlegendentry{$EA_{\text{mean}}$}
+% \addplot [
+% 	color=green!100!black, thick] table[x=episode, y=ED_payoff_mean, col sep=comma]{pics/data_fig_security_payoff.csv};
+% \addlegendentry{$ED_{\text{mean}}$}
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{Lateral-spread indicator $\xi_{\text{total}}$ and mean attacker/defender payoffs over training.}
+% \label{fig:security_xi_payoffs}
+% \end{figure}
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     grid=both,
+%     xlabel={episode},
+%     ylabel={cost},
+%     % title={Costs},
+%     xmin=1, xmax=500,
+%     ymin=0, ymax=19,
+%     legend style={at={(0.98,0.98)}, anchor=north east, 
+%     font=\small},
+%     legend cell align=left
+%     % draw=none, fill=none},
+% ]
+% \addplot[
+% 	color=orange!100!black, thick] table[x=episode, y=DC_ASSC, col sep=comma]{pics/data_fig_costs.csv};
+% \addlegendentry{$ASSC$}
+% \addplot[
+% 	color=black!100!black, thick] table[x=episode, y=DC_NC, col sep=comma]{pics/data_fig_costs.csv};
+% \addlegendentry{$NC$}
+% \addplot[
+% 	color=green!100!black, thick] table[x=episode, y=DC_AIC, col sep=comma]{pics/data_fig_costs.csv};
+% \addlegendentry{$AIC$}
+% \addplot[
+% 	color=red!100!black, thick] table[x=episode, y=AC_total, col sep=comma]{pics/data_fig_costs.csv};
+% \addlegendentry{$AC$}
+% % \legend{$ASSC$,$NC$,$AIC$,$AC$}
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{Defender cost components and attacker cost across training.}
+% \label{fig:costs_combined}
+% \end{figure}
+
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     grid=both,
+%     ylabel={$SAL_{cum}$},
+%     xlabel={Attacker Class},
+%     boxplot/draw direction=y,
+%     xtick={1,2,3,4},
+%     xticklabels={A1, A2, A3, A4},
+%     % grid=major,
+%     ymin=45, ymax=90,
+%     % title={Robustness Analysis},
+% ]
+
+%     % Attacker A1
+%     \addplot+[
+%         boxplot prepared={
+%             draw position=1,
+%             lower whisker=55.20, lower quartile=60.36,
+%             median=63.58, upper quartile=65.54,
+%             upper whisker=73.28,
+%         },
+%     ] coordinates {};
+
+%     % Attacker A2
+%     \addplot+[
+%         boxplot prepared={
+%             draw position=2,
+%             lower whisker=52.87, lower quartile=57.15,
+%             median=64.62, upper quartile=68.36,
+%             upper whisker=77.27,
+%         },
+%     ] coordinates {};
+
+%     % Attacker A3
+%     \addplot+[
+%         boxplot prepared={
+%             draw position=3,
+%             lower whisker=54.89, lower quartile=57.48,
+%             median=60.18, upper quartile=63.07,
+%             upper whisker=70.85,
+%         },
+%     ] coordinates {};
+
+%     % Attacker A4
+%     \addplot+[
+%         boxplot prepared={
+%             draw position=4,
+%             lower whisker=53.23, lower quartile=59.23,
+%             median=62.68, upper quartile=68.35,
+%             upper whisker=74.49,
+%         },
+%     ] coordinates {};
+
+%     % The Worst Case Mean Line (71.80)
+%     \addplot[green, dashed, thick, domain=0.5:4.5] {71.80};
+%     % \addlegendentry{Worst Case Mean}
+
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{Defender cost components and attacker cost across training. The green dashed line indicates the  worst case level across attacker classes.}
+%   \label{fig:robustness_boxplots} %12,9
+% \end{figure}
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\linewidth,
+%     height=0.55\linewidth,
+%     xlabel={AC},
+%     ylabel={$SAL$},
+%     grid=both,
+%     legend style={at={(0.98,0.98)}, anchor=north east, font=\small},
+%     legend cell align=left, % <--- THE MISSING COMMA WAS HERE
+%     % If you want to use the scatter/use mapped color key, 
+%     % ensure it is separated by a comma:
+%     scatter/use mapped color={draw=blue, fill=blue!50},
+% ]
+%     % Scatter plot of the raw data points
+%     \addplot[
+%         only marks,
+%         mark=*,
+%         mark size=1pt,
+%         opacity=0.5,
+%         blue
+%     ] table[x=AC, y=SAL, col sep=comma]{pics/attacker_cost_vs_sal_data.csv};
+%     \addlegendentry{Data points}
+
+%     % Linear regression line
+%     \addplot[
+%         color=red,
+%         thick,
+%         no marks
+%     ] table[
+%         x=AC, 
+%         y={create col/linear regression={y=SAL}}, 
+%         col sep=comma
+%     ]{pics/attacker_cost_vs_sal_data.csv};
+%     \addlegendentry{Linear fit}
+
+% \end{axis}
+% \end{tikzpicture}
+% \vskip -1\baselineskip
+
+% \caption{Defender cost components and attacker cost across training.}
+% \label{fig:plot_attacker_cost_vs_sal_scatter}
+% \end{figure}
+% % \begin{figure}[t]
+% % \centering
+% % \begin{tikzpicture}
+% % \begin{axis}[
+% %     width=\linewidth,
+% %     height=0.55\linewidth,
+% %     xlabel={AC},
+% %     ylabel={$SAL$},
+% %     % title={SAL vs AC (per episode)},
+% %     grid=both,
+% %     % xmin=1, xmax=500,
+% %     % ymin=0, ymax=19,
+% %     legend style={at={(0.98,0.98)}, anchor=north east, 
+% %     font=\small},
+% %     legend cell align=left
+% %     % legend style={at={(0.98,0.98)}, anchor=north east, 
+% %     % font=\small},
+% %     % legend cell align=left    
+% %     scatter/use mapped color={draw=blue, fill=blue!50},
+% % ]
+% %     % Scatter plot of the raw data points
+% %     \addplot[
+% %         only marks,
+% %         mark=*,
+% %         mark size=1pt,
+% %         opacity=0.5,
+% %         blue
+% %     ] table[x=AC, y=SAL, col sep=comma]{pics/attacker_cost_vs_sal_data.csv};
+% %     \addlegendentry{Data points}
+
+% %     % Linear regression line
+% %     \addplot[
+% %         color=red,
+% %         thick,
+% %         no marks
+% %     ] table[
+% %         x=AC, 
+% %         y={create col/linear regression={y=SAL}}, 
+% %         col sep=comma
+% %     ]{pics/attacker_cost_vs_sal_data.csv};
+% %     \addlegendentry{Linear fit}
+
+% % \end{axis}
+% % \end{tikzpicture}
+% % \vskip -1\baselineskip
+
+% % \caption{Defender cost components and attacker cost across training.}
+% % \label{fig:plot_attacker_cost_vs_sal_scatter}
+% % \end{figure}
+
+
+% \subsection{Experimental Results}
+% \label{sec:results}
+
+
+% In this section, we first visualize the LLM-MTD bounded controllability controller, whose purpose is to prevent unbounded growth of the defender's active strategy set that can destabilize evolutionary updates and inflate the action space over time. Fig.\ref{fig:active_pool_size_short} shows that the active library remains bounded through training and also highlights that the active set may expand during the initial episodes as the controller admits a small number of promoted strategies, but it does not diverge and quickly settles into a narrow band. Our experimental results indicates that the active size stays close to its initial budget and increases only around promotion events, while the pool size drops correspondingly, indicating a swap interaction between the active and pool libraries.
+% Note that the values shown in Fig.\ref{fig:active_pool_size_short} can appear non-integer because we report the effective active or pool sizes rather than the raw set cardinalities. Concretely, when strategies have fractional evolutionary weights $q_j(k)$, the effective size can be computed as a continuous measure, which yields a continuous trajectory even though the underlying active/pool sets are discrete.
+
+
+
+% Next we analyze the defender's evolving strategy mixture through Fig.\ref{fig:defender_barq_trends} that reports $\bar q(k)$ which indicates the effective mixture after blending evolutionary shares with the LLM macro policy. This plot shows a consistent ranking among the initially active strategies which $G_{D2}$ increases and becomes dominant, $G_{D1}$ remains competitive, and $G_{D3}$ gradually decreases but retains a nontrivial probability value. 
+
+% The observed dominance of $G_{D2}$ is consistent with the security pipeline that coordinated IP and protocol hopping most strongly reduces attack success probability by increasing defense success $\beta_y(c^{*},a_r,\pi_i)$ which then reduces $\theta_{xy}$ and suppresses SAL. However, because $G_{D2}$ has higher $NC$ than $G_{D1}$, the equilibrium remains mixed rather than pure. Defender maintains a stable blend where $G_{D1}$ and $G_{D3}$ hedge service quality and timing unpredictability against different attacker conditions.
+
+
+% A key realism requirement is that the attacker is not static, and it should adapt both strategies and entry paths. Fig.\ref{fig:attacker_strategy_trends} shows that the attacker distribution changes substantially over training. The $G_{A1}$ probability increases from an initially uniform state to a dominant, while $G_{A2}$ and $G_{A3}$ decay. Simultaneously, the attack entry path mixture changes, $P_2$ becomes slightly more than $P_1$, consistent with a rational shift away from heavily reconfigured edge points. 
+
+% Fig.\ref{fig:security_payoffs_main_SAL} reports SAL, SAP, and Fig.\ref{fig:security_payoffs_main_UD} reports the corresponding utilities $U_A$ and $U_D$. Across these two figures, SAL remains bounded and defender utility is stable. The attacker utility, although negative under the plotted normalization, tends upward, reflecting the attacker's adaptation toward lower cost strategy. Defender maintains relatively stable performance despite attacker adaptation, indicating that the LLM-guided controller does not overfit to early attacker behaviors. Moreover, Fig.\ref{fig:security_xi_payoffs} reports $\xi_{\text{total}}$ alongside the mean attacker and defender payoffs ($EA_{\text{mean}}$, $ED_{\text{mean}}$) that they calculate through Eq.\eqref{eq:EA-mean} and Eq.\eqref{eq:ED-mean}.
+% \begin{align}
+% EA_{\text{mean}}(k)
+% &=
+% \mathbb{E}_{i\sim p(k),\, j\sim \bar q(k)}
+% \big[U_A(G_{Ai},G_{Dj};S_k)\big]
+% = \notag \\ &\sum_{i=1}^{m}\sum_{j\in\mathcal{A}_k}
+% p_i(k)\,\bar q_j(k)\,a_{ij}(S_k),
+% \label{eq:EA-mean}\\
+% ED_{\text{mean}}(k)
+% &= \mathbb{E}_{i\sim p(k),\, j\sim \bar q(k)}
+% \big[U_D(G_{Ai},G_{Dj};S_k)\big]
+% = \notag \\ &
+% \sum_{i=1}^{m}\sum_{j\in\mathcal{A}_k}
+% p_i(k)\,\bar q_j(k)\,b_{ij}(S_k).
+% \label{eq:ED-mean}
+% \end{align}
+% Thus, $EA_{\text{mean}}$ and $ED_{\text{mean}}$ are the episode mean payoffs obtained by averaging the stage utilities over the attacker distribution and the effective defender distribution, providing a single scalar summary of how favorable the current strategic mixture is for each side. The key observation is that $\xi_{\text{total}}$ remains mostly low with occasional spikes. These spikes correspond to transient periods where the attacker's entry path choice temporarily increases lateral opportunities, but the system rapidly returns to baseline, consistent with an effective MTD reconfiguration process.
+
+% From the attacker perspective, the costs are plotted jointly in Fig.\ref{fig:costs_combined} that the attacker cost exhibits higher variance and periodical peaks. This reflects the coupled nature of the environment, as the defender activates more disruptive configurations, the attacker's  effort components increase temporarily, even if the evolutionary best response remains $G_{A1}$.
+
+
+
+% \begin{table}[t]
+% \centering
+% \caption{Compare $AC$ and $SAL$ over training episodes.}
+% \label{tab:ac_sal_numeric}
+% \scalebox{0.92}{\begin{tabular}{lccc}
+% \hline
+% Episodes & $\mathbb{E}[AC]$ & $\mathbb{E}[SAL]$ & $\mathrm{P95}(SAL)$ \\
+% \hline
+%  1--10   & 13.68$\pm$0.27 & 1.395$\pm$0.090 & 1.520 \\
+%  50--60  & 12.16$\pm$0.14 & 1.507$\pm$0.069 & 1.607 \\
+%  91--100 & 11.96$\pm$0.16 & 1.506$\pm$0.135 & 1.660 \\
+% \hline
+% \end{tabular}}
+% \end{table}
+
+% % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% We evaluate the defender against multiple attacker classes and summarize the resulting impact using the cumulative loss metric $SAL_{\mathrm{cum}}$ (Fig.\ref{fig:robustness_boxplots}). 
+% We use $SAL_{\mathrm{cum}} \;=\; \sum_{}^{} SAL_t$ which  $SAL_t$ is represent the $SAL$ per episode, for robustness. $SAL_{\mathrm{cum}}$ measures the defender's total loss for a given attacker setup. It sometimes has rare spikes that average values can hide.
+% Fig.\ref{fig:robustness_boxplots} shows that the defender maintains broadly similar SAL ranges across attacker classes, with medians clustered in a relatively narrow band and limited spread. The green dashed line indicates the aggregate worst case level across attacker classes. Also as indicated in this chart, while some classes induce heavier tails, the bulk of the distribution remains controlled and supports the claim that LLM-MTD learns a robust mixed defense. These results indicate that LLM-MTD learns a robust mixed defense that maintains bounded cumulative risk across heterogeneous attacker capabilities rather than overfitting to a single attacker model.
+
+% \begin{table*}[t]
+% \centering
+% \footnotesize 
+% \caption{LLM models comparison. Statistics are computed over the final 20 episodes aggregated across 3 scenarios, 4 attacker classes, and 5 stochastic trials. Lower is better ($\downarrow$) for SAL, $U_A$, $DC$, $\xi_z$, $\theta_{xy}$,  higher is better ($\uparrow$) for $U_D$, $AC$, and $\beta_y$.}
+% \label{tab:llm_backend_compare}
+% % \resizebox{\textwidth}{!}{
+% \scalebox{1}{\begin{tabular}{lcccccc}
+% \hline
+% Metric & Llama3.2 (mean$\pm$std) & GPT (mean$\pm$std) & $\Delta$ & $\Delta(\%)$ & P95 Llama & P95 GPT\\
+% \hline
+% SAL ($\downarrow$) & 1.558 $\pm$ 0.917 & 1.558 $\pm$ 0.915 & -0.000 & -0.02\% & 3.330 & 3.330\\
+% SAP ($\uparrow$) & -0.312 $\pm$ 0.745 & -0.311 $\pm$ 0.743 & +0.001 & -0.19\% & 0.453 & 0.453\\
+% $U_D$ ($\uparrow$) & -5.033 $\pm$ 0.795 & -5.031 $\pm$ 0.795 & +0.002 & -0.04\% & -4.026 & -4.029\\
+% $U_A$ ($\downarrow$) & -10.889 $\pm$ 1.598 & -10.889 $\pm$ 1.597 & -0.000 & +0.00\% & -8.554 & -8.554\\
+% $DC$ ($\downarrow$) & 4.721 $\pm$ 0.327 & 4.720 $\pm$ 0.325 & -0.001 & -0.03\% & 5.078 & 5.078\\
+% $AC$ ($\uparrow$) & 12.035 $\pm$ 1.290 & 12.035 $\pm$ 1.290 & +0.000 & +0.00\% & 14.950 & 14.950\\
+% $\xi_z$ ($\downarrow$) & 1.566 $\pm$ 1.309 & 1.566 $\pm$ 1.306 & -0.001 & -0.04\% & 4.101 & 4.101\\
+% $\theta_{xy}$ ($\downarrow$) & 0.823 $\pm$ 0.019 & 0.823 $\pm$ 0.019 & +0.000 & +0.00\% & 0.850 & 0.850\\
+% $\beta_{y}$ ($\uparrow$) & 0.387 $\pm$ 0.011 & 0.387 $\pm$ 0.011 & +0.000 & +0.00\% & 0.413 & 0.413\\
+% \hline
+% \end{tabular}}
+% \end{table*}
+
+
+% Our experimental results indicate that the attacker's composite operational cost $AC(G_{Ai})$ decreases substantially during training, while realized $SAL$ remains bounded rather than collapsing to zero. 
+% To keep the discussion compact and interpretable, we discuss in three episodes range, $1-10$ (initial adaptation), $50-60$ (mid-training), and $91-100$ (near-convergence). The omitted middle episodes follow a smooth transition between these regimes and do not change the main conclusions. As shown numerically in Table~\ref{tab:ac_sal_numeric}, the mean attacker cost drops from $13.68\pm0.27$ in episodes $1-10$ to $11.96\pm0.16$ in episodes $91-100$, consistent with the attacker shifting probability value toward cheaper strategies under the evolving LLM-MTD configuration. Moreover, the $\mathbb{E}[SAL]$ stays within a narrow band (from $1.395\pm0.090$ to $1.506\pm0.135$), and the high end tail measured by $\mathrm{P95}(SAL)$ remains bounded. These results show that the attacker reduces effort as it adapts, but the defender prevents runaway increases in realized mission loss.
+
+% Also, in Fig.\ref{fig:plot_attacker_cost_vs_sal_scatter} which provides an episode chart of $SAL$ versus $AC$, with a fitted linear trend line that it's slope is negative. This figure indicates an inverse relationship between higher attacker cost tend to correspond to lower SAL, whereas lower cost episodes tend to achieve higher SAL. 
+% In the context of attacker utility $U_A$, such a relationship implies that the attacker is not simply spending more to win, instead, the adaptation pressure is steering it toward strategies that deliver comparatively higher impact at lower operational burden. From a defender perspective, this plot indicates two hypotheses, one is that the attacker is getting cheaper because the defense is strong and second  is that the attacker is getting cheaper because it found a more efficient strategy under MTD.
+
+% Furthermore, experimental analysis also shows that in $32.25\%$ of episodes, $\bar q(k)=q(k)$, indicating no effective macro level change from the LLM and when LLM does contribute, the estimated blend weight is $\hat{\lambda}=0.2581\pm0.0640$. This means the LLM makes up about one-fourth of the average probability in $\bar q(k)$.
+
+% Moreover, Table~\ref{tab:override_effect} isolates episodes where the LLM materially changes the defender's strategy. 
+% The expected loss decreases from $SAL=1.486\pm0.022$ to $1.351\pm0.216$, reduction is $\Delta SAL=-0.135$ that means the defender performance improves. Also $SAP$ increases from $-0.264\pm0.017$ to $-0.209\pm0.163$, and the defender utility increases from $U_D=-4.983\pm0.019$ to $-4.823\pm0.213$. Symmetrically, attacker utility becomes substantially worse, dropping from $U_A=-1.045\pm0.155$ to $-2.857\pm1.034$, while the attacker cost increases from $AC=12.409\pm0.155$ to $14.079\pm0.820$ ($\Delta AC=+1.670$). Defender cost slightly decreases on override episodes suggesting that the LLM's corrective interventions can simultaneously improve mission outcomes and avoid unnecessary defensive burden in the subset of episodes where the evolutionary controller would otherwise choose a less suitable action.
+
+
+% \begin{table}[t]
+% \centering
+% \caption{Impact when the LLM overrides the evolutionary. Lower SAL is better, higher SAP and $U_D$ are better, more negative $U_A$ is worse for the attacker. Ov means Overrides and N.Ov means No Overrides.}
+% \label{tab:override_effect}
+% \scalebox{0.9}{\begin{tabular}{l c c c}
+% \hline
+% Metric & N.Ov($n=5955$) & Ov ($n=45$)  & $\Delta$ \\
+% \hline
+% $SAL$ & 1.486$\pm$0.022 & 1.351$\pm$0.216 & -0.135 \\
+% $SAP$ & -0.264$\pm$0.017 & -0.209$\pm$0.163 & +0.055 \\
+% $U_D$ & -4.983$\pm$0.019 & -4.823$\pm$0.213 & +0.160 \\
+% $U_A$ & -1.045$\pm$0.155 & -2.857$\pm$1.034 & -1.812 \\
+% $AC$ & 12.409$\pm$0.155 & 14.079$\pm$0.820 & +1.670 \\
+% $DC$ & 4.721$\pm$0.014 & 4.608$\pm$0.152 & -0.113 \\
+% \hline
+% \end{tabular}}
+% \end{table}
+
+
+
+% \subsubsection{LLM Models Comparison}
+% \label{sec:llm_backend_compare}
+
+% To assess whether the proposed LLM-MTD controller is sensitive to the choice of LLM model, we repeated the configuration model with GPT LLM model and compare it with Llama model. Table~\ref{tab:llm_backend_compare} shows that both models converge to essentially the same security level and game outcomes. The steady-state SAL remains tightly matched (Llama: $1.558 \pm 0.917$ vs GPT: $1.558 \pm 0.915$), with identical tail behavior (P95 $\approx 3.330$). Similarly, the utility and costs of defender are nearly unchanged, and the attacker's cost and utility are statistically indistinguishable. This indicate that swapping the LLM does not degrade operational outcomes.
+% The most visible difference is runtime overhead. Also this table reports that GPT has higher macro decision latency on average (Llama: $1.513$s vs GPT: $1.582$s; $\approx +4.6\%$), with a slightly heavier tail (P95: $3.449$s vs $3.510$s).
+% \begin{table}[t]
+% \centering
+% \caption{Empirical defender action mix (chosen $G_D$) in the final 20 episodes, aggregated across scenarios, attacker classes, and trials.}
+% \label{tab:defender_mix_llm_backends}
+% \scalebox{0.9}{\begin{tabular}{lccc}
+% \hline
+% Strategy & Llama3.2 (\%) & GPT (\%) & $\Delta$ (pp)\\
+% \hline
+% GD1 & 41.67 & 41.67 & +0.00\\
+% GD2 & 29.83 & 30.00 & +0.17\\
+% GD3 & 28.50 & 28.25 & -0.25\\
+% GD5 & 0.00 & 0.08 & +0.08\\
+% \hline
+% \end{tabular}}
+% \end{table}
+% At the end, Table~\ref{tab:defender_mix_llm_backends} summarizes the empirical defender action mix. Both models primarily select the same small subset of MTD strategies, with close frequencies for the dominant strategies. GPT exhibits a very small amount of additional exploration, but the magnitude is negligible ($0.08\%$ of actions), and it does not translate into measurable improvements in SAL or SAP and utilities. These results indicate that the proposed LLM-MTD implementation is robust to LLM model replacement. 
+
+\section{Conclusion}
+
+We introduced LLM-MTD, a defender side architecture that couples evolutionary game updates with an LLM-guided controller. The objective of LLM-MTD is to make MTD viable for edge-cloud systems with large and dynamic configuration spaces by using the LLM for strategy mixing, bounded active-pool expansion, and replicator mutator style adaptation. 
+% In the analytical simulation, the controller executes frequent but stable library management over a typical $100$-episode horizon. The active defender set remains bounded, the dormant pool is gradually explored through controlled promotion, and the resulting mixed strategy avoids collapse into a single static defense. From an attacker-impact perspective, 
+The analytical simulation results show that mission loss remains bounded. The expected SAL remains around $\mathbb{E}[\mathrm{SAL}]=1.49$, with median $1.26$, $\mathrm{P95}(\mathrm{SAL})=3.17$, and maximum $7.27$, indicating mostly controlled impact with occasional spikes. Lateral-spread pressure is also bounded in distribution, with mean $1.50$, $\mathrm{P95}(\xi_z)=3.97$, and maximum $9.25$. These results indicate that the LLM-guided evolutionary controller can maintain bounded risk even under adaptive attacker behavior and heterogeneous attacker classes. The override analysis further shows that when the LLM materially changes the evolutionary defender choice, expected loss decreases, defender utility improves, and attacker cost increases. 
+% Moreover, the framework supports multiple LLM backends, including Llama and GPT, with near-identical security and game outcomes, showing that the proposed controller is not tightly coupled to a single LLM model.
+To validate practical feasibility beyond simulation, we also implemented a live edge-cloud emulation using Containernet and Mininet, Open vSwitch, Ryu, MulVAL, and Caldera. 
+% This emulation evaluates a smaller but executable version of LLM-MTD, where the defender and attacker action spaces are constrained to the available scenario-compatible Caldera workflows and Ryu-enforceable MTD actions. 
+The emulation results show that the LLM can successfully operate as a candidate ranking defender reasoner, it reads live system context, ranks executable defense actions, returns structured decisions, and triggers real controller side mitigations. Compared with the evolutionary game baseline, the LLM defender executes and confirms more live defense actions, with higher defense execution and defense confirmation rates in the comparable stages.
+% However, the emulation also reveals an important gap between analytical stability and live deployment effectiveness. 
+% Although the LLM-driven defender produces more confirmed interventions, several of these actions are classified as defense-applied-but-ineffective, and they do not yet consistently reduce the final attack effect. This indicates that the remaining bottleneck is not LLM output parsing or controller integration, but rather the timing and strength of the executable defense actions. Once the attack path has already progressed toward the cloud asset, quarantine or isolation may be confirmed by the controller but still fail to reverse the final security outcome.
+LLM-MTD demonstrates stable and robust behavior in simulation and practical excitability in a live edge-cloud testbed. The results support the feasibility of using LLMs as audit-able macro-level MTD controllers, while also showing that future work must focus on earlier intervention, richer executable defender actions, stronger path breaking mitigation, and improved stage memory so that ineffective actions are penalized in later decisions. 
+% Future experiments will also extend the attacker model beyond fixed strategy families toward tool-augmented planning and adaptive reconnaissance, enabling stronger black-box robustness tests.
+
+% We introduced LLM-MTD, a defender-side architecture that couples evolutionary game updates with an LLM-guided controller. LLM-MTD objective is to make MTD viable for edge-cloud systems with large and dynamic configuration spaces by keeping adaptation with LLM model for macro strategy mixing, bounded active pool expansion, and  replicator mutator design. Over a typical $100$-episode horizon, the controller executes frequent but stable library management. From an attacker perspective, the experimental results show that SAL remains bounded $\mathbb{E}[\mathrm{SAL}]=1.49$ with median $1.26$ and $\mathrm{P95}(\mathrm{SAL})=3.17$ (max $7.27$), indicating mostly controlled impact with occasional spikes. Lateral-spread pressure is similarly bounded in distribution with mean $1.50$ while spikes remain rare in the tail ($\mathrm{P95}(\xi_z)=3.97$, max $9.25$). Also LLM-MTD framework supports multiple LLM models (Llama, GPT) and is a systematic cross model. While the simulator demonstrates stability, robustness across multiple attacker classes, and manageable LLM overhead, but the real system feasibility of MTD actions can be validated on a small scale edge-cloud testbed. 
+% In our future experiments will be incorporate the attacker model that could be extended beyond fixed strategy families toward tool-augmented planning and adaptive reconnaissance, enabling stronger black box robustness tests. 
+
+
+
+% \section{Experimental Environment and Scenarios}
+% \label{sec:exp_env}
+
+% We evaluated the LLM-MTD on a edge-cloud emulation built on Containernet and Mininet, Open vSwitch, and a Ryu-based control plane. 
+% As it has presented in Table \ref{tab:env_summary_new}, emulation deployment consist of six resource groups, $10$ sensor nodes, $3$ edge gateways, $11$ edge workers virtual machines(vm), $3$ standard cloud services, $2$ heavier cloud services, and a Ryu controller. This configuration explicitly captures the heterogeneity of edge-cloud infrastructures. Sensor nodes are resource constrained telemetry sources, gateways serve as first hop forwarding and policy enforcement points, and edge nodes do the service side processing stages. Moreover, emulated system utilized variant resource profiles. Sensor nodes are allocated $0.2$ CPU and $128$\,MB memory, edge gateways $1.0$ CPU and $512$\,MB, edge workers $0.5$ CPU and $256$\,MB, standard cloud services $1.0$ CPU and $512$\,MB, and the heavier cloud services (cloud\_db and cloud\_policy) $2.0$ CPU and $1$\,GB.
+
+% We have defined three attack scenarios that the main scenario used in the current reported comparison whose its attack path is senor layer $\rightarrow$ edge layer gateway $\rightarrow$ edge layer vm $\rightarrow$ cloud layer database(cloud\_db) and we named this scenarios as \texttt{sen4\_edge2\_clouddb}.
+% \texttt{sen6\_edge3\_clouddb} is another scenario which models a dual homed sensor path toward the same protected cloud asset, and \texttt{edge2\_gateway\_clouddb} scenario models gateway originating service abuse on the path to cloud\_db. 
+% % The associated candidate defenses remain constrained to executable controller actions such as \texttt{quarantine\_sensor}, \texttt{rate\_limit}, \texttt{reroute\_traffic}, and \texttt{isolate\_sensor}.
+
+% % Attack generation follows the same MulVAL--scenario-registry--Caldera pipeline used by the baseline strategy runtime. 
+% MulVAL framework \cite{Risksense} derives the attacker path structure based on the attack scenario. Caldera framework \cite{mitre_caldera} dispatches the selected attacker workflow. Under LLM-MTD, the attacker side remains unchanged from the baseline game loop, whereas the defender side is selected by the LLM from the active candidate set.
+
+% \begin{table*}[t]
+% \centering
+% \caption{Condensed summary of the emulated environment.}
+% \label{tab:env_summary_new}
+% \begin{tabular}{p{3.0cm}p{1.4cm}p{7.0cm}}
+% \toprule
+% Component & Count & Role / Notes \\
+% \midrule
+% Sensor nodes & 10 & Constrained telemetry sources and initial attacker footholds \\
+% Edge gateways & 3 & First-hop forwarding, queueing, and policy enforcement \\
+% Edge workers & 11 & Service-side processing and attack progression before cloud reachability \\
+% Standard cloud services & 3 & Metrics, logging, and object workflow services \\
+% Heavy cloud services & 2 & cloud\_db and cloud\_policy \\
+% Ryu controller & 1 & Host-resident MTD control plane and REST action endpoint \\
+% \bottomrule
+% \end{tabular}
+% \end{table*}
+
+% % \begin{table*}[h]
+% % \centering
+% % \caption{Scenario configuration used in the reported evaluation.}
+% % \label{tab:scenario_summary_new}
+% % \begin{tabular}{p{2.7cm}p{1.5cm}p{4.3cm}p{2.0cm}p{4.2cm}}
+% % \toprule
+% % Scenario ID & Entry node & Path & Attack type & Candidate defenses \\
+% % \midrule
+% % \texttt{sen4\_edge2\_clouddb} & \texttt{sen4} & \texttt{sen4 $\rightarrow$ edge2\_gw $\rightarrow$ edge2\_vm\_s4 $\rightarrow$ cloud\_db} & \texttt{sensor\_to\_edge\_http\_abuse} & \texttt{quarantine\_sensor(sen4)}; \texttt{rate\_limit(sen4,128)} \\
+% % \texttt{sen6\_edge3\_clouddb} & \texttt{sen6} & \texttt{sen6 $\rightarrow$ edge3\_gw $\rightarrow$ edge3\_vm\_s6 $\rightarrow$ cloud\_db} & \texttt{dual\_homed\_sensor\_path\_abuse} & \texttt{quarantine\_sensor(sen6)}; \texttt{reroute\_traffic(sen6,s\_edge2)}; \texttt{rate\_limit(sen6,128)} \\
+% % \texttt{edge2\_gateway\_clouddb} & \texttt{edge2\_gw} & \texttt{edge2\_gw $\rightarrow$ edge2\_vm\_s4 $\rightarrow$ cloud\_db} & \texttt{edge\_gateway\_service\_abuse} & \texttt{rate\_limit(edge2\_gw,256)}; \texttt{isolate\_sensor(edge2\_gw)} \\
+% % \bottomrule
+% % \end{tabular}
+% % \end{table*}
+
+% \section{Experimental Results}
+% \label{sec:exp_results_new}
+
+% Our experimental results demonstrates that for the \texttt{sen4\_edge2\_clouddb} scenario the evolutionary-game defender achieves an attack-success rate of $23.08\%$, a defense executed rate of $30.77\%$, and a defense-success rate of $15.38\%$, but no defense-effects-confirmed stages are recorded. In contrast, the LLM defender produces substantially more live defensive interventions, with a defense-executed rate of $71.43\%$, a defense-confirmed rate of $71.43\%$, and a defense effects confirmed rate of $28.57\%$. 
+% The aggregate LLM quality metrics indicate that, the LLM request success rate and parse success rate both reach $100\%$, while the fallback rate is $0\%$ that it means, LLM is reliably producing executable structured decisions in the retained comparable stages.
+
+% % \begin{table}[t]
+% % \centering
+% % \caption{Updated aggregate comparison between the baseline game defender and the LLM defender for \texttt{sen4\_edge2\_clouddb}.}
+% % \label{tab:agg_compare_new}
+% % \begin{tabular}{lcc}
+% % \toprule
+% % Metric & Baseline game & LLM defender \\
+% % \midrule
+% % Comparable stages & 13 & 7 \\
+% % Attack success rate & 0.2308 & 1.0000 \\
+% % Defense executed rate & 0.3077 & 0.7143 \\
+% % Defense success rate & 0.1538 & 0.0000 \\
+% % Defense confirmed rate & 0.0000 & 0.7143 \\
+% % Defense effects confirmed rate & 0.0000 & 0.2857 \\
+% % Mean sensor-to-edge latency delta (ms) & 0.1239 & $-0.4924$ \\
+% % Mean edge-to-cloud latency delta (ms) & 0.6635 & 1.4007 \\
+% % Mean throughput delta (B/s) & 11.1230 & $-25.7753$ \\
+% % Mean flow rules installed & 5.0000 & 14.2857 \\
+% % Mean meters added & 0.3846 & 0.0000 \\
+% % Mean controller apply time (ms) & 0.5848 & 4.6375 \\
+% % Mean LLM latency (ms) & -- & 153074.0466 \\
+% % LLM request success rate & -- & 1.0000 \\
+% % LLM parse success rate & -- & 1.0000 \\
+% % LLM fallback rate & -- & 0.0000 \\
+% % Paper-valid stage rate & 1.0000 & 1.0000 \\
+% % Defense applied but ineffective rate & 0.0000 & 0.7143 \\
+% % \bottomrule
+% % \end{tabular}
+% % \end{table}
+
+% Table~\ref{tab:stage_validity_new} reports that for the \texttt{sen4\_edge2\_clouddb} scenario, the LLM pipeline generated $13$ total stages, of which $8$ are paper-valid, $3$ are fallback-only stages, and $1$ is timeout-failed. In addition, $6$ LLM stages are classified as defense-applied-but-ineffective and $3$ show defense-effect mismatch. These values indicate that the evaluation stack is richer and more auditable than earlier versions, but still not fully stable across all recorded stages.  In this broader view, the LLM defender still executes and confirms more defenses than the evolutionary, with defense-executed and defense-confirmed rates both equal to $46.15\%$, and a defense-effects-confirmed rate of $23.08\%$. However, its overall defense-success rate remains $0\%$ across the full recorded-stage set. By contrast, the baseline scenario produces $34$ total stages, $13$ paper-valid stages, and a defense-success rate of $5.88\%$ across all recorded stages.
+
+% \begin{table}[t]
+% \centering
+% \caption{Updated stage-validity summary across all recorded stages for \texttt{sen4\_edge2\_clouddb}.}
+% \label{tab:stage_validity_new}
+% \begin{tabular}{lcc}
+% \toprule
+% Metric & Baseline game & LLM defender \\
+% \midrule
+% Total recorded stages & 34 & 13 \\
+% Paper-valid stages & 13 & 8 \\
+% Fallback-only stages & 0 & 3 \\
+% Timeout-failed stages & 0 & 1 \\
+% Defense-applied-but-ineffective stages & 0 & 6 \\
+% Defense-effect-mismatch stages & 0 & 3 \\
+% Defense executed rate & 0.2647 & 0.4615 \\
+% Defense confirmed rate & 0.0000 & 0.4615 \\
+% Defense effects confirmed rate & 0.0000 & 0.2308 \\
+% Defense success rate & 0.0588 & 0.0000 \\
+% Paper-valid stage rate & 0.3824 & 0.6154 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \section{Discussion}
+% \label{sec:discussion_new}
+
+% The practical gap between the analytical model and the deployment-oriented evaluation has been narrowed further. The environment is not merely an abstract topology with symbolic attack and defense labels. It is an emulated edge-cloud system with explicitly modeled sensors, gateways, workers, cloud services, controller rules, controller overhead, and scenario-specific attack paths. The scenario registry continues to expose the live attack family, path, target asset, and candidate defenses for each scenario. This improves the realism and transparency of the evaluation setup.
+% Moreover, the revised results continue to support the claim that the LLM has a specific operational role in defender decision-making. The LLM is no longer functioning merely as a label generator. Instead, it acts as a sterategy ranking policy reasoner over the currently active defense set, and in the comparable aggregate subset it now achieves perfect request success and parse success rates with zero fallback. This indicates that, at least for the retained comparable stages, the LLM is reliably producing structured, executable decisions rather than failing at the interface level.
+% Also, The comparison between evolutionary and LLM based has become even clearer on this point that the LLM defender executes and confirms far more live actions than the evolutionary defender. In the aggregate comparable subset, the LLM defender records a defense-applied-but-ineffective rate of $71.43\%$, and in the full recorded-stage set it still has $6$ such stages. This suggests that the main limitation is no longer whether the LLM can produce an executable defense, but whether it can do so early enough and effectively enough to change the final path outcome.
+
+
+% \begin{table*}[t]
+% \centering
+% \caption{Compact illustration of LLM-specific candidate ranking from the uploaded case-study table.}
+%     \label{tab:llm_ranking_new}
+% \begin{tabular}{lcccc}
+% \toprule
+% Candidate strategy & Rank & Security gain & QoS impact & Controller cost \\
+% \midrule
+% \texttt{D3\_isolate\_edge2\_gw\_for\_sen4} & 1 & 0.7294 & 0.3262 & 0.4548 \\
+% \texttt{D4\_isolate\_edge2\_vm\_s4} & 2 & 0.7294 & 0.3262 & 0.4548 \\
+% \texttt{D0\_observe} & 3 & 0.2610 & 0.0402 & 0.1428 \\
+% \bottomrule
+% \end{tabular}
+% \end{table*}
+
+
+% \section{Experimental Results and Discussion}
+% \label{sec:results_discussion}
+
+% \subsection{Aggregate Attack-Defense Outcomes}
+% \label{subsec:agg_outcomes}
+
+% Fig.\ref{fig:attack_defense_outcomes} presents the main aggregate comparison between the evolutionary game driven defender and the LLM-driven defender. The baseline achieves an attack-effect-success rate of $23.08\%$, a defense-success rate of $15.38\%$, and a defense-confirmed rate of $0\%$. In contrast, the LLM defender exhibits a substantially higher attack-effect-success rate of $92.31\%$, a defense-success rate of $0\%$, and a defense-confirmed rate of $61.54\%$. These results show that the current LLM-driven policy produces more controller-confirmed interventions, but these interventions do not yet translate into stronger end-to-end containment. In other words, the LLM path is operationally active, but not yet strategically superior in terms of final attack suppression.
+
+% \begin{table}[t]
+% \centering
+% \caption{Main comparison derived from the chart-ready aggregate CSV summaries.}
+% \label{tab:main_compare_chart}
+% \begin{tabular}{lcccccc}
+% \toprule
+% Method & Attack success & Defense success & Defense confirmed & Flow rules & Apply time (ms) & Mean edge--cloud $\Delta$ latency (ms) \\
+% \midrule
+% Baseline game & 0.2308 & 0.1538 & 0.0000 & 5.0000 & 0.5848 & 0.6635 \\
+% LLM defender  & 0.9231 & 0.0000 & 0.6154 & 12.3077 & 4.8679 & 1.0662 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=8pt,
+%     width=\columnwidth,
+%     height=6cm,
+%     ymin=0, ymax=1,
+%     ylabel={Rate},
+%     symbolic x coords={Baseline game,LLM defender},
+%     xtick=data,
+%     xticklabel style={rotate=0, align=center},
+%     legend style={at={(0.5,1.02)}, anchor=south, legend columns=3},
+%     enlarge x limits=0.25,
+% ]
+% \addplot+[fill=gray!30] table[x=method_label,y=attack_effect_success,col sep=comma] {attack_defense_outcomes_by_method.csv};
+% \addplot+[fill=blue!20] table[x=method_label,y=defense_success,col sep=comma] {attack_defense_outcomes_by_method.csv};
+% \addplot+[fill=green!25] table[x=method_label,y=defense_confirmed,col sep=comma] {attack_defense_outcomes_by_method.csv};
+% \legend{Attack effect success,Defense success,Defense confirmed}
+% \end{axis}
+% \end{tikzpicture}
+% \caption{Aggregate attack and defense outcomes by method. The LLM defender triggers substantially more confirmed interventions, but does not yet improve final defense success.}
+% \label{fig:attack_defense_outcomes}
+% \end{figure}
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     boxplot/draw direction=y,
+%     width=\columnwidth,
+%     height=6cm,
+%     ylabel={Edge-to-cloud latency delta (ms)},
+%     xtick={1,2},
+%     xticklabels={Baseline game,LLM defender},
+%     xticklabel style={align=center},
+% ]
+% \addplot+[
+%     boxplot,
+% ] table[
+%     y=metric_value,
+%     col sep=comma,
+%     row predicate/.code={
+%         \ifnum\pdfstrcmp{\thisrow{method}}{baseline_game}=0\relax
+%         \else\pgfplotstableuserowfalse\fi
+%     }
+% ] {qos_tradeoff_by_method_edge_to_cloud_latency_delta_ms.csv};
+
+% \addplot+[
+%     boxplot,
+% ] table[
+%     y=metric_value,
+%     col sep=comma,
+%     row predicate/.code={
+%         \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+%         \else\pgfplotstableuserowfalse\fi
+%     }
+% ] {qos_tradeoff_by_method_edge_to_cloud_latency_delta_ms.csv};
+% \end{axis}
+% \end{tikzpicture}
+% \caption{Distribution of edge-to-cloud latency deltas by method. The LLM defender shows a higher mean latency shift and a wider operational spread.}
+% \label{fig:qos_edge_cloud}
+% \end{figure}
+
+% \subsection{Operational Cost and QoS Trade-offs}
+% \label{subsec:overhead_qos}
+
+% Fig.\ref{fig:controller_overhead} shows that the LLM defender is materially more active at the control plane. On average, it installs $12.31$ flow rules per stage, compared with $5.00$ for the baseline. The baseline also uses a small number of meters ($0.38$ on average), whereas the LLM configuration does not rely on meters in the current runs. Most importantly, the mean controller apply time increases from $0.58$\,ms under the baseline to $4.87$\,ms under the LLM policy. This confirms that the LLM-driven path is not merely symbolic; it translates into concrete controller-side actions with measurable overhead.
+
+% The QoS trade-off is shown in Fig.\ref{fig:qos_edge_cloud}. The baseline exhibits a mean edge-to-cloud latency delta of $0.66$\,ms, while the LLM defender increases this value to approximately $1.07$\,ms. The distribution also shows wider variation under the LLM defender, including both negative and positive shifts, indicating that the control actions produce non-trivial service-side disturbance. Taken together, Figures~\ref{fig:controller_overhead} and~\ref{fig:qos_edge_cloud} show that the current LLM policy incurs higher operational cost without yet delivering improved security outcome.
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=8pt,
+%     width=\columnwidth,
+%     height=6cm,
+%     ymin=0, ymax=1,
+%     ylabel={Rate},
+%     symbolic x coords={Baseline game,LLM defender},
+%     xtick=data,
+%     xticklabel style={align=center},
+%     legend style={at={(0.5,1.02)}, anchor=south, legend columns=4},
+%     enlarge x limits=0.2,
+% ]
+% \addplot+[fill=gray!25] table[x=method_label,y=defense_executed,col sep=comma] {defense_effect_confirmation_breakdown.csv};
+% \addplot+[fill=blue!20] table[x=method_label,y=defense_confirmed,col sep=comma] {defense_effect_confirmation_breakdown.csv};
+% \addplot+[fill=green!20] table[x=method_label,y=defense_effects_confirmed,col sep=comma] {defense_effect_confirmation_breakdown.csv};
+% \addplot+[fill=red!20] table[x=method_label,y=defense_success,col sep=comma] {defense_effect_confirmation_breakdown.csv};
+% \legend{Defense executed,Defense confirmed,Effects confirmed,Defense success}
+% \end{axis}
+% \end{tikzpicture}
+% \caption{Breakdown of defense execution and effectiveness. The LLM defender executes and confirms more actions, but these do not yet translate into successful containment.}
+% \label{fig:defense_confirmation}
+% \end{figure}
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=8pt,
+%     width=\columnwidth,
+%     height=6cm,
+%     ylabel={Mean value},
+%     symbolic x coords={Baseline game,LLM defender},
+%     xtick=data,
+%     xticklabel style={rotate=0, align=center},
+%     legend style={at={(0.5,1.02)}, anchor=south, legend columns=3},
+%     enlarge x limits=0.25,
+% ]
+% \addplot+[fill=orange!30] table[x=method_label,y=flow_rules_installed,col sep=comma] {controller_overhead_by_method.csv};
+% \addplot+[fill=purple!25] table[x=method_label,y=meters_added,col sep=comma] {controller_overhead_by_method.csv};
+% \addplot+[fill=red!20] table[x=method_label,y=controller_apply_ms,col sep=comma] {controller_overhead_by_method.csv};
+% \legend{Flow rules installed,Meters added,Controller apply time (ms)}
+% \end{axis}
+% \end{tikzpicture}
+% \caption{Controller-side overhead by method. The LLM defender installs more rules and incurs higher controller apply time than the baseline.}
+% \label{fig:controller_overhead}
+% \end{figure}
+
+% \subsection{Defense Execution, Confirmation, and Effectiveness}
+% \label{subsec:defense_confirmation}
+
+% A key contribution of the revised evaluation is that it separates defense execution, controller confirmation, and effective mitigation. Fig.\ref{fig:defense_confirmation} shows that the baseline executes defenses in $30.77\%$ of the plotted stages, but records neither controller-confirmed defenses nor defense-effects-confirmed cases. By contrast, the LLM defender executes defenses in $61.54\%$ of stages, and the same fraction of stages are controller-confirmed. However, only $38.46\%$ of stages achieve defense-effects-confirmed status, and none are recorded as defense-successful in the plotted summary. This distinction is important: the LLM defender is clearly capable of selecting and applying real mitigation actions, but the resulting actions are often confirmed by the controller without successfully reducing the final attack effect.
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     ybar,
+%     bar width=12pt,
+%     width=0.8\columnwidth,
+%     height=6cm,
+%     ymin=0, ymax=1,
+%     ylabel={Stage share},
+%     symbolic x coords={followed,overrode},
+%     xtick=data,
+%     nodes near coords,
+%     every node near coord/.append style={font=\scriptsize},
+% ]
+% \addplot+[fill=teal!30] table[x=alignment,y=stage_share,col sep=comma] {llm_baseline_alignment.csv};
+% \end{axis}
+% \end{tikzpicture}
+% \caption{LLM alignment with the canonical baseline top defense. Most stages follow the baseline preference, but a meaningful subset override it.}
+% \label{fig:llm_alignment}
+% \end{figure}
+
+% \subsection{LLM-Specific Decision Role}
+% \label{subsec:llm_role}
+
+% Fig.\ref{fig:llm_alignment} provides the clearest evidence that the LLM has a specific and non-trivial role in defender decision-making. Across the logged LLM stages, $73.33\%$ of decisions follow the canonical baseline top strategy, while $26.67\%$ override it. The defense-success rate remains $0\%$ in both groups, which indicates that overriding the baseline has not yet improved end-to-end outcome. Nevertheless, the existence of non-trivial override behavior is important because it shows that the LLM is not simply reproducing the dominant baseline policy. Instead, it acts as a context-aware ranking mechanism over active candidates, capable of departing from the baseline when its security--cost trade-off assessment differs.
+
+% This interpretation is also consistent with the latest defender population snapshot, which remains almost evenly split between observe and quarantine strategies. The LLM therefore operates in a regime where the strategy space is still competitive and not collapsed to a single dominant action. Such behavior supports the claim that the LLM contributes structured policy reasoning rather than merely replaying the highest-probability baseline action. 
+
+% \subsection{Stage-Level Case Study}
+% \label{subsec:stage_case}
+
+% Fig.\ref{fig:stage_trace} illustrates the stage-level evolution of the LLM defender on the main scenario. The trace shows a clear pattern. Early stages are dominated by observation, after which the defender increasingly shifts toward \texttt{quarantine\_sensor} and later \texttt{isolate\_sensor}. However, from Stage~3 onward, the attack effect becomes active and remains active through the remainder of the trace, even when multiple controller-confirmed defenses are applied. In particular, confirmed quarantine actions begin to appear from Stage~5 onward, and gateway or worker isolation actions are introduced in later stages, yet the attack effect still persists. This case study therefore supports the same overall conclusion as the aggregate charts: the LLM is selecting stronger and more disruptive defenses, but these decisions are often too late, or not sufficiently path-breaking, to reverse the final security outcome.
+
+
+% \begin{figure}[t]
+% \centering
+% \begin{tikzpicture}
+% \begin{axis}[
+%     width=\columnwidth,
+%     height=7cm,
+%     xlabel={Stage ID},
+%     ylabel={Trace value},
+%     ymin=-0.1, ymax=3.3,
+%     legend style={at={(0.5,1.02)}, anchor=south, legend columns=3},
+% ]
+% % Path stage
+% \addplot+[mark=*, thick] table[
+%     x=stage_id,
+%     y=path_stage,
+%     col sep=comma,
+%     row predicate/.code={
+%         \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+%         \else\pgfplotstableuserowfalse\fi
+%     }
+% ] {stage_trace_case_study.csv};
+
+% % Attack effect success: convert True/False -> 1/0 safely
+% \addplot+[mark=square*, dashed] table[
+%     x=stage_id,
+%     y expr={\ifnum\pdfstrcmp{\thisrow{attack_effect_success}}{True}=0 1\else 0\fi},
+%     col sep=comma,
+%     row predicate/.code={
+%         \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+%         \else\pgfplotstableuserowfalse\fi
+%     }
+% ] {stage_trace_case_study.csv};
+
+% % Defense confirmed: convert True/False -> 1/0 safely
+% \addplot+[mark=triangle*, dotted] table[
+%     x=stage_id,
+%     y expr={\ifnum\pdfstrcmp{\thisrow{defense_confirmed}}{True}=0 1\else 0\fi},
+%     col sep=comma,
+%     row predicate/.code={
+%         \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+%         \else\pgfplotstableuserowfalse\fi
+%     }
+% ] {stage_trace_case_study.csv};
+
+% \legend{Path stage,Attack effect success,Defense confirmed}
+% \end{axis}
+% \end{tikzpicture}
+% \caption{Stage-level case study for the LLM defender.}
+% \label{fig:stage_trace}
+% \end{figure}
+
+% % Ensure these are in your preamble
+% % \usepackage{pgfplots}
+% % \usepackage{pgfplotstable}
+% % \usepackage{pdftexcmds} 
+
+
+% % \begin{figure}[t]
+% % \centering
+% % \begin{tikzpicture}
+% % \begin{axis}[
+% %     width=\columnwidth,
+% %     height=7cm,
+% %     xlabel={Stage ID},
+% %     ylabel={Trace value},
+% %     ymin=-0.1, ymax=3.3,
+% %     legend style={at={(0.5,1.02)}, anchor=south, legend columns=3},
+% % ]
+% % \addplot+[mark=*, thick] table[
+% %     x=stage_id,
+% %     y=path_stage,
+% %     col sep=comma,
+% %     row predicate/.code={
+% %         \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+% %         \else\pgfplotstableuserowfalse\fi
+% %     }
+% % ] {stage_trace_case_study.csv};
+
+% % \addplot+[mark=square*, dashed] table[
+% %     x=stage_id,
+% %     y expr=\thisrow{attack_effect_success},
+% %     col sep=comma,
+% %     row predicate/.code={
+% %         \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+% %         \else\pgfplotstableuserowfalse\fi
+% %     }
+% % ] {stage_trace_case_study.csv};
+
+% % \addplot+[mark=triangle*, dotted] table[
+% %     x=stage_id,
+% %     y expr=\thisrow{defense_confirmed},
+% %     col sep=comma,
+% %     row predicate/.code={
+% %         \ifnum\pdfstrcmp{\thisrow{method}}{llm_defender}=0\relax
+% %         \else\pgfplotstableuserowfalse\fi
+% %     }
+% % ] {stage_trace_case_study.csv};
+
+% % \legend{Path stage,Attack effect success,Defense confirmed}
+% % \end{axis}
+% % \end{tikzpicture}
+% % \caption{Stage-level case study for the LLM defender. The trace shows escalation to later path stages, repeated controller-confirmed interventions, and persistent attack effect after early stages.}
+% % \label{fig:stage_trace}
+% % \end{figure}
+
+% \subsection{Discussion}
+% \label{subsec:discussion}
+
+% The updated results support three main conclusions.
+
+% First, the revised evaluation is substantially more realistic and operationally informative than a purely numerical simulation. The reported charts quantify not only attack and defense outcomes, but also controller overhead, QoS degradation, defense confirmation, and stage-level progression. This directly addresses the practical-evaluation criticism by showing how the analytical decision logic behaves under live emulation constraints.
+
+% Second, the LLM has a well-defined and auditable role in the current system. It is not merely producing a symbolic label; rather, it ranks available defenses, sometimes overrides the canonical baseline preference, and triggers real controller-side mitigation. The alignment results in Fig.\ref{fig:llm_alignment} are especially important for this claim, because they demonstrate that the LLM has a distinct decision function rather than acting as a passive reflector of the baseline strategy mix.
+
+% Third, the current weakness of the system is no longer decision formatting or controller integration. Instead, the bottleneck is decision quality and timing. The LLM defender executes more interventions, confirms more interventions, and incurs larger control-plane and QoS impact, yet still fails to reduce aggregate attack-effect success. The stage trace suggests that once the path has progressed, even semantically reasonable actions such as quarantine or isolation may not be sufficient to reverse the attack. Future work should therefore focus on earlier intervention, stronger path-breaking defenses, and better use of stage memory so that previously ineffective actions are penalized more aggressively.
+
+% \section*{Acknowledgment}
+
+
+% The authors would like to thank...
+
+
+
+
+% \begin{thebibliography}{1}
+
+\bibliographystyle{IEEEtran}
+\bibliography{ref}
+
+% \end{thebibliography}
+
+% \cleardoublepage
+\appendix
+% \section{Appendix }
+\section*{Ethical Considerations}
+
+This work proposes LLM-MTD, a defender oriented Moving Target Defense (MTD) framework for edge-cloud systems. The research is conducted in a simulation environment and focuses on improving defensive reconfiguration, and robustness under adaptive attackers. Although the work is defensive in intent, it touches on security sensitive topics, and therefore requires careful consideration of dual use, potential harms, and responsible release.
+
+\paragraph{Stakeholders}
+We consider the system operators and defenders (SOC teams, IoT administrators) who may benefit from improved resilience and reduced attacker impact. We also consider the end users whose data and service availability depend on secure operation of edge-cloud infrastructure and the researchers who may build on the methodology and reproduce results. The LLM providers and open source communities whose models and tooling may be used and whose policies should be respected.
+
+\paragraph{Potential benefits}
+The primary expected benefit is improved defensive capability in dynamically configuration deployments. LLM-MTD is designed around bounded controllability, constraining LLM influence to feasibility preserving transformations, which can help reduce unsafe or unstable defensive actions. The evaluation emphasizes robustness, reliability, and cost, which are relevant for practical deployment.
+
+\paragraph{Potential harms and risk}
+The main risk is dual use that the attacker model and the description of attack paths could inform adversarial planning. Release of full simulator configurations could enable adversaries to benchmark evasion strategies against similar defenses. Another risk is false confidence which means the simulated evaluation may not cover all real-world complexities, and users might overgeneralize results without appropriate caution.
+
+\paragraph{Risk mitigation in design and evaluation.}
+The core algorithmic contribution is a constrained defender controller (bounded active pool and bounded mutation), not a novel exploitation technique. Moreover, LLM influence is restricted to parameters and bounded operators to avoid unsafe configuration changes, instability, or uncontrolled strategy generation. We do not conduct attacks on real systems, production services, or third-party infrastructure. All experiments are performed in controlled simulation settings.
+
+\paragraph{Human subjects and data}
+This work does not involve human subjects, user studies with personal data, or collection of private data. The logs used in evaluation consist of simulator generated metrics. No personally identifying information is processed.
+
+\paragraph{Model and platform considerations.}
+The system uses LLM models for defender side guidance. We do not rely on sensitive user inputs and prompts are composed from simulator state summaries and pre defined policy templates. The framework constrains LLM impact through bounded operators and feasibility checks, and treats LLM text rationales instructions.
+
+\paragraph{Post-publication plans}
+After publication, we will continue to prioritize responsible disclosure and harm minimization. If any artifact release could plausibly enable misuse, we will provide a redacted or restricted version, and document the reason for the restriction and the minimal safe subset needed for reproducibility.
+
+\paragraph{Attestation}
+The authors attest that the research team considered ethical implications throughout the project, believe the work was conducted ethically, and will pursue ethical next steps after publication.
+
+
+
+
+% that's all folks
+\end{document}
+
